@@ -1,0 +1,21 @@
+{
+  "name": "finance-tracker-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.12.1",
+    "bcrypt": "^5.0.0",
+    "cors": "^2.8.0",
+    "dotenv": "^16.0.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.1",
+    "prisma": "^6.12.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
