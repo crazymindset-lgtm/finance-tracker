@@ -1,0 +1,5304 @@
+/* ===========================================================
+   INVESTMENTS PAGE
+   Phase 1
+   =========================================================== */
+
+/* ===========================================================
+   PAGE
+   =========================================================== */
+
+.investments-page{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:32px;
+
+    width:100%;
+
+    min-height:100%;
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.investments-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:24px;
+
+    flex-wrap:wrap;
+
+}
+
+.investments-header-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.investments-title{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.2;
+
+}
+
+.investments-subtitle{
+
+    max-width:760px;
+
+    font-size:15px;
+
+    line-height:1.8;
+
+    color:var(--color-text-muted);
+
+}
+
+.investments-header-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   FILTER BAR
+   =========================================================== */
+
+.investments-toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    padding:22px 26px;
+
+    border-radius:24px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+}
+
+.investments-toolbar-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+.investments-toolbar-label{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.06em;
+
+    color:var(--color-text-muted);
+
+}
+
+.investments-filter{
+
+    min-width:180px;
+
+}
+
+/* ===========================================================
+   PORTFOLIO OVERVIEW
+   =========================================================== */
+
+.investments-overview{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit,minmax(240px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   PORTFOLIO CARD
+   =========================================================== */
+
+.investment-summary{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:26px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s,
+
+        border-color .25s;
+
+}
+
+.investment-summary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+.investment-summary-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.investment-summary-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-primary),
+
+            #3b82f6
+
+        );
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+.investment-summary-title{
+
+    font-size:13px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.06em;
+
+    color:var(--color-text-muted);
+
+    font-weight:700;
+
+}
+
+.investment-summary-value{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.1;
+
+}
+
+.investment-summary-change{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+.investment-summary-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.investment-summary-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   SECTIONS
+   =========================================================== */
+
+.investments-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+.investments-section-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.investments-section-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.investments-section-subtitle{
+
+    font-size:14px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.investments-header{
+
+    flex-direction:column;
+
+}
+
+.investments-header-right{
+
+    width:100%;
+
+}
+
+.investments-toolbar{
+
+    padding:20px;
+
+}
+
+.investments-toolbar-group{
+
+    width:100%;
+
+}
+
+.investments-filter{
+
+    flex:1;
+
+    min-width:150px;
+
+}
+
+.investments-title{
+
+    font-size:28px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.investments-title{
+
+    font-size:24px;
+
+}
+
+.investments-overview{
+
+    grid-template-columns:1fr;
+
+}
+
+.investments-toolbar{
+
+    padding:18px;
+
+}
+
+.investments-toolbar-group{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+.investments-filter{
+
+    width:100%;
+
+}
+
+}
+/* ===========================================================
+   PORTFOLIO PERFORMANCE
+   Phase 2
+   =========================================================== */
+
+/* ===========================================================
+   PORTFOLIO GRID
+   =========================================================== */
+
+.investments-portfolio{
+
+    display:grid;
+
+    grid-template-columns:1.45fr 1fr;
+
+    gap:28px;
+
+    align-items:start;
+
+}
+
+.investments-portfolio-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.investments-portfolio-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   PORTFOLIO VALUE
+   =========================================================== */
+
+.portfolio-value{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:30px;
+
+}
+
+.portfolio-value-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:28px;
+
+}
+
+.portfolio-value-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.portfolio-value-subtitle{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.portfolio-total{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1;
+
+    margin-bottom:10px;
+
+}
+
+.portfolio-growth{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.portfolio-growth.positive{
+
+    color:var(--color-success);
+
+}
+
+.portfolio-growth.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   GROWTH CHART
+   =========================================================== */
+
+.portfolio-growth-chart{
+
+    margin-top:28px;
+
+    width:100%;
+
+    min-height:320px;
+
+    border-radius:20px;
+
+    background:var(--color-bg-secondary);
+
+    overflow:hidden;
+
+}
+
+/* ===========================================================
+   ALLOCATION CARD
+   =========================================================== */
+
+.portfolio-allocation{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.portfolio-allocation-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+.portfolio-pie{
+
+    width:240px;
+
+    height:240px;
+
+    margin:0 auto 26px;
+
+    border-radius:50%;
+
+    background:var(--color-bg-secondary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.portfolio-legend{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.portfolio-legend-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.portfolio-legend-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.portfolio-color{
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+}
+
+.portfolio-label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.portfolio-percent{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   ASSET GRID
+   =========================================================== */
+
+.asset-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:24px;
+
+}
+
+.asset-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s,
+
+        border-color .25s;
+
+}
+
+.asset-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   ASSET HEADER
+   =========================================================== */
+
+.asset-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.asset-icon{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+.asset-status{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.asset-status.active{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.asset-status.watch{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+/* ===========================================================
+   ASSET CONTENT
+   =========================================================== */
+
+.asset-name{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.asset-type{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.asset-price{
+
+    margin-top:18px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.asset-return{
+
+    margin-top:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.asset-return.positive{
+
+    color:var(--color-success);
+
+}
+
+.asset-return.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   HOLDINGS
+   =========================================================== */
+
+.asset-holdings{
+
+    margin-top:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding-top:18px;
+
+    border-top:1px solid var(--color-border);
+
+}
+
+.asset-holding-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.asset-holding-value{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   QUICK STATS
+   =========================================================== */
+
+.portfolio-stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.portfolio-stat{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    text-align:center;
+
+}
+
+.portfolio-stat-label{
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.06em;
+
+    color:var(--color-text-muted);
+
+}
+
+.portfolio-stat-value{
+
+    margin-top:12px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.investments-portfolio{
+
+    grid-template-columns:1fr;
+
+}
+
+.portfolio-stats{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.portfolio-value,
+.portfolio-allocation,
+.asset-card{
+
+    padding:22px;
+
+}
+
+.portfolio-total{
+
+    font-size:38px;
+
+}
+
+.asset-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.portfolio-stats{
+
+    grid-template-columns:1fr;
+
+}
+
+.portfolio-pie{
+
+    width:190px;
+
+    height:190px;
+
+}
+
+.asset-price{
+
+    font-size:24px;
+
+}
+
+}
+/* ===========================================================
+   HOLDINGS MANAGEMENT
+   Phase 3
+   =========================================================== */
+
+/* ===========================================================
+   HOLDINGS LAYOUT
+   =========================================================== */
+
+.investments-holdings{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   HOLDINGS TOOLBAR
+   =========================================================== */
+
+.holdings-toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.holdings-search{
+
+    position:relative;
+
+    flex:1;
+
+    min-width:280px;
+
+}
+
+.holdings-search i{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--color-text-muted);
+
+    font-size:15px;
+
+}
+
+.holdings-search input{
+
+    width:100%;
+
+    padding:14px 18px 14px 48px;
+
+    border-radius:16px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    color:var(--color-text);
+
+    font-size:14px;
+
+}
+
+.holdings-search input:focus{
+
+    outline:none;
+
+    border-color:var(--color-primary);
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.10);
+
+}
+
+.holdings-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   HOLDINGS TABLE
+   =========================================================== */
+
+.holdings-table{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+}
+
+.holdings-table-header{
+
+    display:grid;
+
+    grid-template-columns:
+
+        2.2fr
+
+        1fr
+
+        1fr
+
+        1fr
+
+        1fr
+
+        120px;
+
+    gap:20px;
+
+    padding:20px 26px;
+
+    background:var(--color-bg-secondary);
+
+    border-bottom:1px solid var(--color-border);
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.06em;
+
+    color:var(--color-text-muted);
+
+}
+
+.holdings-row{
+
+    display:grid;
+
+    grid-template-columns:
+
+        2.2fr
+
+        1fr
+
+        1fr
+
+        1fr
+
+        1fr
+
+        120px;
+
+    gap:20px;
+
+    padding:22px 26px;
+
+    align-items:center;
+
+    border-bottom:1px solid var(--color-border);
+
+    transition:
+
+        background .25s,
+
+        transform .25s;
+
+}
+
+.holdings-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.holdings-row:hover{
+
+    background:rgba(37,99,235,.03);
+
+}
+
+/* ===========================================================
+   ASSET INFO
+   =========================================================== */
+
+.holding-asset{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.holding-logo{
+
+    width:54px;
+
+    height:54px;
+
+    border-radius:16px;
+
+    background:rgba(37,99,235,.10);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--color-primary);
+
+    font-size:20px;
+
+    font-weight:700;
+
+    flex-shrink:0;
+
+}
+
+.holding-name{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.holding-symbol{
+
+    margin-top:5px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   VALUES
+   =========================================================== */
+
+.holding-value{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.holding-change{
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.holding-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.holding-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   POSITION TAGS
+   =========================================================== */
+
+.holding-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.holding-tag.long{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.holding-tag.short{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+.holding-tag.watch{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+/* ===========================================================
+   WATCHLIST
+   =========================================================== */
+
+.watchlist{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.watchlist-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+.watchlist-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:20px;
+
+}
+
+.watch-card{
+
+    padding:22px;
+
+    border-radius:20px;
+
+    background:var(--color-bg-secondary);
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s;
+
+}
+
+.watch-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.watch-card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.watch-card-name{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.watch-card-symbol{
+
+    margin-top:5px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.watch-card-price{
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.watch-card-change{
+
+    margin-top:8px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.watch-card-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.watch-card-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   QUICK ACTIONS
+   =========================================================== */
+
+.holding-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    gap:10px;
+
+}
+
+.holding-action{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-text-muted);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:
+
+        background .25s,
+
+        color .25s,
+
+        transform .25s;
+
+}
+
+.holding-action:hover{
+
+    background:var(--color-primary);
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.holdings-table-header,
+
+.holdings-row{
+
+    grid-template-columns:
+
+        2fr
+
+        1fr
+
+        1fr
+
+        1fr;
+
+}
+
+.holdings-table-header>:nth-child(5),
+.holdings-table-header>:nth-child(6),
+
+.holdings-row>:nth-child(5),
+.holdings-row>:nth-child(6){
+
+    display:none;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.holdings-toolbar{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+.watchlist{
+
+    padding:22px;
+
+}
+
+.watchlist-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.holdings-table{
+
+    overflow-x:auto;
+
+}
+
+.holdings-table-header,
+
+.holdings-row{
+
+    min-width:760px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.watch-card{
+
+    padding:18px;
+
+}
+
+.watch-card-price{
+
+    font-size:22px;
+
+}
+
+}
+/* ===========================================================
+   ORDER MANAGEMENT
+   Phase 4
+   =========================================================== */
+
+/* ===========================================================
+   ORDERS GRID
+   =========================================================== */
+
+.investment-orders{
+
+    display:grid;
+
+    grid-template-columns:1.35fr 1fr;
+
+    gap:28px;
+
+    align-items:start;
+
+}
+
+.investment-orders-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.investment-orders-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   ORDER PANEL
+   =========================================================== */
+
+.order-panel{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.order-panel-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+.order-form{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.order-field{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.order-field.full{
+
+    grid-column:1 / -1;
+
+}
+
+.order-label{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+}
+
+.order-input{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border-radius:14px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-text);
+
+    font-size:14px;
+
+}
+
+.order-input:focus{
+
+    outline:none;
+
+    border-color:var(--color-primary);
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.10);
+
+}
+
+.order-type{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:8px;
+
+}
+
+.order-button{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+.order-button.buy{
+
+    background:#22c55e;
+
+    color:#fff;
+
+}
+
+.order-button.sell{
+
+    background:#ef4444;
+
+    color:#fff;
+
+}
+
+.order-button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ===========================================================
+   ORDER SUMMARY
+   =========================================================== */
+
+.order-summary{
+
+    margin-top:28px;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.order-summary-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 0;
+
+}
+
+.order-summary-item:not(:last-child){
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.order-summary-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.order-summary-value{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   ORDER HISTORY
+   =========================================================== */
+
+.order-history{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.order-history-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+.order-history-table{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.order-item{
+
+    display:grid;
+
+    grid-template-columns:1.6fr .9fr .9fr .8fr .8fr;
+
+    gap:18px;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.order-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.order-asset{
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.order-date{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.order-price{
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.order-status{
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.order-status.completed{
+
+    background:rgba(34,197,94,.10);
+
+    color:#22c55e;
+
+}
+
+.order-status.pending{
+
+    background:rgba(245,158,11,.10);
+
+    color:#f59e0b;
+
+}
+
+.order-status.cancelled{
+
+    background:rgba(239,68,68,.10);
+
+    color:#ef4444;
+
+}
+
+/* ===========================================================
+   DIVIDEND HISTORY
+   =========================================================== */
+
+.dividend-history{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.dividend-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+    color:var(--color-text);
+
+}
+
+.dividend-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.dividend-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.dividend-company{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.dividend-date{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.dividend-amount{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   TRADE TIMELINE
+   =========================================================== */
+
+.trade-timeline{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.trade-timeline-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+}
+
+.trade-event{
+
+    position:relative;
+
+    display:flex;
+
+    gap:18px;
+
+    padding-bottom:26px;
+
+}
+
+.trade-event:not(:last-child)::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:12px;
+
+    top:24px;
+
+    bottom:-6px;
+
+    width:2px;
+
+    background:var(--color-border);
+
+}
+
+.trade-dot{
+
+    width:26px;
+
+    height:26px;
+
+    border-radius:50%;
+
+    background:var(--color-primary);
+
+    flex-shrink:0;
+
+}
+
+.trade-content{
+
+    flex:1;
+
+}
+
+.trade-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.trade-description{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+.trade-time{
+
+    margin-top:8px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.investment-orders{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.order-form{
+
+    grid-template-columns:1fr;
+
+}
+
+.order-item{
+
+    grid-template-columns:1fr;
+
+    gap:10px;
+
+}
+
+.order-panel,
+.order-history,
+.dividend-history,
+.trade-timeline{
+
+    padding:22px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.order-type{
+
+    flex-direction:column;
+
+}
+
+.order-button{
+
+    width:100%;
+
+}
+
+}
+/* ===========================================================
+   INVESTMENT PERFORMANCE
+   Phase 5
+   =========================================================== */
+
+/* ===========================================================
+   PERFORMANCE GRID
+   =========================================================== */
+
+.investment-performance{
+
+    display:grid;
+
+    grid-template-columns:1.5fr 1fr;
+
+    gap:28px;
+
+    align-items:start;
+
+}
+
+.performance-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.performance-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   PERFORMANCE CHART
+   =========================================================== */
+
+.performance-chart{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:30px;
+
+}
+
+.performance-chart-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:26px;
+
+}
+
+.performance-chart-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.performance-chart-subtitle{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.performance-chart-area{
+
+    width:100%;
+
+    min-height:360px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+/* ===========================================================
+   ROI SUMMARY
+   =========================================================== */
+
+.roi-summary{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.roi-summary-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+    color:var(--color-text);
+
+}
+
+.roi-value{
+
+    font-size:54px;
+
+    font-weight:700;
+
+    line-height:1;
+
+    color:var(--color-success);
+
+}
+
+.roi-caption{
+
+    margin-top:12px;
+
+    font-size:14px;
+
+    color:var(--color-text-muted);
+
+}
+
+.roi-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-top:30px;
+
+}
+
+.roi-card{
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.roi-card-label{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+}
+
+.roi-card-value{
+
+    margin-top:10px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   RISK ANALYSIS
+   =========================================================== */
+
+.investment-risk{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.investment-risk-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+.risk-item{
+
+    margin-bottom:22px;
+
+}
+
+.risk-item:last-child{
+
+    margin-bottom:0;
+
+}
+
+.risk-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+}
+
+.risk-label{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.risk-score{
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+.risk-score.low{
+
+    color:#22c55e;
+
+}
+
+.risk-score.medium{
+
+    color:#f59e0b;
+
+}
+
+.risk-score.high{
+
+    color:#ef4444;
+
+}
+
+.risk-bar{
+
+    width:100%;
+
+    height:10px;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+    overflow:hidden;
+
+}
+
+.risk-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+}
+
+.risk-fill.low{
+
+    background:#22c55e;
+
+}
+
+.risk-fill.medium{
+
+    background:#f59e0b;
+
+}
+
+.risk-fill.high{
+
+    background:#ef4444;
+
+}
+
+/* ===========================================================
+   BENCHMARKS
+   =========================================================== */
+
+.investment-benchmarks{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.benchmark-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+    color:var(--color-text);
+
+}
+
+.benchmark-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.benchmark-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.benchmark-name{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.benchmark-return{
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.benchmark-return.positive{
+
+    color:var(--color-success);
+
+}
+
+.benchmark-return.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   TOP PERFORMERS
+   =========================================================== */
+
+.top-performers{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:24px;
+
+}
+
+.performer-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+}
+
+.performer-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:22px;
+
+}
+
+.performer-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.performer-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.performer-name{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.performer-change{
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.performer-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.performer-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   SECTOR ALLOCATION
+   =========================================================== */
+
+.sector-allocation{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.sector-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+}
+
+.sector-item{
+
+    margin-bottom:20px;
+
+}
+
+.sector-item:last-child{
+
+    margin-bottom:0;
+
+}
+
+.sector-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+}
+
+.sector-name{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.sector-percent{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+.sector-bar{
+
+    width:100%;
+
+    height:10px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.sector-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            var(--color-primary),
+
+            #60a5fa
+
+        );
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.investment-performance{
+
+    grid-template-columns:1fr;
+
+}
+
+.top-performers{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.performance-chart,
+.roi-summary,
+.investment-risk,
+.investment-benchmarks,
+.sector-allocation{
+
+    padding:22px;
+
+}
+
+.roi-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.roi-value{
+
+    font-size:42px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.performance-chart-title,
+.roi-summary-title,
+.investment-risk-title{
+
+    font-size:18px;
+
+}
+
+.roi-value{
+
+    font-size:34px;
+
+}
+
+}
+/* ===========================================================
+   PORTFOLIO OPTIMIZATION
+   Phase 6
+   =========================================================== */
+
+/* ===========================================================
+   OPTIMIZATION GRID
+   =========================================================== */
+
+.investment-optimization{
+
+    display:grid;
+
+    grid-template-columns:1.45fr 1fr;
+
+    gap:28px;
+
+    align-items:start;
+
+}
+
+.optimization-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.optimization-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   DIVERSIFICATION
+   =========================================================== */
+
+.diversification-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:30px;
+
+}
+
+.diversification-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:26px;
+
+}
+
+.diversification-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.diversification-subtitle{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.diversification-score{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-primary),
+
+            #3b82f6
+
+        );
+
+    color:white;
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+.diversification-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+    margin-top:28px;
+
+}
+
+.diversification-item{
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+    text-align:center;
+
+}
+
+.diversification-label{
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+}
+
+.diversification-value{
+
+    margin-top:12px;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   REBALANCING
+   =========================================================== */
+
+.rebalancing-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.rebalancing-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+.rebalance-item{
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.rebalance-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.rebalance-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+}
+
+.rebalance-asset{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.rebalance-action{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.rebalance-buy{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.rebalance-sell{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+.rebalance-progress{
+
+    width:100%;
+
+    height:10px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.rebalance-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            var(--color-primary),
+
+            #60a5fa
+
+        );
+
+}
+
+/* ===========================================================
+   FORECASTS
+   =========================================================== */
+
+.investment-forecast{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.forecast-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+    color:var(--color-text);
+
+}
+
+.forecast-chart{
+
+    width:100%;
+
+    min-height:260px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+    margin-bottom:24px;
+
+}
+
+.forecast-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+}
+
+.forecast-stat{
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.forecast-label{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+}
+
+.forecast-value{
+
+    margin-top:10px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   SCENARIO ANALYSIS
+   =========================================================== */
+
+.scenario-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.scenario-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+}
+
+.scenario-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.scenario{
+
+    padding:22px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    background:var(--color-bg-secondary);
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s;
+
+}
+
+.scenario:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.scenario-name{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.scenario-return{
+
+    margin-top:16px;
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+.scenario-return.positive{
+
+    color:var(--color-success);
+
+}
+
+.scenario-return.neutral{
+
+    color:var(--color-primary);
+
+}
+
+.scenario-return.negative{
+
+    color:var(--color-danger);
+
+}
+
+.scenario-caption{
+
+    margin-top:10px;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   PASSIVE INCOME
+   =========================================================== */
+
+.passive-income{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.passive-income-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+}
+
+.passive-income-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.passive-income-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.passive-income-label{
+
+    font-size:14px;
+
+    color:var(--color-text);
+
+    font-weight:600;
+
+}
+
+.passive-income-value{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.investment-optimization{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.diversification-grid,
+
+.forecast-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.scenario-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.diversification-card,
+.rebalancing-card,
+.investment-forecast,
+.scenario-card,
+.passive-income{
+
+    padding:22px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.diversification-score{
+
+    width:72px;
+
+    height:72px;
+
+    font-size:22px;
+
+}
+
+.diversification-value{
+
+    font-size:22px;
+
+}
+
+.forecast-value{
+
+    font-size:20px;
+
+}
+
+.scenario-return{
+
+    font-size:24px;
+
+}
+
+}
+/* ===========================================================
+   AI INVESTMENT INTELLIGENCE
+   Phase 7
+   =========================================================== */
+
+/* ===========================================================
+   AI GRID
+   =========================================================== */
+
+.investment-ai{
+
+    display:grid;
+
+    grid-template-columns:1.5fr 1fr;
+
+    gap:28px;
+
+    align-items:start;
+
+}
+
+.investment-ai-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.investment-ai-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   AI OVERVIEW
+   =========================================================== */
+
+.ai-investment-overview{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+
+    color:white;
+
+    border-radius:28px;
+
+    padding:32px;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.ai-investment-overview::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:280px;
+
+    height:280px;
+
+    right:-80px;
+
+    top:-80px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.ai-investment-header{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+}
+
+.ai-investment-title{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+.ai-investment-subtitle{
+
+    margin-top:10px;
+
+    max-width:620px;
+
+    line-height:1.8;
+
+    color:rgba(255,255,255,.85);
+
+}
+
+.ai-investment-score{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    backdrop-filter:blur(8px);
+
+}
+
+/* ===========================================================
+   SMART INSIGHTS
+   =========================================================== */
+
+.ai-insights{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.ai-insight{
+
+    display:flex;
+
+    gap:18px;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s,
+
+        border-color .25s;
+
+}
+
+.ai-insight:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+.ai-insight-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+.ai-insight-content{
+
+    flex:1;
+
+}
+
+.ai-insight-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.ai-insight-text{
+
+    margin-top:8px;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   MARKET SENTIMENT
+   =========================================================== */
+
+.market-sentiment{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.market-sentiment-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:26px;
+
+    color:var(--color-text);
+
+}
+
+.sentiment-meter{
+
+    margin-bottom:30px;
+
+}
+
+.sentiment-bar{
+
+    width:100%;
+
+    height:14px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.sentiment-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #ef4444,
+            #f59e0b,
+            #22c55e
+        );
+
+}
+
+.sentiment-labels{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:10px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   OPPORTUNITIES
+   =========================================================== */
+
+.market-opportunities{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.market-opportunity{
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.market-opportunity-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+}
+
+.market-opportunity-name{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.market-confidence{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.market-opportunity-text{
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   AI RECOMMENDATIONS
+   =========================================================== */
+
+.ai-recommendations{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+}
+
+.ai-recommendations-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:24px;
+
+}
+
+.ai-recommendation{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.ai-recommendation:last-child{
+
+    border-bottom:none;
+
+}
+
+.ai-recommendation-left{
+
+    display:flex;
+
+    gap:14px;
+
+    align-items:center;
+
+}
+
+.ai-recommendation-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:18px;
+
+}
+
+.ai-recommendation-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.ai-recommendation-desc{
+
+    margin-top:5px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.ai-priority{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.ai-priority.high{
+
+    background:rgba(239,68,68,.10);
+
+    color:#ef4444;
+
+}
+
+.ai-priority.medium{
+
+    background:rgba(245,158,11,.10);
+
+    color:#f59e0b;
+
+}
+
+.ai-priority.low{
+
+    background:rgba(34,197,94,.10);
+
+    color:#22c55e;
+
+}
+
+/* ===========================================================
+   INVESTMENT ALERTS
+   =========================================================== */
+
+.investment-alerts{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.investment-alert{
+
+    display:flex;
+
+    gap:16px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    border-left:5px solid;
+
+}
+
+.investment-alert.buy{
+
+    background:rgba(34,197,94,.08);
+
+    border-color:#22c55e;
+
+}
+
+.investment-alert.sell{
+
+    background:rgba(239,68,68,.08);
+
+    border-color:#ef4444;
+
+}
+
+.investment-alert.watch{
+
+    background:rgba(245,158,11,.08);
+
+    border-color:#f59e0b;
+
+}
+
+.investment-alert-icon{
+
+    font-size:20px;
+
+    flex-shrink:0;
+
+}
+
+.investment-alert-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.investment-alert-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.investment-ai{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.ai-investment-overview,
+.market-sentiment,
+.ai-recommendations{
+
+    padding:22px;
+
+}
+
+.ai-investment-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+}
+
+.ai-recommendation{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.ai-investment-title{
+
+    font-size:22px;
+
+}
+
+.ai-investment-score{
+
+    width:80px;
+
+    height:80px;
+
+    font-size:28px;
+
+}
+
+.ai-insight{
+
+    flex-direction:column;
+
+}
+
+}
+/* ===========================================================
+   SYSTEM STATES
+   Phase 8
+   =========================================================== */
+
+/* ===========================================================
+   LOADING STATE
+   =========================================================== */
+
+.investments-loading{
+
+    position:relative;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    user-select:none;
+
+}
+
+.investments-loading::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.45),
+
+            transparent
+
+        );
+
+    animation:investmentShimmer 1.5s infinite;
+
+}
+
+[data-theme="dark"] .investments-loading::after{
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.08),
+
+            transparent
+
+        );
+
+}
+
+@keyframes investmentShimmer{
+
+    from{
+
+        transform:translateX(-100%);
+
+    }
+
+    to{
+
+        transform:translateX(100%);
+
+    }
+
+}
+
+/* ===========================================================
+   SKELETONS
+   =========================================================== */
+
+.investment-skeleton{
+
+    border-radius:12px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(148,163,184,.18),
+
+            rgba(148,163,184,.34),
+
+            rgba(148,163,184,.18)
+
+        );
+
+    background-size:300% 100%;
+
+    animation:investmentSkeleton 1.6s infinite;
+
+}
+
+.investment-skeleton.card{
+
+    width:100%;
+
+    height:190px;
+
+    border-radius:22px;
+
+}
+
+.investment-skeleton.chart{
+
+    width:100%;
+
+    height:360px;
+
+    border-radius:22px;
+
+}
+
+.investment-skeleton.text{
+
+    width:100%;
+
+    height:14px;
+
+}
+
+.investment-skeleton.title{
+
+    width:240px;
+
+    height:28px;
+
+}
+
+.investment-skeleton.avatar{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+}
+
+@keyframes investmentSkeleton{
+
+    0%{
+
+        background-position:300% 0;
+
+    }
+
+    100%{
+
+        background-position:-300% 0;
+
+    }
+
+}
+
+/* ===========================================================
+   EMPTY PORTFOLIO
+   =========================================================== */
+
+.investment-empty{
+
+    min-height:360px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border:2px dashed var(--color-border);
+
+    border-radius:24px;
+
+    background:var(--color-card);
+
+}
+
+.investment-empty-icon{
+
+    font-size:70px;
+
+    color:var(--color-text-muted);
+
+    opacity:.6;
+
+}
+
+.investment-empty-title{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.investment-empty-text{
+
+    max-width:520px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+.investment-empty-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   OFFLINE MODE
+   =========================================================== */
+
+.investment-offline{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    padding:18px 24px;
+
+    border-radius:18px;
+
+    background:#fef3c7;
+
+    border:1px solid #fcd34d;
+
+    color:#92400e;
+
+}
+
+.investment-offline-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.investment-offline-icon{
+
+    font-size:22px;
+
+}
+
+.investment-offline-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.investment-offline-text{
+
+    margin-top:5px;
+
+    font-size:13px;
+
+}
+
+/* ===========================================================
+   SYNCHRONIZATION
+   =========================================================== */
+
+.investment-sync{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:16px 20px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.investment-sync-dot{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:var(--color-success);
+
+    animation:investmentPulse 2s infinite;
+
+}
+
+.investment-sync.offline .investment-sync-dot{
+
+    background:var(--color-danger);
+
+}
+
+.investment-sync.syncing .investment-sync-dot{
+
+    background:var(--color-warning);
+
+}
+
+.investment-sync-label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+@keyframes investmentPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.35);
+
+        opacity:.45;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* ===========================================================
+   ALERTS
+   =========================================================== */
+
+.investment-message{
+
+    display:flex;
+
+    gap:16px;
+
+    padding:18px 22px;
+
+    border-radius:18px;
+
+    border-left:5px solid;
+
+}
+
+.investment-message.success{
+
+    background:rgba(34,197,94,.08);
+
+    border-color:#22c55e;
+
+}
+
+.investment-message.warning{
+
+    background:rgba(245,158,11,.08);
+
+    border-color:#f59e0b;
+
+}
+
+.investment-message.danger{
+
+    background:rgba(239,68,68,.08);
+
+    border-color:#ef4444;
+
+}
+
+.investment-message.info{
+
+    background:rgba(37,99,235,.08);
+
+    border-color:#2563eb;
+
+}
+
+.investment-message-icon{
+
+    font-size:20px;
+
+    flex-shrink:0;
+
+}
+
+.investment-message-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.investment-message-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   ERROR STATE
+   =========================================================== */
+
+.investment-error{
+
+    min-height:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:36px;
+
+    text-align:center;
+
+    border-radius:24px;
+
+    background:rgba(239,68,68,.05);
+
+    border:2px dashed rgba(239,68,68,.25);
+
+}
+
+.investment-error-icon{
+
+    font-size:60px;
+
+    color:#ef4444;
+
+}
+
+.investment-error-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.investment-error-text{
+
+    max-width:520px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+.investment-error-actions{
+
+    display:flex;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+/* ===========================================================
+   TOASTS
+   =========================================================== */
+
+.investment-toast-stack{
+
+    position:fixed;
+
+    top:24px;
+
+    right:24px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    z-index:9999;
+
+}
+
+.investment-toast{
+
+    width:340px;
+
+    max-width:calc(100vw - 40px);
+
+    padding:18px 20px;
+
+    border-radius:18px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.investment-toast-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.investment-toast-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.investment-offline{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.investment-empty{
+
+    min-height:300px;
+
+    padding:30px;
+
+}
+
+.investment-toast-stack{
+
+    left:16px;
+
+    right:16px;
+
+    top:16px;
+
+}
+
+.investment-toast{
+
+    width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.investment-empty-title,
+
+.investment-error-title{
+
+    font-size:20px;
+
+}
+
+.investment-empty-icon{
+
+    font-size:56px;
+
+}
+
+.investment-error-icon{
+
+    font-size:48px;
+
+}
+
+.investment-empty-actions,
+
+.investment-error-actions{
+
+    width:100%;
+
+    flex-direction:column;
+
+}
+
+}
+/* ===========================================================
+   ENTERPRISE POLISH
+   Phase 9
+   =========================================================== */
+
+/* ===========================================================
+   SMOOTH ANIMATIONS
+   =========================================================== */
+
+.investment-page *,
+.investments-page *{
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease,
+        opacity .25s ease;
+
+}
+
+@keyframes investmentFadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(18px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes investmentScale{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.96);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+.animate-investment{
+
+    animation:investmentFadeUp .45s ease both;
+
+}
+
+.animate-investment-scale{
+
+    animation:investmentScale .35s ease both;
+
+}
+
+/* ===========================================================
+   HOVER ELEVATION
+   =========================================================== */
+
+.performance-chart:hover,
+.roi-summary:hover,
+.investment-risk:hover,
+.investment-benchmarks:hover,
+.diversification-card:hover,
+.rebalancing-card:hover,
+.investment-forecast:hover,
+.scenario-card:hover,
+.passive-income:hover,
+.market-sentiment:hover,
+.ai-recommendations:hover,
+.order-panel:hover,
+.order-history:hover,
+.dividend-history:hover,
+.trade-timeline:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-xl);
+
+}
+
+/* ===========================================================
+   FOCUS ACCESSIBILITY
+   =========================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible{
+
+    outline:3px solid rgba(37,99,235,.35);
+
+    outline-offset:3px;
+
+    border-radius:10px;
+
+}
+
+button{
+
+    cursor:pointer;
+
+}
+
+/* ===========================================================
+   REDUCED MOTION
+   =========================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+*,
+*::before,
+*::after{
+
+    animation:none !important;
+
+    transition:none !important;
+
+    scroll-behavior:auto !important;
+
+}
+
+}
+
+/* ===========================================================
+   HIGH CONTRAST
+   =========================================================== */
+
+@media(prefers-contrast:more){
+
+.performance-chart,
+.roi-summary,
+.investment-risk,
+.investment-benchmarks,
+.diversification-card,
+.rebalancing-card,
+.investment-forecast,
+.scenario-card,
+.passive-income,
+.market-sentiment,
+.ai-recommendations{
+
+    border-width:2px;
+
+}
+
+}
+
+/* ===========================================================
+   PRINT SUPPORT
+   =========================================================== */
+
+@media print{
+
+body{
+
+    background:#ffffff !important;
+
+    color:#000000 !important;
+
+}
+
+.sidebar,
+.navbar,
+.header,
+.footer,
+button,
+.investment-toast-stack,
+.investment-sync,
+.investment-offline,
+.investment-alerts{
+
+    display:none !important;
+
+}
+
+.investment-page,
+.investments-page{
+
+    padding:0 !important;
+
+    margin:0 !important;
+
+    gap:18px;
+
+}
+
+.performance-chart,
+.roi-summary,
+.investment-risk,
+.investment-benchmarks,
+.diversification-card,
+.rebalancing-card,
+.investment-forecast,
+.scenario-card,
+.passive-income,
+.market-sentiment,
+.ai-recommendations,
+.order-panel,
+.order-history,
+.dividend-history,
+.trade-timeline{
+
+    break-inside:avoid;
+
+    page-break-inside:avoid;
+
+    box-shadow:none !important;
+
+    border:1px solid #999 !important;
+
+}
+
+}
+
+/* ===========================================================
+   DARK MODE ENHANCEMENTS
+   =========================================================== */
+
+[data-theme="dark"] .ai-investment-overview{
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45);
+
+}
+
+[data-theme="dark"] .investment-message.success{
+
+    background:rgba(34,197,94,.12);
+
+}
+
+[data-theme="dark"] .investment-message.warning{
+
+    background:rgba(245,158,11,.12);
+
+}
+
+[data-theme="dark"] .investment-message.danger{
+
+    background:rgba(239,68,68,.12);
+
+}
+
+[data-theme="dark"] .investment-message.info{
+
+    background:rgba(37,99,235,.12);
+
+}
+
+/* ===========================================================
+   CUSTOM SCROLLBAR
+   =========================================================== */
+
+.performance-chart-area::-webkit-scrollbar,
+.forecast-chart::-webkit-scrollbar,
+.order-history::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+.performance-chart-area::-webkit-scrollbar-thumb,
+.forecast-chart::-webkit-scrollbar-thumb,
+.order-history::-webkit-scrollbar-thumb{
+
+    background:rgba(100,116,139,.45);
+
+    border-radius:999px;
+
+}
+
+.performance-chart-area::-webkit-scrollbar-thumb:hover,
+.forecast-chart::-webkit-scrollbar-thumb:hover,
+.order-history::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-primary);
+
+}
+
+/* ===========================================================
+   GLASS EFFECT
+   =========================================================== */
+
+.glass-investment{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.72);
+
+    border:1px solid rgba(255,255,255,.35);
+
+}
+
+[data-theme="dark"] .glass-investment{
+
+    background:rgba(30,41,59,.55);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+/* ===========================================================
+   STATUS COLORS
+   =========================================================== */
+
+.status-profit{
+
+    color:var(--color-success);
+
+    font-weight:700;
+
+}
+
+.status-loss{
+
+    color:var(--color-danger);
+
+    font-weight:700;
+
+}
+
+.status-neutral{
+
+    color:var(--color-warning);
+
+    font-weight:700;
+
+}
+
+/* ===========================================================
+   FINAL RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.performance-chart-area,
+
+.forecast-chart{
+
+    min-height:280px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.ai-investment-header{
+
+    text-align:left;
+
+}
+
+.diversification-header,
+
+.performance-chart-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.performance-chart,
+.roi-summary,
+.investment-risk,
+.investment-benchmarks,
+.diversification-card,
+.rebalancing-card,
+.investment-forecast,
+.scenario-card,
+.passive-income,
+.market-sentiment,
+.ai-recommendations,
+.order-panel,
+.order-history,
+.dividend-history,
+.trade-timeline{
+
+    padding:18px;
+
+    border-radius:18px;
+
+}
+
+}

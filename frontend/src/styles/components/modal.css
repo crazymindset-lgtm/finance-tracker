@@ -1,0 +1,2455 @@
+/* ===========================================================
+   MODAL SYSTEM
+   Overlay • Container • Base Layout
+   =========================================================== */
+
+/* ===========================================================
+   OVERLAY
+   =========================================================== */
+
+.modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:32px;
+
+    background:rgba(15,23,42,.55);
+
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .30s ease,
+        visibility .30s ease;
+
+    z-index:500;
+
+}
+
+/* ===========================================================
+   ACTIVE
+   =========================================================== */
+
+.modal-overlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ===========================================================
+   MODAL
+   =========================================================== */
+
+.modal{
+
+    position:relative;
+
+    width:100%;
+    max-width:560px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-2xl);
+
+    transform:translateY(30px) scale(.96);
+
+    opacity:0;
+
+    transition:
+        transform .30s ease,
+        opacity .30s ease,
+        background .30s ease,
+        border-color .30s ease;
+
+}
+
+/* ===========================================================
+   OPEN
+   =========================================================== */
+
+.modal-overlay.show .modal{
+
+    transform:translateY(0) scale(1);
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   CLOSE STATE
+   =========================================================== */
+
+.modal.closing{
+
+    transform:translateY(20px) scale(.96);
+
+    opacity:0;
+
+}
+
+/* ===========================================================
+   SCROLLABLE
+   =========================================================== */
+
+.modal-scroll{
+
+    max-height:90vh;
+
+    overflow:hidden;
+
+}
+
+.modal-scroll .modal-body{
+
+    overflow-y:auto;
+
+}
+
+/* ===========================================================
+   ELEVATION
+   =========================================================== */
+
+.modal-elevated{
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.35),
+        0 10px 30px rgba(0,0,0,.18);
+
+}
+
+/* ===========================================================
+   CLICK BLOCK
+   =========================================================== */
+
+.modal-disable{
+
+    pointer-events:none;
+
+    opacity:.65;
+
+}
+
+/* ===========================================================
+   CLOSE BUTTON
+   =========================================================== */
+
+.modal-close{
+
+    position:absolute;
+
+    top:18px;
+
+    right:18px;
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:transparent;
+
+    color:var(--color-text-muted);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        color .25s,
+        transform .20s;
+
+    z-index:5;
+
+}
+
+.modal-close:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-danger);
+
+}
+
+.modal-close:active{
+
+    transform:scale(.94);
+
+}
+
+/* ===========================================================
+   BACKDROP VARIANTS
+   =========================================================== */
+
+.modal-overlay-dark{
+
+    background:rgba(0,0,0,.72);
+
+}
+
+.modal-overlay-light{
+
+    background:rgba(255,255,255,.55);
+
+}
+
+.modal-overlay-transparent{
+
+    background:transparent;
+
+}
+
+/* ===========================================================
+   BODY LOCK
+   =========================================================== */
+
+body.modal-open{
+
+    overflow:hidden;
+
+    touch-action:none;
+
+}
+/* ===========================================================
+   MODAL HEADER
+   =========================================================== */
+
+.modal-header{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:28px 30px 22px;
+
+    border-bottom:1px solid var(--color-border);
+
+    flex-shrink:0;
+
+    background:var(--color-card);
+
+}
+
+/* ===========================================================
+   HEADER CONTENT
+   =========================================================== */
+
+.modal-header-content{
+
+    flex:1;
+
+    min-width:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+/* ===========================================================
+   TITLE
+   =========================================================== */
+
+.modal-title{
+
+    margin:0;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+    color:var(--color-text);
+
+    letter-spacing:-.02em;
+
+}
+
+/* ===========================================================
+   SUBTITLE
+   =========================================================== */
+
+.modal-subtitle{
+
+    margin:0;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   DESCRIPTION
+   =========================================================== */
+
+.modal-description{
+
+    margin-top:4px;
+
+    font-size:14px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.6;
+
+}
+
+/* ===========================================================
+   HEADER ICON
+   =========================================================== */
+
+.modal-header-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    font-size:26px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   ICON VARIANTS
+   =========================================================== */
+
+.modal-header-icon.success{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.modal-header-icon.warning{
+
+    background:rgba(245,158,11,.12);
+
+    color:var(--color-warning);
+
+}
+
+.modal-header-icon.danger{
+
+    background:rgba(239,68,68,.12);
+
+    color:var(--color-danger);
+
+}
+
+.modal-header-icon.info{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   BADGE
+   =========================================================== */
+
+.modal-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:max-content;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-text-secondary);
+
+}
+
+.modal-badge.primary{
+
+    background:rgba(37,99,235,.12);
+
+    color:var(--color-primary);
+
+}
+
+.modal-badge.success{
+
+    background:rgba(34,197,94,.12);
+
+    color:var(--color-success);
+
+}
+
+.modal-badge.warning{
+
+    background:rgba(245,158,11,.12);
+
+    color:var(--color-warning);
+
+}
+
+.modal-badge.danger{
+
+    background:rgba(239,68,68,.12);
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   HEADER ACTIONS
+   =========================================================== */
+
+.modal-header-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   DIVIDER
+   =========================================================== */
+
+.modal-header-divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:var(--color-border);
+
+}
+
+/* ===========================================================
+   COMPACT HEADER
+   =========================================================== */
+
+.modal-header.compact{
+
+    padding:22px 24px 18px;
+
+}
+
+.modal-header.compact .modal-title{
+
+    font-size:20px;
+
+}
+
+.modal-header.compact .modal-header-icon{
+
+    width:46px;
+
+    height:46px;
+
+    font-size:22px;
+
+}
+
+/* ===========================================================
+   CENTERED HEADER
+   =========================================================== */
+
+.modal-header.center{
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+}
+
+.modal-header.center .modal-header-content{
+
+    align-items:center;
+
+}
+
+.modal-header.center .modal-title,
+
+.modal-header.center .modal-subtitle,
+
+.modal-header.center .modal-description{
+
+    text-align:center;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.modal-header{
+
+    padding:22px;
+
+    gap:16px;
+
+}
+
+.modal-title{
+
+    font-size:21px;
+
+}
+
+.modal-subtitle{
+
+    font-size:14px;
+
+}
+
+.modal-header-icon{
+
+    width:48px;
+
+    height:48px;
+
+    font-size:22px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.modal-header{
+
+    padding:20px 18px;
+
+}
+
+.modal-title{
+
+    font-size:19px;
+
+}
+
+.modal-header-icon{
+
+    width:44px;
+
+    height:44px;
+
+    border-radius:14px;
+
+    font-size:20px;
+
+}
+
+}
+/* ===========================================================
+   MODAL BODY
+   =========================================================== */
+
+.modal-body{
+
+    flex:1;
+
+    padding:30px;
+
+    overflow-y:auto;
+
+    background:var(--color-card);
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   COMPACT BODY
+   =========================================================== */
+
+.modal-body.compact{
+
+    padding:22px;
+
+}
+
+/* ===========================================================
+   LARGE BODY
+   =========================================================== */
+
+.modal-body.large{
+
+    padding:40px;
+
+}
+
+/* ===========================================================
+   BODY SECTION
+   =========================================================== */
+
+.modal-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.modal-section + .modal-section{
+
+    margin-top:32px;
+
+}
+
+/* ===========================================================
+   SECTION TITLE
+   =========================================================== */
+
+.modal-section-title{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   SECTION DESCRIPTION
+   =========================================================== */
+
+.modal-section-description{
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   DIVIDER
+   =========================================================== */
+
+.modal-divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:8px 0;
+
+}
+
+/* ===========================================================
+   BODY GRID
+   =========================================================== */
+
+.modal-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:20px;
+
+}
+
+.modal-grid-3{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,minmax(0,1fr));
+
+    gap:20px;
+
+}
+
+.modal-grid-4{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,minmax(0,1fr));
+
+    gap:20px;
+
+}
+
+/* ===========================================================
+   STACK
+   =========================================================== */
+
+.modal-stack{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* ===========================================================
+   INLINE
+   =========================================================== */
+
+.modal-inline{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   CONTENT BLOCK
+   =========================================================== */
+
+.modal-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+/* ===========================================================
+   INFO BOX
+   =========================================================== */
+
+.modal-info{
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:rgba(37,99,235,.08);
+
+    border:1px solid rgba(37,99,235,.18);
+
+}
+
+.modal-info-title{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:var(--color-primary);
+
+    margin-bottom:6px;
+
+}
+
+.modal-info-text{
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   SUCCESS BOX
+   =========================================================== */
+
+.modal-success{
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:rgba(34,197,94,.10);
+
+    border:1px solid rgba(34,197,94,.20);
+
+}
+
+/* ===========================================================
+   WARNING BOX
+   =========================================================== */
+
+.modal-warning{
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:rgba(245,158,11,.10);
+
+    border:1px solid rgba(245,158,11,.22);
+
+}
+
+/* ===========================================================
+   ERROR BOX
+   =========================================================== */
+
+.modal-error{
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:rgba(239,68,68,.10);
+
+    border:1px solid rgba(239,68,68,.20);
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.modal-empty{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    padding:60px 20px;
+
+    text-align:center;
+
+}
+
+.modal-empty-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:var(--color-bg-secondary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:34px;
+
+    color:var(--color-text-muted);
+
+}
+
+.modal-empty-title{
+
+    font-size:20px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.modal-empty-text{
+
+    max-width:420px;
+
+    font-size:14px;
+
+    color:var(--color-text-muted);
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+   SCROLLBAR
+   =========================================================== */
+
+.modal-body::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.modal-body::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.modal-body::-webkit-scrollbar-thumb{
+
+    background:var(--color-border);
+
+    border-radius:999px;
+
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.modal-body{
+
+    padding:22px;
+
+}
+
+.modal-body.large{
+
+    padding:28px;
+
+}
+
+.modal-grid,
+.modal-grid-3,
+.modal-grid-4{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.modal-body{
+
+    padding:18px;
+
+}
+
+.modal-section + .modal-section{
+
+    margin-top:24px;
+
+}
+
+.modal-empty{
+
+    padding:40px 10px;
+
+}
+
+.modal-empty-icon{
+
+    width:60px;
+
+    height:60px;
+
+    font-size:28px;
+
+}
+
+}
+/* ===========================================================
+   MODAL FOOTER
+   =========================================================== */
+
+.modal-footer{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    gap:14px;
+
+    padding:24px 30px;
+
+    border-top:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   LEFT & RIGHT
+   =========================================================== */
+
+.modal-footer-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-right:auto;
+
+}
+
+.modal-footer-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+/* ===========================================================
+   CENTERED FOOTER
+   =========================================================== */
+
+.modal-footer.center{
+
+    justify-content:center;
+
+}
+
+/* ===========================================================
+   SPACE BETWEEN
+   =========================================================== */
+
+.modal-footer.between{
+
+    justify-content:space-between;
+
+}
+
+/* ===========================================================
+   STICKY FOOTER
+   =========================================================== */
+
+.modal-footer.sticky{
+
+    position:sticky;
+
+    bottom:0;
+
+    z-index:2;
+
+    background:var(--color-card);
+
+    box-shadow:0 -8px 20px rgba(0,0,0,.05);
+
+}
+
+/* ===========================================================
+   FOOTER MESSAGE
+   =========================================================== */
+
+.modal-footer-text{
+
+    font-size:14px;
+
+    color:var(--color-text-muted);
+
+    line-height:1.6;
+
+}
+
+/* ===========================================================
+   BUTTON GROUP
+   =========================================================== */
+
+.modal-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   FULL WIDTH BUTTONS
+   =========================================================== */
+
+.modal-actions.block{
+
+    width:100%;
+
+}
+
+.modal-actions.block .btn{
+
+    flex:1;
+
+}
+
+/* ===========================================================
+   CONFIRMATION FOOTER
+   =========================================================== */
+
+.modal-confirm{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    width:100%;
+
+}
+
+.modal-confirm-message{
+
+    font-size:15px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.7;
+
+}
+
+.modal-confirm-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:14px;
+
+}
+
+/* ===========================================================
+   DANGER FOOTER
+   =========================================================== */
+
+.modal-footer-danger{
+
+    background:rgba(239,68,68,.04);
+
+    border-top:1px solid rgba(239,68,68,.15);
+
+}
+
+/* ===========================================================
+   SUCCESS FOOTER
+   =========================================================== */
+
+.modal-footer-success{
+
+    background:rgba(34,197,94,.04);
+
+    border-top:1px solid rgba(34,197,94,.15);
+
+}
+
+/* ===========================================================
+   WARNING FOOTER
+   =========================================================== */
+
+.modal-footer-warning{
+
+    background:rgba(245,158,11,.05);
+
+    border-top:1px solid rgba(245,158,11,.18);
+
+}
+
+/* ===========================================================
+   BUTTON SPACING
+   =========================================================== */
+
+.modal-footer .btn{
+
+    min-width:120px;
+
+}
+
+/* ===========================================================
+   LOADING STATE
+   =========================================================== */
+
+.modal-loading{
+
+    pointer-events:none;
+
+    opacity:.65;
+
+}
+
+.modal-loading .btn{
+
+    cursor:not-allowed;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.modal-footer{
+
+    padding:20px 22px;
+
+    flex-wrap:wrap;
+
+    justify-content:stretch;
+
+}
+
+.modal-footer-left{
+
+    width:100%;
+
+    margin:0;
+
+}
+
+.modal-footer-right{
+
+    width:100%;
+
+    justify-content:flex-end;
+
+}
+
+.modal-footer .btn{
+
+    flex:1;
+
+}
+
+.modal-confirm-actions{
+
+    flex-direction:column-reverse;
+
+}
+
+.modal-confirm-actions .btn{
+
+    width:100%;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.modal-footer{
+
+    padding:18px;
+
+}
+
+.modal-actions{
+
+    flex-direction:column;
+
+    width:100%;
+
+}
+
+.modal-actions .btn{
+
+    width:100%;
+
+}
+
+}
+/* ===========================================================
+   MODAL SIZES
+   =========================================================== */
+
+.modal-xs{
+
+    max-width:320px;
+
+}
+
+.modal-sm{
+
+    max-width:420px;
+
+}
+
+.modal-md{
+
+    max-width:560px;
+
+}
+
+.modal-lg{
+
+    max-width:760px;
+
+}
+
+.modal-xl{
+
+    max-width:960px;
+
+}
+
+.modal-2xl{
+
+    max-width:1200px;
+
+}
+
+.modal-full{
+
+    width:100%;
+
+    max-width:95vw;
+
+    max-height:95vh;
+
+}
+
+/* ===========================================================
+   FULLSCREEN
+   =========================================================== */
+
+.modal-fullscreen{
+
+    width:100vw;
+
+    height:100vh;
+
+    max-width:none;
+
+    max-height:none;
+
+    border-radius:0;
+
+    border:none;
+
+}
+
+/* ===========================================================
+   DRAWER
+   =========================================================== */
+
+.modal-drawer-right{
+
+    margin-left:auto;
+
+    width:480px;
+
+    max-width:100%;
+
+    height:100vh;
+
+    border-radius:0;
+
+    transform:translateX(100%);
+
+}
+
+.modal-overlay.show .modal-drawer-right{
+
+    transform:translateX(0);
+
+}
+
+.modal-drawer-left{
+
+    margin-right:auto;
+
+    width:480px;
+
+    max-width:100%;
+
+    height:100vh;
+
+    border-radius:0;
+
+    transform:translateX(-100%);
+
+}
+
+.modal-overlay.show .modal-drawer-left{
+
+    transform:translateX(0);
+
+}
+
+/* ===========================================================
+   TOP DRAWER
+   =========================================================== */
+
+.modal-drawer-top{
+
+    width:100%;
+
+    max-width:none;
+
+    margin-bottom:auto;
+
+    border-radius:0 0 24px 24px;
+
+    transform:translateY(-100%);
+
+}
+
+.modal-overlay.show .modal-drawer-top{
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   BOTTOM SHEET
+   =========================================================== */
+
+.modal-bottom-sheet{
+
+    width:100%;
+
+    max-width:720px;
+
+    margin-top:auto;
+
+    border-radius:24px 24px 0 0;
+
+    transform:translateY(100%);
+
+}
+
+.modal-overlay.show .modal-bottom-sheet{
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   CONFIRMATION MODAL
+   =========================================================== */
+
+.modal-confirmation{
+
+    max-width:480px;
+
+    text-align:center;
+
+}
+
+.modal-confirmation .modal-header{
+
+    justify-content:center;
+
+    border-bottom:none;
+
+}
+
+.modal-confirmation .modal-body{
+
+    text-align:center;
+
+}
+
+.modal-confirmation .modal-footer{
+
+    justify-content:center;
+
+}
+
+/* ===========================================================
+   SUCCESS MODAL
+   =========================================================== */
+
+.modal-success-layout{
+
+    text-align:center;
+
+}
+
+.modal-success-layout .modal-header{
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-bottom:none;
+
+}
+
+.modal-success-layout .modal-header-icon{
+
+    width:72px;
+
+    height:72px;
+
+    font-size:34px;
+
+}
+
+/* ===========================================================
+   ERROR MODAL
+   =========================================================== */
+
+.modal-error-layout{
+
+    text-align:center;
+
+}
+
+.modal-error-layout .modal-header{
+
+    flex-direction:column;
+
+    align-items:center;
+
+    border-bottom:none;
+
+}
+
+/* ===========================================================
+   IMAGE MODAL
+   =========================================================== */
+
+.modal-image{
+
+    max-width:1100px;
+
+}
+
+.modal-image img{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+/* ===========================================================
+   FORM MODAL
+   =========================================================== */
+
+.modal-form{
+
+    max-width:760px;
+
+}
+
+.modal-form .modal-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   TABLE MODAL
+   =========================================================== */
+
+.modal-table{
+
+    max-width:1200px;
+
+}
+
+.modal-table .modal-body{
+
+    padding:0;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:1024px){
+
+.modal-xl,
+.modal-2xl,
+.modal-table{
+
+    max-width:95vw;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.modal{
+
+    width:100%;
+
+    max-width:100%;
+
+}
+
+.modal-lg,
+.modal-xl,
+.modal-2xl{
+
+    max-width:100%;
+
+}
+
+.modal-drawer-left,
+.modal-drawer-right{
+
+    width:100%;
+
+}
+
+.modal-bottom-sheet{
+
+    max-width:100%;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.modal-overlay{
+
+    padding:10px;
+
+}
+
+.modal{
+
+    border-radius:18px;
+
+}
+
+.modal-bottom-sheet{
+
+    border-radius:18px 18px 0 0;
+
+}
+
+}
+/* ===========================================================
+   MODAL ANIMATIONS
+   =========================================================== */
+
+.modal{
+
+    opacity:0;
+
+    transform:translateY(24px) scale(.96);
+
+    transition:
+        opacity .28s ease,
+        transform .30s cubic-bezier(.2,.8,.2,1);
+
+}
+
+.modal-overlay.show .modal{
+
+    opacity:1;
+
+    transform:translateY(0) scale(1);
+
+}
+
+/* ===========================================================
+   SCALE IN
+   =========================================================== */
+
+.modal-scale{
+
+    transform:scale(.90);
+
+}
+
+.modal-overlay.show .modal-scale{
+
+    transform:scale(1);
+
+}
+
+/* ===========================================================
+   FADE
+   =========================================================== */
+
+.modal-fade{
+
+    transform:none;
+
+}
+
+.modal-overlay.show .modal-fade{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   SLIDE UP
+   =========================================================== */
+
+.modal-slide-up{
+
+    transform:translateY(80px);
+
+}
+
+.modal-overlay.show .modal-slide-up{
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   SLIDE DOWN
+   =========================================================== */
+
+.modal-slide-down{
+
+    transform:translateY(-80px);
+
+}
+
+.modal-overlay.show .modal-slide-down{
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   SLIDE LEFT
+   =========================================================== */
+
+.modal-slide-left{
+
+    transform:translateX(-80px);
+
+}
+
+.modal-overlay.show .modal-slide-left{
+
+    transform:translateX(0);
+
+}
+
+/* ===========================================================
+   SLIDE RIGHT
+   =========================================================== */
+
+.modal-slide-right{
+
+    transform:translateX(80px);
+
+}
+
+.modal-overlay.show .modal-slide-right{
+
+    transform:translateX(0);
+
+}
+
+/* ===========================================================
+   OVERLAY FADE
+   =========================================================== */
+
+.modal-overlay{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity .28s ease,
+        visibility .28s ease;
+
+}
+
+.modal-overlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ===========================================================
+   HEADER ANIMATION
+   =========================================================== */
+
+.modal-header{
+
+    animation:modalHeaderIn .35s ease both;
+
+}
+
+@keyframes modalHeaderIn{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(-12px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+/* ===========================================================
+   BODY ANIMATION
+   =========================================================== */
+
+.modal-body{
+
+    animation:modalBodyIn .40s ease both;
+
+}
+
+@keyframes modalBodyIn{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(12px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+/* ===========================================================
+   FOOTER ANIMATION
+   =========================================================== */
+
+.modal-footer{
+
+    animation:modalFooterIn .45s ease both;
+
+}
+
+@keyframes modalFooterIn{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+/* ===========================================================
+   BUTTON HOVER
+   =========================================================== */
+
+.modal-footer .btn{
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+
+}
+
+.modal-footer .btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.modal-footer .btn:active{
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   CLOSE BUTTON
+   =========================================================== */
+
+.modal-close{
+
+    transition:
+        transform .20s ease,
+        background .20s ease;
+
+}
+
+.modal-close:hover{
+
+    transform:rotate(90deg);
+
+}
+
+/* ===========================================================
+   SUCCESS ICON
+   =========================================================== */
+
+.modal-success-layout .modal-header-icon{
+
+    animation:successPop .5s ease;
+
+}
+
+@keyframes successPop{
+
+0%{
+
+    transform:scale(.5);
+
+    opacity:0;
+
+}
+
+70%{
+
+    transform:scale(1.1);
+
+}
+
+100%{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+
+}
+
+/* ===========================================================
+   ERROR SHAKE
+   =========================================================== */
+
+.modal-error-layout{
+
+    animation:errorShake .45s ease;
+
+}
+
+@keyframes errorShake{
+
+0%{transform:translateX(0);}
+
+20%{transform:translateX(-8px);}
+
+40%{transform:translateX(8px);}
+
+60%{transform:translateX(-6px);}
+
+80%{transform:translateX(6px);}
+
+100%{transform:translateX(0);}
+
+}
+
+/* ===========================================================
+   DRAWER TRANSITIONS
+   =========================================================== */
+
+.modal-drawer-left,
+.modal-drawer-right,
+.modal-drawer-top,
+.modal-bottom-sheet{
+
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+
+}
+
+/* ===========================================================
+   REDUCED MOTION
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+.modal,
+.modal-overlay,
+.modal-header,
+.modal-body,
+.modal-footer,
+.modal-success-layout,
+.modal-error-layout,
+.modal-close,
+.modal-footer .btn{
+
+    animation:none !important;
+
+    transition:none !important;
+
+}
+
+}
+/* ===========================================================
+   ACCESSIBILITY
+   =========================================================== */
+
+.modal:focus{
+
+    outline:none;
+
+}
+
+.modal:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:2px;
+
+}
+
+.modal-close:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:2px;
+
+}
+
+.modal-footer .btn:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:2px;
+
+}
+
+/* ===========================================================
+   SELECTION
+   =========================================================== */
+
+.modal ::selection{
+
+    background:rgba(37,99,235,.25);
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   IMAGE HANDLING
+   =========================================================== */
+
+.modal img{
+
+    max-width:100%;
+
+    display:block;
+
+    border-radius:inherit;
+
+}
+
+.modal figure{
+
+    margin:0;
+
+}
+
+.modal figcaption{
+
+    margin-top:12px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   VIDEO
+   =========================================================== */
+
+.modal video,
+.modal iframe{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:14px;
+
+}
+
+/* ===========================================================
+   DIVIDERS
+   =========================================================== */
+
+.modal-divider{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:24px 0;
+
+}
+
+/* ===========================================================
+   LISTS
+   =========================================================== */
+
+.modal ul,
+.modal ol{
+
+    padding-left:22px;
+
+}
+
+.modal li{
+
+    margin-bottom:8px;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   CODE BLOCKS
+   =========================================================== */
+
+.modal pre{
+
+    overflow:auto;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:var(--color-bg-secondary);
+
+    font-size:13px;
+
+}
+
+.modal code{
+
+    font-family:monospace;
+
+}
+
+/* ===========================================================
+   SCROLLBAR
+   =========================================================== */
+
+.modal-body::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.modal-body::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.modal-body::-webkit-scrollbar-thumb{
+
+    background:var(--color-border);
+
+    border-radius:999px;
+
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   LOADING OVERLAY
+   =========================================================== */
+
+.modal-loading-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(255,255,255,.65);
+
+    backdrop-filter:blur(3px);
+
+    z-index:10;
+
+}
+
+[data-theme="dark"] .modal-loading-overlay{
+
+    background:rgba(15,23,42,.65);
+
+}
+
+/* ===========================================================
+   PRINT
+   =========================================================== */
+
+@media print{
+
+.modal-overlay{
+
+    position:static;
+
+    background:none;
+
+}
+
+.modal{
+
+    box-shadow:none;
+
+    border:1px solid #ccc;
+
+    max-width:100%;
+
+}
+
+.modal-close{
+
+    display:none;
+
+}
+
+}
+
+/* ===========================================================
+   MOBILE IMPROVEMENTS
+   =========================================================== */
+
+@media (max-width:768px){
+
+.modal{
+
+    border-radius:18px;
+
+}
+
+.modal-header{
+
+    padding:20px;
+
+}
+
+.modal-body{
+
+    padding:20px;
+
+}
+
+.modal-footer{
+
+    padding:20px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.modal{
+
+    width:100%;
+
+    max-height:100vh;
+
+    border-radius:16px;
+
+}
+
+.modal-header-title{
+
+    font-size:18px;
+
+}
+
+.modal-body{
+
+    font-size:14px;
+
+}
+
+}
+
+/* ===========================================================
+   UTILITY HELPERS
+   =========================================================== */
+
+.modal-no-padding{
+
+    padding:0 !important;
+
+}
+
+.modal-text-center{
+
+    text-align:center;
+
+}
+
+.modal-text-left{
+
+    text-align:left;
+
+}
+
+.modal-text-right{
+
+    text-align:right;
+
+}
+
+.modal-hidden{
+
+    display:none !important;
+
+}
+
+.modal-flex{
+
+    display:flex;
+
+}
+
+.modal-flex-column{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.modal-gap-sm{
+
+    gap:12px;
+
+}
+
+.modal-gap-md{
+
+    gap:20px;
+
+}
+
+.modal-gap-lg{
+
+    gap:30px;
+
+}
+
+/* ===========================================================
+   END OF MODAL
+   =========================================================== */

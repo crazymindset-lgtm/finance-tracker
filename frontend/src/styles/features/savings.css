@@ -1,0 +1,4958 @@
+/* ===========================================================
+   SAVINGS PAGE
+   Phase 1
+   =========================================================== */
+
+/* ===========================================================
+   PAGE
+   =========================================================== */
+
+.savings-page{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:32px;
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.savings-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:24px;
+
+    flex-wrap:wrap;
+
+}
+
+.savings-header-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.savings-title{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.2;
+
+}
+
+.savings-subtitle{
+
+    font-size:15px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   HEADER ACTIONS
+   =========================================================== */
+
+.savings-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   OVERVIEW GRID
+   =========================================================== */
+
+.savings-overview{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(240px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   OVERVIEW CARD
+   =========================================================== */
+
+.savings-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.20);
+
+}
+
+/* ===========================================================
+   CARD HEADER
+   =========================================================== */
+
+.savings-card-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+.savings-card-icon{
+
+    width:54px;
+
+    height:54px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+/* ===========================================================
+   ICON COLORS
+   =========================================================== */
+
+.savings-total .savings-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+}
+
+.savings-goals .savings-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #22c55e,
+        #16a34a
+    );
+
+}
+
+.savings-interest .savings-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+}
+
+.savings-achieved .savings-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #f59e0b,
+        #d97706
+    );
+
+}
+
+/* ===========================================================
+   VALUES
+   =========================================================== */
+
+.savings-card-title{
+
+    font-size:13px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-card-value{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.1;
+
+}
+
+.savings-card-change{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.savings-card-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.savings-card-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   BODY
+   =========================================================== */
+
+.savings-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:30px;
+
+}
+
+/* ===========================================================
+   CONTENT
+   =========================================================== */
+
+.savings-content{
+
+    display:grid;
+
+    grid-template-columns:minmax(0,1fr);
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.savings-header{
+
+    align-items:flex-start;
+
+}
+
+.savings-actions{
+
+    width:100%;
+
+}
+
+.savings-overview{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-card{
+
+    padding:20px;
+
+}
+
+.savings-card-value{
+
+    font-size:28px;
+
+}
+
+}
+/* ===========================================================
+   SAVINGS GOALS
+   Phase 2
+   =========================================================== */
+
+/* ===========================================================
+   GOALS SECTION
+   =========================================================== */
+
+.savings-goals-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   SECTION HEADER
+   =========================================================== */
+
+.savings-section-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.savings-section-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-section-subtitle{
+
+    margin-top:6px;
+
+    font-size:14px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   GOALS GRID
+   =========================================================== */
+
+.savings-goals-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(340px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   GOAL CARD
+   =========================================================== */
+
+.savings-goal{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:26px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-goal:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   GOAL TOP
+   =========================================================== */
+
+.savings-goal-top{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+}
+
+.savings-goal-info{
+
+    display:flex;
+
+    gap:16px;
+
+    flex:1;
+
+}
+
+.savings-goal-icon{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:24px;
+
+    flex-shrink:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+}
+
+.savings-goal-details{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.savings-goal-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-goal-category{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   STATUS BADGES
+   =========================================================== */
+
+.savings-goal-status{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+.savings-goal-status.active{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+.savings-goal-status.completed{
+
+    background:rgba(34,197,94,.12);
+
+    color:var(--color-success);
+
+}
+
+.savings-goal-status.warning{
+
+    background:rgba(245,158,11,.12);
+
+    color:var(--color-warning);
+
+}
+
+.savings-goal-status.overdue{
+
+    background:rgba(239,68,68,.12);
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   AMOUNTS
+   =========================================================== */
+
+.savings-goal-amounts{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.savings-goal-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.savings-goal-label{
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-goal-value{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   PROGRESS
+   =========================================================== */
+
+.savings-progress{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.savings-progress-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.savings-progress-text{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-progress-percent{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+.savings-progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-progress-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    transition:width .45s ease;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--color-primary),
+            #3b82f6
+        );
+
+}
+
+/* ===========================================================
+   GOAL META
+   =========================================================== */
+
+.savings-goal-meta{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:16px;
+
+}
+
+.savings-meta-item{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.savings-meta-title{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-meta-value{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   ACTIONS
+   =========================================================== */
+
+.savings-goal-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   MILESTONES
+   =========================================================== */
+
+.savings-milestones{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.savings-milestone{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.savings-milestone-dot{
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+    background:var(--color-border);
+
+    flex-shrink:0;
+
+}
+
+.savings-milestone.completed .savings-milestone-dot{
+
+    background:var(--color-success);
+
+}
+
+.savings-milestone.active .savings-milestone-dot{
+
+    background:var(--color-primary);
+
+}
+
+.savings-milestone-label{
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   DEADLINE
+   =========================================================== */
+
+.savings-deadline{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:16px 18px;
+
+    border-radius:16px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-deadline-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-deadline-date{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.savings-goals-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.savings-goal-top{
+
+    flex-direction:column;
+
+}
+
+.savings-goal-amounts{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-goal-meta{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-goal-actions{
+
+    width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-goal{
+
+    padding:20px;
+
+}
+
+.savings-goal-icon{
+
+    width:50px;
+
+    height:50px;
+
+    font-size:20px;
+
+}
+
+.savings-goal-title{
+
+    font-size:16px;
+
+}
+
+.savings-goal-value{
+
+    font-size:20px;
+
+}
+
+}
+/* ===========================================================
+   SAVINGS ANALYTICS
+   Phase 3
+   =========================================================== */
+
+/* ===========================================================
+   ANALYTICS SECTION
+   =========================================================== */
+
+.savings-analytics{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   ANALYTICS GRID
+   =========================================================== */
+
+.savings-analytics-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(340px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   ANALYTICS CARD
+   =========================================================== */
+
+.savings-analytics-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-analytics-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   CARD HEADER
+   =========================================================== */
+
+.savings-analytics-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:22px;
+
+}
+
+.savings-analytics-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-analytics-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.08),
+            rgba(37,99,235,.03)
+        );
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+/* ===========================================================
+   PRIMARY VALUE
+   =========================================================== */
+
+.savings-analytics-value{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1;
+
+    color:var(--color-text);
+
+}
+
+.savings-analytics-label{
+
+    margin-top:10px;
+
+    color:var(--color-text-muted);
+
+    font-size:13px;
+
+}
+
+/* ===========================================================
+   CHANGE
+   =========================================================== */
+
+.savings-analytics-change{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:18px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+.savings-analytics-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.savings-analytics-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+.savings-analytics-change.neutral{
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   CHART CONTAINER
+   =========================================================== */
+
+.savings-chart{
+
+    width:100%;
+
+    height:320px;
+
+    margin-top:18px;
+
+}
+
+/* ===========================================================
+   CONTRIBUTION HISTORY
+   =========================================================== */
+
+.savings-history{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.savings-history-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.savings-history-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.savings-history-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+.savings-history-title{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.savings-history-date{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-history-amount{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   MONTHLY PERFORMANCE
+   =========================================================== */
+
+.savings-months{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+
+    gap:18px;
+
+}
+
+.savings-month{
+
+    background:var(--color-bg-secondary);
+
+    border-radius:18px;
+
+    padding:18px;
+
+}
+
+.savings-month-name{
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-month-total{
+
+    margin-top:10px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-month-growth{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.savings-month-growth.positive{
+
+    color:var(--color-success);
+
+}
+
+.savings-month-growth.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   SAVINGS HEALTH SCORE
+   =========================================================== */
+
+.savings-health{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-health-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.savings-health-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-health-subtitle{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-health-score{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   AI INSIGHTS
+   =========================================================== */
+
+.savings-insights{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.savings-insight{
+
+    display:flex;
+
+    gap:16px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.05),
+            rgba(37,99,235,.02)
+        );
+
+    border:1px solid rgba(37,99,235,.08);
+
+}
+
+.savings-insight-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    background:#fff;
+
+    color:var(--color-primary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.savings-insight-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-insight-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   PROJECTION
+   =========================================================== */
+
+.savings-projection{
+
+    margin-top:24px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34,197,94,.08),
+            rgba(34,197,94,.03)
+        );
+
+    border:1px solid rgba(34,197,94,.12);
+
+}
+
+.savings-projection-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+.savings-projection-text{
+
+    margin-top:10px;
+
+    line-height:1.8;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.savings-analytics-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.savings-health{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+}
+
+.savings-months{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-chart{
+
+    height:240px;
+
+}
+
+.savings-history-item{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:8px;
+
+}
+
+.savings-insight{
+
+    flex-direction:column;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-analytics-card{
+
+    padding:18px;
+
+}
+
+.savings-analytics-value{
+
+    font-size:28px;
+
+}
+
+.savings-health-score{
+
+    font-size:34px;
+
+}
+
+}
+/* ===========================================================
+   AUTOMATIC SAVINGS
+   Phase 4
+   =========================================================== */
+
+/* ===========================================================
+   AUTO SAVINGS SECTION
+   =========================================================== */
+
+.savings-automation{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   AUTOMATION GRID
+   =========================================================== */
+
+.savings-automation-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(340px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   AUTOMATION CARD
+   =========================================================== */
+
+.savings-auto-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:26px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-auto-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   CARD HEADER
+   =========================================================== */
+
+.savings-auto-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.savings-auto-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.savings-auto-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+.savings-auto-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-auto-subtitle{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   TOGGLE
+   =========================================================== */
+
+.savings-toggle{
+
+    position:relative;
+
+    width:58px;
+
+    height:32px;
+
+    border-radius:999px;
+
+    background:#d1d5db;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.savings-toggle.active{
+
+    background:var(--color-primary);
+
+}
+
+.savings-toggle::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:4px;
+
+    left:4px;
+
+    width:24px;
+
+    height:24px;
+
+    border-radius:50%;
+
+    background:white;
+
+    transition:.25s;
+
+}
+
+.savings-toggle.active::after{
+
+    left:30px;
+
+}
+
+/* ===========================================================
+   RULE DETAILS
+   =========================================================== */
+
+.savings-rule{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.savings-rule:last-child{
+
+    border-bottom:none;
+
+}
+
+.savings-rule-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-rule-value{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   CONTRIBUTION SCHEDULE
+   =========================================================== */
+
+.savings-schedule{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.savings-schedule-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-schedule-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+.savings-schedule-name{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-schedule-date{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-schedule-amount{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   FREQUENCY BADGES
+   =========================================================== */
+
+.savings-frequency{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.savings-frequency.daily{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.savings-frequency.weekly{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+.savings-frequency.monthly{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   SMART RULES
+   =========================================================== */
+
+.savings-smart-rules{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.savings-smart-rule{
+
+    display:flex;
+
+    gap:14px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.05),
+            rgba(37,99,235,.02)
+        );
+
+    border:1px solid rgba(37,99,235,.08);
+
+}
+
+.savings-smart-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    color:var(--color-primary);
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.savings-smart-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-smart-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   NEXT CONTRIBUTION
+   =========================================================== */
+
+.savings-next-contribution{
+
+    margin-top:24px;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34,197,94,.08),
+            rgba(34,197,94,.03)
+        );
+
+    border:1px solid rgba(34,197,94,.12);
+
+}
+
+.savings-next-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+.savings-next-date{
+
+    margin-top:10px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.savings-next-amount{
+
+    margin-top:8px;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.savings-automation-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.savings-auto-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:16px;
+
+}
+
+.savings-rule{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:8px;
+
+}
+
+.savings-schedule-item{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+}
+
+.savings-smart-rule{
+
+    flex-direction:column;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-auto-card{
+
+    padding:20px;
+
+}
+
+.savings-auto-icon{
+
+    width:50px;
+
+    height:50px;
+
+    font-size:20px;
+
+}
+
+.savings-next-amount{
+
+    font-size:22px;
+
+}
+
+}
+/* ===========================================================
+   INTEREST & INVESTMENT SAVINGS
+   Phase 5
+   =========================================================== */
+
+/* ===========================================================
+   INVESTMENT SECTION
+   =========================================================== */
+
+.savings-investments{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   GRID
+   =========================================================== */
+
+.savings-investment-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(340px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   CARD
+   =========================================================== */
+
+.savings-investment-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:26px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-investment-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.savings-investment-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:24px;
+
+}
+
+.savings-investment-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.savings-investment-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #6d28d9
+        );
+
+    color:white;
+
+    font-size:24px;
+
+}
+
+.savings-investment-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-investment-subtitle{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RETURNS
+   =========================================================== */
+
+.savings-return{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:22px;
+
+}
+
+.savings-return-box{
+
+    background:var(--color-bg-secondary);
+
+    border-radius:18px;
+
+    padding:18px;
+
+}
+
+.savings-return-label{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+}
+
+.savings-return-value{
+
+    margin-top:10px;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   INTEREST BAR
+   =========================================================== */
+
+.savings-interest-progress{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.savings-interest-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.savings-interest-bar{
+
+    width:100%;
+
+    height:12px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-interest-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8b5cf6,
+            #3b82f6
+        );
+
+    transition:width .45s ease;
+
+}
+
+/* ===========================================================
+   COMPOUND TABLE
+   =========================================================== */
+
+.savings-compound{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    margin-top:24px;
+
+}
+
+.savings-compound-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.savings-compound-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.savings-compound-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-compound-value{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   GROWTH TIMELINE
+   =========================================================== */
+
+.savings-growth{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.savings-growth-item{
+
+    display:flex;
+
+    gap:18px;
+
+    position:relative;
+
+}
+
+.savings-growth-item:not(:last-child)::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:12px;
+
+    top:26px;
+
+    bottom:-22px;
+
+    width:2px;
+
+    background:var(--color-border);
+
+}
+
+.savings-growth-dot{
+
+    width:26px;
+
+    height:26px;
+
+    border-radius:50%;
+
+    background:#8b5cf6;
+
+    flex-shrink:0;
+
+}
+
+.savings-growth-content{
+
+    flex:1;
+
+}
+
+.savings-growth-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-growth-description{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   MATURITY
+   =========================================================== */
+
+.savings-maturity{
+
+    margin-top:24px;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,.08),
+            rgba(59,130,246,.04)
+        );
+
+    border:1px solid rgba(139,92,246,.15);
+
+}
+
+.savings-maturity-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:#7c3aed;
+
+}
+
+.savings-maturity-date{
+
+    margin-top:10px;
+
+    font-size:14px;
+
+    color:var(--color-text);
+
+}
+
+.savings-maturity-value{
+
+    margin-top:10px;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#7c3aed;
+
+}
+
+/* ===========================================================
+   INVESTMENT OPTIONS
+   =========================================================== */
+
+.savings-products{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+
+}
+
+.savings-product{
+
+    padding:20px;
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    background:var(--color-card);
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.savings-product:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-md);
+
+    border-color:var(--color-primary);
+
+}
+
+.savings-product-name{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-product-rate{
+
+    margin-top:10px;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:#7c3aed;
+
+}
+
+.savings-product-duration{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.savings-investment-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.savings-return{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-products{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-investment-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:16px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-investment-card{
+
+    padding:20px;
+
+}
+
+.savings-return-value{
+
+    font-size:22px;
+
+}
+
+.savings-maturity-value{
+
+    font-size:24px;
+
+}
+
+}
+/* ===========================================================
+   SAVINGS ACHIEVEMENTS
+   Phase 6
+   =========================================================== */
+
+/* ===========================================================
+   ACHIEVEMENTS SECTION
+   =========================================================== */
+
+.savings-achievements{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   GRID
+   =========================================================== */
+
+.savings-achievements-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(320px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   ACHIEVEMENT CARD
+   =========================================================== */
+
+.savings-achievement{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-achievement:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(245,158,11,.25);
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.savings-achievement-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.savings-achievement-icon{
+
+    width:64px;
+
+    height:64px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #d97706
+        );
+
+    color:white;
+
+    font-size:28px;
+
+}
+
+.savings-achievement-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-achievement-subtitle{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   PROGRESS
+   =========================================================== */
+
+.savings-achievement-progress{
+
+    margin-top:24px;
+
+}
+
+.savings-achievement-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+}
+
+.savings-achievement-percent{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:#d97706;
+
+}
+
+.savings-achievement-bar{
+
+    width:100%;
+
+    height:12px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-achievement-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #f59e0b,
+            #fbbf24
+        );
+
+}
+
+/* ===========================================================
+   STREAK CARD
+   =========================================================== */
+
+.savings-streak{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:24px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,158,11,.08),
+            rgba(251,191,36,.04)
+        );
+
+    border:1px solid rgba(245,158,11,.18);
+
+}
+
+.savings-streak-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.savings-streak-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-streak-text{
+
+    color:var(--color-text-muted);
+
+    font-size:14px;
+
+}
+
+.savings-streak-days{
+
+    font-size:46px;
+
+    font-weight:700;
+
+    color:#f59e0b;
+
+}
+
+/* ===========================================================
+   BADGES
+   =========================================================== */
+
+.savings-badges{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+
+    gap:18px;
+
+}
+
+.savings-badge{
+
+    padding:20px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    transition:.25s;
+
+}
+
+.savings-badge:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.savings-badge-icon{
+
+    width:60px;
+
+    height:60px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #d97706
+        );
+
+    color:white;
+
+    font-size:26px;
+
+}
+
+.savings-badge-name{
+
+    margin-top:14px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-badge-status{
+
+    margin-top:8px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   SAVINGS CHALLENGES
+   =========================================================== */
+
+.savings-challenges{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.savings-challenge{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-challenge-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.savings-challenge-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-challenge-description{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-challenge-reward{
+
+    color:#f59e0b;
+
+    font-weight:700;
+
+}
+
+/* ===========================================================
+   REWARD CARD
+   =========================================================== */
+
+.savings-reward{
+
+    padding:24px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34,197,94,.08),
+            rgba(34,197,94,.03)
+        );
+
+    border:1px solid rgba(34,197,94,.15);
+
+}
+
+.savings-reward-icon{
+
+    font-size:54px;
+
+    color:var(--color-success);
+
+}
+
+.savings-reward-title{
+
+    margin-top:18px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+.savings-reward-text{
+
+    margin-top:12px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   CELEBRATION
+   =========================================================== */
+
+.savings-celebration{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:16px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,158,11,.10),
+            rgba(251,191,36,.05)
+        );
+
+}
+
+.savings-celebration-icon{
+
+    font-size:34px;
+
+    animation:savingsCelebrate 1.5s infinite;
+
+}
+
+.savings-celebration-text{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:#d97706;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.savings-achievements-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.savings-streak{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+}
+
+.savings-challenge{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:14px;
+
+}
+
+.savings-badges{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-badges{
+
+    grid-template-columns:1fr;
+
+}
+
+.savings-streak-days{
+
+    font-size:36px;
+
+}
+
+.savings-achievement{
+
+    padding:20px;
+
+}
+
+}
+
+/* ===========================================================
+   ANIMATION
+   =========================================================== */
+
+@keyframes savingsCelebrate{
+
+0%{
+
+    transform:rotate(0deg) scale(1);
+
+}
+
+25%{
+
+    transform:rotate(-12deg) scale(1.08);
+
+}
+
+50%{
+
+    transform:rotate(12deg) scale(1.15);
+
+}
+
+75%{
+
+    transform:rotate(-8deg) scale(1.08);
+
+}
+
+100%{
+
+    transform:rotate(0deg) scale(1);
+
+}
+
+}
+/* ===========================================================
+   AI SAVINGS ADVISOR
+   Phase 7
+   =========================================================== */
+
+/* ===========================================================
+   AI SECTION
+   =========================================================== */
+
+.savings-ai{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   AI GRID
+   =========================================================== */
+
+.savings-ai-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(340px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   AI CARD
+   =========================================================== */
+
+.savings-ai-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:26px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-ai-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.20);
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.savings-ai-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.savings-ai-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.savings-ai-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color:white;
+
+    font-size:24px;
+
+}
+
+.savings-ai-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-ai-subtitle{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   SCORE
+   =========================================================== */
+
+.savings-ai-score{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-ai-score-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.savings-ai-score-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-ai-score-text{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-ai-score-value{
+
+    font-size:46px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   RECOMMENDATIONS
+   =========================================================== */
+
+.savings-recommendations{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.savings-recommendation{
+
+    display:flex;
+
+    gap:16px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.05),
+            rgba(37,99,235,.02)
+        );
+
+    border:1px solid rgba(37,99,235,.08);
+
+    transition:.25s;
+
+}
+
+.savings-recommendation:hover{
+
+    transform:translateY(-3px);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+.savings-recommendation-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    color:var(--color-primary);
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.savings-recommendation-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-recommendation-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   OPPORTUNITIES
+   =========================================================== */
+
+.savings-opportunities{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.savings-opportunity{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-opportunity-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-opportunity-subtitle{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-opportunity-value{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   FORECAST
+   =========================================================== */
+
+.savings-forecast{
+
+    padding:24px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.08),
+            rgba(59,130,246,.03)
+        );
+
+    border:1px solid rgba(37,99,235,.12);
+
+}
+
+.savings-forecast-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+.savings-forecast-value{
+
+    margin-top:14px;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-forecast-text{
+
+    margin-top:12px;
+
+    line-height:1.8;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   OPTIMIZATION LIST
+   =========================================================== */
+
+.savings-optimization{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.savings-optimization-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.savings-optimization-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.savings-optimization-label{
+
+    font-size:14px;
+
+    color:var(--color-text);
+
+}
+
+.savings-optimization-result{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+/* ===========================================================
+   INSIGHT TAGS
+   =========================================================== */
+
+.savings-insight-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+.savings-insight-tag{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+/* ===========================================================
+   SMART ALERT
+   =========================================================== */
+
+.savings-smart-alert{
+
+    display:flex;
+
+    gap:16px;
+
+    align-items:flex-start;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,158,11,.08),
+            rgba(245,158,11,.03)
+        );
+
+    border:1px solid rgba(245,158,11,.16);
+
+}
+
+.savings-smart-alert-icon{
+
+    font-size:24px;
+
+    color:var(--color-warning);
+
+}
+
+.savings-smart-alert-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-warning);
+
+}
+
+.savings-smart-alert-text{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.savings-ai-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.savings-ai-score{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+}
+
+.savings-opportunity{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+}
+
+.savings-recommendation{
+
+    flex-direction:column;
+
+}
+
+.savings-smart-alert{
+
+    flex-direction:column;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-ai-card{
+
+    padding:20px;
+
+}
+
+.savings-ai-score-value{
+
+    font-size:36px;
+
+}
+
+.savings-forecast-value{
+
+    font-size:28px;
+
+}
+
+}
+/* ===========================================================
+   LOADING & SYSTEM STATES
+   Phase 8
+   =========================================================== */
+
+/* ===========================================================
+   LOADING CONTAINER
+   =========================================================== */
+
+.savings-loading{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   SKELETON
+   =========================================================== */
+
+.savings-skeleton{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:#e5e7eb;
+
+    border-radius:12px;
+
+}
+
+.savings-skeleton::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    transform:translateX(-100%);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.65),
+            transparent
+        );
+
+    animation:savingsSkeleton 1.4s infinite;
+
+}
+
+.savings-skeleton-title{
+
+    width:220px;
+
+    height:26px;
+
+}
+
+.savings-skeleton-text{
+
+    width:100%;
+
+    height:14px;
+
+}
+
+.savings-skeleton-text.short{
+
+    width:60%;
+
+}
+
+.savings-skeleton-value{
+
+    width:140px;
+
+    height:36px;
+
+}
+
+.savings-skeleton-circle{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+}
+
+.savings-skeleton-card{
+
+    padding:24px;
+
+    border-radius:22px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.savings-empty{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:70px 40px;
+
+    border:2px dashed var(--color-border);
+
+    border-radius:24px;
+
+    background:var(--color-card);
+
+}
+
+.savings-empty-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.08),
+            rgba(37,99,235,.02)
+        );
+
+    color:var(--color-primary);
+
+    font-size:40px;
+
+}
+
+.savings-empty-title{
+
+    margin-top:24px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-empty-text{
+
+    margin-top:14px;
+
+    max-width:480px;
+
+    line-height:1.8;
+
+    color:var(--color-text-muted);
+
+}
+
+.savings-empty-actions{
+
+    display:flex;
+
+    gap:16px;
+
+    margin-top:28px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+/* ===========================================================
+   OFFLINE MODE
+   =========================================================== */
+
+.savings-offline{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    padding:18px 22px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,158,11,.08),
+            rgba(245,158,11,.03)
+        );
+
+    border:1px solid rgba(245,158,11,.18);
+
+}
+
+.savings-offline-icon{
+
+    font-size:24px;
+
+    color:var(--color-warning);
+
+}
+
+.savings-offline-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-warning);
+
+}
+
+.savings-offline-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   SYNC STATUS
+   =========================================================== */
+
+.savings-sync{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:18px 22px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.savings-sync-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.savings-sync-indicator{
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+}
+
+.savings-sync-indicator.synced{
+
+    background:var(--color-success);
+
+}
+
+.savings-sync-indicator.syncing{
+
+    background:var(--color-warning);
+
+    animation:savingsPulse 1.5s infinite;
+
+}
+
+.savings-sync-indicator.failed{
+
+    background:var(--color-danger);
+
+}
+
+.savings-sync-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.savings-sync-time{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   CONNECTION STATUS
+   =========================================================== */
+
+.savings-status{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.savings-status-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.savings-status-badge.online{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.savings-status-badge.offline{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+.savings-status-badge.pending{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+/* ===========================================================
+   ERROR PANEL
+   =========================================================== */
+
+.savings-error{
+
+    display:flex;
+
+    gap:16px;
+
+    align-items:flex-start;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(239,68,68,.08),
+            rgba(239,68,68,.03)
+        );
+
+    border:1px solid rgba(239,68,68,.15);
+
+}
+
+.savings-error-icon{
+
+    font-size:24px;
+
+    color:var(--color-danger);
+
+}
+
+.savings-error-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-danger);
+
+}
+
+.savings-error-text{
+
+    margin-top:8px;
+
+    line-height:1.8;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+}
+
+.savings-error-actions{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:18px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+
+@keyframes savingsSkeleton{
+
+100%{
+
+    transform:translateX(100%);
+
+}
+
+}
+
+@keyframes savingsPulse{
+
+0%{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+
+50%{
+
+    transform:scale(1.25);
+
+    opacity:.5;
+
+}
+
+100%{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.savings-sync{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.savings-offline{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.savings-error{
+
+    flex-direction:column;
+
+}
+
+.savings-empty{
+
+    padding:50px 24px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.savings-empty-title{
+
+    font-size:20px;
+
+}
+
+.savings-empty-icon{
+
+    width:70px;
+
+    height:70px;
+
+    font-size:30px;
+
+}
+
+.savings-empty-actions{
+
+    width:100%;
+
+    flex-direction:column;
+
+}
+
+}
+/* ===========================================================
+   ENTERPRISE POLISH
+   Phase 9
+   =========================================================== */
+
+/* ===========================================================
+   UNIVERSAL HOVER
+   =========================================================== */
+
+.savings-hover{
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.savings-hover:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   FADE ANIMATION
+   =========================================================== */
+
+.savings-fade{
+
+    animation:savingsFade .45s ease;
+
+}
+
+/* ===========================================================
+   SCALE ANIMATION
+   =========================================================== */
+
+.savings-scale{
+
+    animation:savingsScale .30s ease;
+
+}
+
+/* ===========================================================
+   GLASS EFFECT
+   =========================================================== */
+
+.savings-glass{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.72);
+
+}
+
+[data-theme="dark"] .savings-glass{
+
+    background:rgba(17,24,39,.72);
+
+}
+
+/* ===========================================================
+   STICKY HEADER
+   =========================================================== */
+
+.savings-sticky{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:25;
+
+    background:var(--color-card);
+
+}
+
+/* ===========================================================
+   DIVIDER
+   =========================================================== */
+
+.savings-divider{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:48px 0;
+
+}
+
+/* ===========================================================
+   STATUS PILLS
+   =========================================================== */
+
+.savings-pill{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.savings-pill::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+}
+
+.savings-pill.success{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.savings-pill.success::before{
+
+    background:var(--color-success);
+
+}
+
+.savings-pill.warning{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+.savings-pill.warning::before{
+
+    background:var(--color-warning);
+
+}
+
+.savings-pill.danger{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+.savings-pill.danger::before{
+
+    background:var(--color-danger);
+
+}
+
+.savings-pill.primary{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+.savings-pill.primary::before{
+
+    background:var(--color-primary);
+
+}
+
+/* ===========================================================
+   LIVE INDICATOR
+   =========================================================== */
+
+.savings-live{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:.08em;
+
+    text-transform:uppercase;
+
+    color:var(--color-success);
+
+}
+
+.savings-live::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--color-success);
+
+    animation:savingsLive 1.6s infinite;
+
+}
+
+/* ===========================================================
+   ACCESSIBILITY
+   =========================================================== */
+
+.savings-page button:focus-visible,
+.savings-page input:focus-visible,
+.savings-page select:focus-visible,
+.savings-page textarea:focus-visible,
+.savings-page a:focus-visible{
+
+    outline:3px solid rgba(37,99,235,.30);
+
+    outline-offset:2px;
+
+    border-radius:8px;
+
+}
+
+/* ===========================================================
+   REDUCED MOTION
+   =========================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+
+    animation-duration:.01ms !important;
+
+    animation-iteration-count:1 !important;
+
+    transition-duration:.01ms !important;
+
+    scroll-behavior:auto !important;
+
+}
+
+}
+
+/* ===========================================================
+   HIGH CONTRAST
+   =========================================================== */
+
+@media(prefers-contrast:more){
+
+.savings-card,
+.savings-goal,
+.savings-investment-card,
+.savings-achievement,
+.savings-ai-card{
+
+    border-width:2px;
+
+}
+
+}
+
+/* ===========================================================
+   PRINT MODE
+   =========================================================== */
+
+@media print{
+
+body{
+
+    background:#fff;
+
+}
+
+.savings-actions,
+.savings-empty-actions,
+.savings-toggle,
+.savings-status,
+.savings-sync,
+.savings-offline,
+.savings-error-actions{
+
+    display:none !important;
+
+}
+
+.savings-card,
+.savings-goal,
+.savings-investment-card,
+.savings-achievement,
+.savings-ai-card{
+
+    box-shadow:none;
+
+    border:1px solid #ccc;
+
+}
+
+}
+
+/* ===========================================================
+   LARGE DISPLAYS
+   =========================================================== */
+
+@media(min-width:1600px){
+
+.savings-page{
+
+    max-width:1800px;
+
+    margin:auto;
+
+}
+
+.savings-overview{
+
+    grid-template-columns:repeat(4,1fr);
+
+}
+
+.savings-goals-grid{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+.savings-investment-grid{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+.savings-ai-grid{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+/* ===========================================================
+   SMALL DEVICES
+   =========================================================== */
+
+@media(max-width:480px){
+
+.savings-title{
+
+    font-size:24px;
+
+}
+
+.savings-card{
+
+    padding:18px;
+
+}
+
+.savings-goal{
+
+    padding:18px;
+
+}
+
+.savings-investment-card{
+
+    padding:18px;
+
+}
+
+.savings-achievement{
+
+    padding:18px;
+
+}
+
+.savings-ai-card{
+
+    padding:18px;
+
+}
+
+}
+
+/* ===========================================================
+   CUSTOM SCROLLBAR
+   =========================================================== */
+
+.savings-page::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+.savings-page::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.savings-page::-webkit-scrollbar-thumb{
+
+    background:var(--color-border);
+
+    border-radius:999px;
+
+}
+
+.savings-page::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+
+@keyframes savingsFade{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(12px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+@keyframes savingsScale{
+
+from{
+
+    opacity:0;
+
+    transform:scale(.97);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+}
+
+@keyframes savingsLive{
+
+0%{
+
+    transform:scale(.8);
+
+    opacity:.5;
+
+}
+
+50%{
+
+    transform:scale(1.25);
+
+    opacity:1;
+
+}
+
+100%{
+
+    transform:scale(.8);
+
+    opacity:.5;
+
+}
+
+}

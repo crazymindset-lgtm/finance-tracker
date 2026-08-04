@@ -1,0 +1,655 @@
+/* ===========================================================
+   COLOR UTILITIES
+   =========================================================== */
+
+/* ===========================================================
+   TEXT COLORS
+   =========================================================== */
+
+.text-primary{
+
+    color:var(--color-primary);
+
+}
+
+.text-secondary{
+
+    color:var(--color-text-secondary);
+
+}
+
+.text-muted{
+
+    color:var(--color-text-muted);
+
+}
+
+.text-success{
+
+    color:var(--color-success);
+
+}
+
+.text-danger{
+
+    color:var(--color-danger);
+
+}
+
+.text-warning{
+
+    color:var(--color-warning);
+
+}
+
+.text-info{
+
+    color:var(--color-info);
+
+}
+
+.text-white{
+
+    color:#fff;
+
+}
+
+.text-black{
+
+    color:#000;
+
+}
+
+/* ===========================================================
+   BACKGROUND COLORS
+   =========================================================== */
+
+.bg-primary{
+
+    background:var(--color-primary);
+
+}
+
+.bg-secondary{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.bg-card{
+
+    background:var(--color-card);
+
+}
+
+.bg-success{
+
+    background:var(--color-success);
+
+}
+
+.bg-danger{
+
+    background:var(--color-danger);
+
+}
+
+.bg-warning{
+
+    background:var(--color-warning);
+
+}
+
+.bg-info{
+
+    background:var(--color-info);
+
+}
+
+.bg-white{
+
+    background:#fff;
+
+}
+
+.bg-transparent{
+
+    background:transparent;
+
+}
+
+/* ===========================================================
+   SOFT BACKGROUNDS
+   =========================================================== */
+
+.bg-primary-soft{
+
+    background:rgba(37,99,235,.08);
+
+}
+
+.bg-success-soft{
+
+    background:rgba(34,197,94,.10);
+
+}
+
+.bg-danger-soft{
+
+    background:rgba(239,68,68,.10);
+
+}
+
+.bg-warning-soft{
+
+    background:rgba(245,158,11,.10);
+
+}
+
+.bg-info-soft{
+
+    background:rgba(14,165,233,.10);
+
+}
+
+/* ===========================================================
+   BORDER COLORS
+   =========================================================== */
+
+.border{
+
+    border:1px solid var(--color-border);
+
+}
+
+.border-primary{
+
+    border:1px solid var(--color-primary);
+
+}
+
+.border-success{
+
+    border:1px solid var(--color-success);
+
+}
+
+.border-danger{
+
+    border:1px solid var(--color-danger);
+
+}
+
+.border-warning{
+
+    border:1px solid var(--color-warning);
+
+}
+
+.border-info{
+
+    border:1px solid var(--color-info);
+
+}
+
+.border-none{
+
+    border:none;
+
+}
+
+/* ===========================================================
+   STATUS BADGES
+   =========================================================== */
+
+.badge-success{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.badge-danger{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+.badge-warning{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+.badge-info{
+
+    background:rgba(14,165,233,.10);
+
+    color:var(--color-info);
+
+}
+
+.badge-primary{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+/* ===========================================================
+   COLOR UTILITIES
+   Phase 2
+   =========================================================== */
+
+/* ===========================================================
+   OPACITY
+   =========================================================== */
+
+.opacity-0{
+
+    opacity:0;
+
+}
+
+.opacity-10{
+
+    opacity:.1;
+
+}
+
+.opacity-20{
+
+    opacity:.2;
+
+}
+
+.opacity-30{
+
+    opacity:.3;
+
+}
+
+.opacity-40{
+
+    opacity:.4;
+
+}
+
+.opacity-50{
+
+    opacity:.5;
+
+}
+
+.opacity-60{
+
+    opacity:.6;
+
+}
+
+.opacity-70{
+
+    opacity:.7;
+
+}
+
+.opacity-80{
+
+    opacity:.8;
+
+}
+
+.opacity-90{
+
+    opacity:.9;
+
+}
+
+.opacity-100{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   GRADIENT BACKGROUNDS
+   =========================================================== */
+
+.bg-gradient-primary{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-primary),
+
+            #3b82f6
+
+        );
+
+}
+
+.bg-gradient-success{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-success),
+
+            #4ade80
+
+        );
+
+}
+
+.bg-gradient-danger{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-danger),
+
+            #fb7185
+
+        );
+
+}
+
+.bg-gradient-warning{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-warning),
+
+            #fbbf24
+
+        );
+
+}
+
+.bg-gradient-info{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-info),
+
+            #38bdf8
+
+        );
+
+}
+
+.bg-gradient-dark{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #0f172a,
+
+            #1e293b
+
+        );
+
+}
+
+/* ===========================================================
+   HOVER COLORS
+   =========================================================== */
+
+.hover-primary:hover{
+
+    color:var(--color-primary);
+
+}
+
+.hover-success:hover{
+
+    color:var(--color-success);
+
+}
+
+.hover-danger:hover{
+
+    color:var(--color-danger);
+
+}
+
+.hover-warning:hover{
+
+    color:var(--color-warning);
+
+}
+
+.hover-info:hover{
+
+    color:var(--color-info);
+
+}
+
+.hover-bg-primary:hover{
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+}
+
+.hover-bg-success:hover{
+
+    background:var(--color-success);
+
+    color:#fff;
+
+}
+
+.hover-bg-danger:hover{
+
+    background:var(--color-danger);
+
+    color:#fff;
+
+}
+
+.hover-bg-warning:hover{
+
+    background:var(--color-warning);
+
+    color:#fff;
+
+}
+
+.hover-bg-info:hover{
+
+    background:var(--color-info);
+
+    color:#fff;
+
+}
+
+/* ===========================================================
+   SVG FILL
+   =========================================================== */
+
+.fill-primary{
+
+    fill:var(--color-primary);
+
+}
+
+.fill-success{
+
+    fill:var(--color-success);
+
+}
+
+.fill-danger{
+
+    fill:var(--color-danger);
+
+}
+
+.fill-warning{
+
+    fill:var(--color-warning);
+
+}
+
+.fill-info{
+
+    fill:var(--color-info);
+
+}
+
+.fill-white{
+
+    fill:#fff;
+
+}
+
+.fill-current{
+
+    fill:currentColor;
+
+}
+
+/* ===========================================================
+   STROKE UTILITIES
+   =========================================================== */
+
+.stroke-primary{
+
+    stroke:var(--color-primary);
+
+}
+
+.stroke-success{
+
+    stroke:var(--color-success);
+
+}
+
+.stroke-danger{
+
+    stroke:var(--color-danger);
+
+}
+
+.stroke-warning{
+
+    stroke:var(--color-warning);
+
+}
+
+.stroke-info{
+
+    stroke:var(--color-info);
+
+}
+
+.stroke-current{
+
+    stroke:currentColor;
+
+}
+
+/* ===========================================================
+   CARET COLOR
+   =========================================================== */
+
+.caret-primary{
+
+    caret-color:var(--color-primary);
+
+}
+
+.caret-success{
+
+    caret-color:var(--color-success);
+
+}
+
+.caret-danger{
+
+    caret-color:var(--color-danger);
+
+}
+
+.caret-warning{
+
+    caret-color:var(--color-warning);
+
+}
+
+.caret-info{
+
+    caret-color:var(--color-info);
+
+}
+
+/* ===========================================================
+   TEXT SELECTION
+   =========================================================== */
+
+.selection-primary::selection{
+
+    background:rgba(37,99,235,.20);
+
+    color:inherit;
+
+}
+
+.selection-success::selection{
+
+    background:rgba(34,197,94,.20);
+
+    color:inherit;
+
+}
+
+.selection-danger::selection{
+
+    background:rgba(239,68,68,.20);
+
+    color:inherit;
+
+}
+
+.selection-warning::selection{
+
+    background:rgba(245,158,11,.20);
+
+    color:inherit;
+
+}
+
+.selection-info::selection{
+
+    background:rgba(14,165,233,.20);
+
+    color:inherit;
+
+}

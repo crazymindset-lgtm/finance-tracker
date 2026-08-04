@@ -1,0 +1,92 @@
+/* ==========================================================
+   FINSIGHT DESIGN TOKENS
+   Centralized theme variables for the dashboard experience
+========================================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #3b82f6;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #06b6d4;
+
+  --background: #0f172a;
+  --background-secondary: #111827;
+  --surface: #1e293b;
+  --surface-hover: #273449;
+  --surface-strong: #243447;
+  --card: #1e293b;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #020617;
+
+  --border: #334155;
+  --border-strong: #475569;
+
+  --shadow-sm: 0 8px 24px rgba(2, 6, 23, 0.2);
+  --shadow-md: 0 12px 30px rgba(2, 6, 23, 0.28);
+  --shadow-lg: 0 18px 42px rgba(2, 6, 23, 0.36);
+  --shadow-glow: 0 0 0 1px rgba(37, 99, 235, 0.16), 0 12px 28px rgba(37, 99, 235, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 2.75rem;
+  --spacing-3xl: 3.5rem;
+
+  --font-family: "Inter", "Segoe UI", sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+
+  --transition-fast: 0.16s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.card,
+.dashboard-card,
+.settings-summary,
+.profile-card,
+.timeline-card,
+.settings-card,
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-primary { color: var(--primary); }
+
+.surface-soft {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+}

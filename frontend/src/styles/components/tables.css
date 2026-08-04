@@ -1,0 +1,543 @@
+/* ===========================================================
+   TABLE COMPONENT
+   =========================================================== */
+
+.table-wrapper{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    background:var(--color-card);
+
+    box-shadow:var(--shadow-sm);
+}
+
+.table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:900px;
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.table thead{
+
+    background:var(--color-bg-secondary);
+
+    border-bottom:1px solid var(--color-border);
+}
+
+.table th{
+
+    padding:18px 22px;
+
+    text-align:left;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-text-secondary);
+
+    white-space:nowrap;
+
+    text-transform:uppercase;
+
+    letter-spacing:.04em;
+}
+
+.table th.sortable{
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:.25s;
+}
+
+.table th.sortable:hover{
+
+    color:var(--color-primary);
+}
+
+/* ===========================================================
+   BODY
+   =========================================================== */
+
+.table tbody tr{
+
+    transition:
+        background .20s,
+        transform .20s;
+}
+
+.table tbody tr:not(:last-child){
+
+    border-bottom:1px solid var(--color-border);
+}
+
+.table tbody tr:hover{
+
+    background:rgba(37,99,235,.04);
+}
+
+.table td{
+
+    padding:18px 22px;
+
+    font-size:14px;
+
+    color:var(--color-text-secondary);
+
+    vertical-align:middle;
+}
+
+/* ===========================================================
+   ROW STATES
+   =========================================================== */
+
+.table-row-selected{
+
+    background:rgba(37,99,235,.08);
+}
+
+.table-row-danger{
+
+    background:rgba(239,68,68,.05);
+}
+
+.table-row-success{
+
+    background:rgba(34,197,94,.05);
+}
+
+/* ===========================================================
+   CELL TYPES
+   =========================================================== */
+
+.table-title{
+
+    font-weight:600;
+
+    color:var(--color-text);
+}
+
+.table-subtitle{
+
+    display:block;
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+}
+
+.table-number{
+
+    text-align:right;
+
+    font-weight:600;
+
+    font-variant-numeric:tabular-nums;
+}
+
+.table-date{
+
+    white-space:nowrap;
+
+    color:var(--color-text-muted);
+}
+
+/* ===========================================================
+   USER CELL
+   =========================================================== */
+
+.table-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+.table-avatar{
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-dark)
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#fff;
+
+    font-weight:700;
+
+    flex-shrink:0;
+}
+
+.table-user-info{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.table-user-name{
+
+    font-weight:600;
+
+    color:var(--color-text);
+}
+
+.table-user-email{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+}
+
+/* ===========================================================
+   BADGES
+   =========================================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+.badge-success{
+
+    background:rgba(34,197,94,.15);
+
+    color:var(--color-success);
+}
+
+.badge-warning{
+
+    background:rgba(245,158,11,.15);
+
+    color:var(--color-warning);
+}
+
+.badge-danger{
+
+    background:rgba(239,68,68,.15);
+
+    color:var(--color-danger);
+}
+
+.badge-info{
+
+    background:rgba(37,99,235,.15);
+
+    color:var(--color-primary);
+}
+
+.badge-neutral{
+
+    background:rgba(148,163,184,.15);
+
+    color:var(--color-text-muted);
+}
+
+/* ===========================================================
+   ACTIONS
+   =========================================================== */
+
+.table-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    gap:10px;
+}
+
+.table-action{
+
+    width:36px;
+    height:36px;
+
+    border-radius:10px;
+
+    background:transparent;
+
+    border:1px solid var(--color-border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    color:var(--color-text-muted);
+
+    transition:.25s;
+}
+
+.table-action:hover{
+
+    background:rgba(37,99,235,.08);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+}
+
+/* ===========================================================
+   CHECKBOX COLUMN
+   =========================================================== */
+
+.table-checkbox{
+
+    width:18px;
+    height:18px;
+
+    accent-color:var(--color-primary);
+
+    cursor:pointer;
+}
+
+/* ===========================================================
+   PAGINATION
+   =========================================================== */
+
+.table-pagination{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    padding:18px 24px;
+
+    border-top:1px solid var(--color-border);
+
+    background:var(--color-bg-secondary);
+}
+
+.table-pagination-info{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+}
+
+.table-pagination-controls{
+
+    display:flex;
+
+    gap:10px;
+}
+
+.table-page{
+
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    border:1px solid var(--color-border);
+
+    background:transparent;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.table-page:hover{
+
+    background:rgba(37,99,235,.08);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+}
+
+.table-page.active{
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+    border-color:var(--color-primary);
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.table-empty{
+
+    padding:70px 20px;
+
+    text-align:center;
+}
+
+.table-empty-icon{
+
+    font-size:54px;
+
+    opacity:.4;
+
+    margin-bottom:16px;
+}
+
+.table-empty-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:10px;
+}
+
+.table-empty-description{
+
+    color:var(--color-text-muted);
+
+    max-width:420px;
+
+    margin:auto;
+
+    line-height:1.7;
+}
+
+/* ===========================================================
+   LOADING
+   =========================================================== */
+
+.table-loading td{
+
+    height:60px;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.04),
+        transparent
+    );
+
+    animation:tableLoading 1.4s infinite;
+}
+
+@keyframes tableLoading{
+
+from{
+
+    background-position:-500px;
+}
+
+to{
+
+    background-position:500px;
+}
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:992px){
+
+.table{
+
+    min-width:760px;
+}
+
+}
+
+@media (max-width:768px){
+
+.table th,
+.table td{
+
+    padding:16px;
+}
+
+.table-pagination{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+}
+
+}
+
+@media (max-width:480px){
+
+.table{
+
+    min-width:680px;
+}
+
+.table-avatar{
+
+    width:34px;
+    height:34px;
+}
+
+.table-user-name{
+
+    font-size:13px;
+}
+
+.table-user-email{
+
+    display:none;
+}
+
+}

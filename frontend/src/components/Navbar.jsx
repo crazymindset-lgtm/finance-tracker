@@ -1,62 +1,132 @@
 export default function Navbar() {
-  return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: "20px",
-        padding: "10px 0",
-      }}
-    >
+    return (
+        <header className="navbar">
 
-      {/* Left: Page Title */}
-      <div>
-        <h2 style={{ margin: 0 }}>Dashboard</h2>
-        <p className="muted" style={{ margin: 0 }}>
-          Financial Behavior Overview
-        </p>
-      </div>
+            <div className="navbar-container">
 
-      {/* Center: Search */}
-      <div>
-        <input
-          placeholder="Search transactions, banks, categories..."
-          style={{
-            padding: "10px",
-            borderRadius: "8px",
-            border: "1px solid rgba(255,255,255,0.1)",
-            background: "#111a2e",
-            color: "white",
-            width: "300px",
-            outline: "none",
-          }}
-        />
-      </div>
+                {/* LEFT */}
 
-      {/* Right: User Area */}
-      <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                <div className="navbar-left">
 
-        <span style={{ fontSize: "18px" }}>🔔</span>
+                    <button
+                        className="navbar-menu-toggle"
+                        title="Toggle Sidebar"
+                    >
+                        ☰
+                    </button>
 
-        <div
-          style={{
-            width: "35px",
-            height: "35px",
-            borderRadius: "50%",
-            background: "#22c55e",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontWeight: "bold",
-            color: "black",
-          }}
-        >
-          U
-        </div>
+                    <div className="navbar-brand">
 
-      </div>
+                        <div className="navbar-brand-icon">
+                            💰
+                        </div>
 
-    </div>
-  )
+                        <div className="navbar-brand-text">
+
+                            <div className="navbar-brand-title">
+                                Finance Behavior Dashboard
+                            </div>
+
+                            <div className="navbar-brand-subtitle">
+                                Smart Financial Intelligence
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {/* CENTER */}
+
+                <div className="navbar-center">
+
+                    <div className="navbar-search">
+
+                        <div className="navbar-search-wrapper">
+
+                            <span className="navbar-search-icon">
+                                🔍
+                            </span>
+
+                            <input
+                                className="navbar-search-input"
+                                type="text"
+                                placeholder="Search transactions, categories, banks..."
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {/* RIGHT */}
+
+                <div className="navbar-right">
+
+                    <div className="navbar-actions">
+
+                        <button className="navbar-action">
+
+                            <span className="navbar-action-icon">
+                                🔔
+                            </span>
+
+                            <span className="navbar-badge">
+                                3
+                            </span>
+
+                        </button>
+
+                        <button className="navbar-action">
+
+                            <span className="navbar-action-icon">
+                                💬
+                            </span>
+
+                        </button>
+
+                        <button className="navbar-action">
+
+                            <span className="navbar-action-icon">
+                                ⚙️
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <div className="navbar-divider"></div>
+
+                    <div className="navbar-profile">
+
+                        <div className="navbar-avatar">
+                            U
+                        </div>
+
+                        <div className="navbar-user">
+
+                            <div className="navbar-user-name">
+                                User Account
+                            </div>
+
+                            <div className="navbar-user-role">
+                                Premium
+                            </div>
+
+                        </div>
+
+                        <div className="navbar-profile-arrow">
+                            ▼
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+    );
 }

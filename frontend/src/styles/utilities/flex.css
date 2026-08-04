@@ -1,0 +1,1710 @@
+/* ===========================================================
+   FLEX UTILITIES
+   Phase 1
+   =========================================================== */
+
+/* ===========================================================
+   FLEX CONTAINER
+   =========================================================== */
+
+.flex{
+
+    display:flex;
+
+}
+
+.inline-flex{
+
+    display:inline-flex;
+
+}
+
+/* ===========================================================
+   FLEX DIRECTION
+   =========================================================== */
+
+.flex-row{
+
+    flex-direction:row;
+
+}
+
+.flex-row-reverse{
+
+    flex-direction:row-reverse;
+
+}
+
+.flex-column{
+
+    flex-direction:column;
+
+}
+
+.flex-column-reverse{
+
+    flex-direction:column-reverse;
+
+}
+
+/* ===========================================================
+   FLEX WRAP
+   =========================================================== */
+
+.flex-wrap{
+
+    flex-wrap:wrap;
+
+}
+
+.flex-nowrap{
+
+    flex-wrap:nowrap;
+
+}
+
+.flex-wrap-reverse{
+
+    flex-wrap:wrap-reverse;
+
+}
+
+/* ===========================================================
+   JUSTIFY CONTENT
+   =========================================================== */
+
+.justify-start{
+
+    justify-content:flex-start;
+
+}
+
+.justify-end{
+
+    justify-content:flex-end;
+
+}
+
+.justify-center{
+
+    justify-content:center;
+
+}
+
+.justify-between{
+
+    justify-content:space-between;
+
+}
+
+.justify-around{
+
+    justify-content:space-around;
+
+}
+
+.justify-evenly{
+
+    justify-content:space-evenly;
+
+}
+
+/* ===========================================================
+   ALIGN ITEMS
+   =========================================================== */
+
+.items-start{
+
+    align-items:flex-start;
+
+}
+
+.items-end{
+
+    align-items:flex-end;
+
+}
+
+.items-center{
+
+    align-items:center;
+
+}
+
+.items-baseline{
+
+    align-items:baseline;
+
+}
+
+.items-stretch{
+
+    align-items:stretch;
+
+}
+
+/* ===========================================================
+   ALIGN CONTENT
+   =========================================================== */
+
+.content-start{
+
+    align-content:flex-start;
+
+}
+
+.content-end{
+
+    align-content:flex-end;
+
+}
+
+.content-center{
+
+    align-content:center;
+
+}
+
+.content-between{
+
+    align-content:space-between;
+
+}
+
+.content-around{
+
+    align-content:space-around;
+
+}
+
+.content-evenly{
+
+    align-content:space-evenly;
+
+}
+
+.content-stretch{
+
+    align-content:stretch;
+
+}
+
+/* ===========================================================
+   ALIGN SELF
+   =========================================================== */
+
+.self-auto{
+
+    align-self:auto;
+
+}
+
+.self-start{
+
+    align-self:flex-start;
+
+}
+
+.self-end{
+
+    align-self:flex-end;
+
+}
+
+.self-center{
+
+    align-self:center;
+
+}
+
+.self-baseline{
+
+    align-self:baseline;
+
+}
+
+.self-stretch{
+
+    align-self:stretch;
+
+}
+
+/* ===========================================================
+   FLEX GROW
+   =========================================================== */
+
+.flex-grow{
+
+    flex-grow:1;
+
+}
+
+.flex-grow-0{
+
+    flex-grow:0;
+
+}
+
+/* ===========================================================
+   FLEX SHRINK
+   =========================================================== */
+
+.flex-shrink{
+
+    flex-shrink:1;
+
+}
+
+.flex-shrink-0{
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   FLEX BASIS
+   =========================================================== */
+
+.basis-auto{
+
+    flex-basis:auto;
+
+}
+
+.basis-0{
+
+    flex-basis:0;
+
+}
+
+.basis-full{
+
+    flex-basis:100%;
+
+}
+
+/* ===========================================================
+   COMMON FLEX SHORTCUTS
+   =========================================================== */
+
+.flex-1{
+
+    flex:1 1 0%;
+
+}
+
+.flex-auto{
+
+    flex:1 1 auto;
+
+}
+
+.flex-initial{
+
+    flex:0 1 auto;
+
+}
+
+.flex-none{
+
+    flex:none;
+
+}
+/* ===========================================================
+   FLEX UTILITIES
+   Phase 2
+   =========================================================== */
+
+/* ===========================================================
+   GAP
+   =========================================================== */
+
+.gap-0{
+
+    gap:0;
+
+}
+
+.gap-4{
+
+    gap:4px;
+
+}
+
+.gap-8{
+
+    gap:8px;
+
+}
+
+.gap-12{
+
+    gap:12px;
+
+}
+
+.gap-16{
+
+    gap:16px;
+
+}
+
+.gap-20{
+
+    gap:20px;
+
+}
+
+.gap-24{
+
+    gap:24px;
+
+}
+
+.gap-32{
+
+    gap:32px;
+
+}
+
+.gap-40{
+
+    gap:40px;
+
+}
+
+.gap-48{
+
+    gap:48px;
+
+}
+
+/* ===========================================================
+   ROW GAP
+   =========================================================== */
+
+.row-gap-0{
+
+    row-gap:0;
+
+}
+
+.row-gap-8{
+
+    row-gap:8px;
+
+}
+
+.row-gap-12{
+
+    row-gap:12px;
+
+}
+
+.row-gap-16{
+
+    row-gap:16px;
+
+}
+
+.row-gap-20{
+
+    row-gap:20px;
+
+}
+
+.row-gap-24{
+
+    row-gap:24px;
+
+}
+
+.row-gap-32{
+
+    row-gap:32px;
+
+}
+
+/* ===========================================================
+   COLUMN GAP
+   =========================================================== */
+
+.col-gap-0{
+
+    column-gap:0;
+
+}
+
+.col-gap-8{
+
+    column-gap:8px;
+
+}
+
+.col-gap-12{
+
+    column-gap:12px;
+
+}
+
+.col-gap-16{
+
+    column-gap:16px;
+
+}
+
+.col-gap-20{
+
+    column-gap:20px;
+
+}
+
+.col-gap-24{
+
+    column-gap:24px;
+
+}
+
+.col-gap-32{
+
+    column-gap:32px;
+
+}
+
+/* ===========================================================
+   ORDER
+   =========================================================== */
+
+.order-first{
+
+    order:-999;
+
+}
+
+.order-last{
+
+    order:999;
+
+}
+
+.order-0{
+
+    order:0;
+
+}
+
+.order-1{
+
+    order:1;
+
+}
+
+.order-2{
+
+    order:2;
+
+}
+
+.order-3{
+
+    order:3;
+
+}
+
+.order-4{
+
+    order:4;
+
+}
+
+.order-5{
+
+    order:5;
+
+}
+
+.order-auto{
+
+    order:initial;
+
+}
+
+/* ===========================================================
+   COMMON FLEX LAYOUTS
+   =========================================================== */
+
+.flex-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.flex-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.flex-around{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+}
+
+.flex-evenly{
+
+    display:flex;
+
+    justify-content:space-evenly;
+
+    align-items:center;
+
+}
+
+.flex-start{
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+}
+
+.flex-end{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+}
+
+.flex-column-center{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.flex-column-between{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+}
+
+.flex-column-start{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.flex-column-end{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+}
+
+/* ===========================================================
+   RESPONSIVE FLEX
+   =========================================================== */
+
+@media(max-width:1200px){
+
+.lg-flex-column{
+
+    flex-direction:column;
+
+}
+
+.lg-flex-row{
+
+    flex-direction:row;
+
+}
+
+.lg-flex-wrap{
+
+    flex-wrap:wrap;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.md-flex-column{
+
+    flex-direction:column;
+
+}
+
+.md-flex-row{
+
+    flex-direction:row;
+
+}
+
+.md-flex-wrap{
+
+    flex-wrap:wrap;
+
+}
+
+.md-items-start{
+
+    align-items:flex-start;
+
+}
+
+.md-items-center{
+
+    align-items:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.sm-flex-column{
+
+    flex-direction:column;
+
+}
+
+.sm-flex-row{
+
+    flex-direction:row;
+
+}
+
+.sm-flex-wrap{
+
+    flex-wrap:wrap;
+
+}
+
+.sm-justify-center{
+
+    justify-content:center;
+
+}
+
+.sm-items-center{
+
+    align-items:center;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.xs-flex-column{
+
+    flex-direction:column;
+
+}
+
+.xs-flex-row{
+
+    flex-direction:row;
+
+}
+
+.xs-flex-wrap{
+
+    flex-wrap:wrap;
+
+}
+
+}
+
+/* ===========================================================
+   SAFE ALIGNMENT
+   =========================================================== */
+
+.justify-safe-center{
+
+    justify-content:safe center;
+
+}
+
+.items-safe-center{
+
+    align-items:safe center;
+
+}
+
+/* ===========================================================
+   FLEX UTILITIES
+   =========================================================== */
+
+.flex-fill{
+
+    flex:1 1 auto;
+
+}
+
+.flex-equal>*{
+
+    flex:1;
+
+}
+
+.flex-no-grow{
+
+    flex-grow:0;
+
+}
+
+.flex-no-shrink{
+
+    flex-shrink:0;
+
+}
+/* ===========================================================
+   FLEX UTILITIES
+   Phase 3
+   =========================================================== */
+
+/* ===========================================================
+   AUTO MARGINS
+   =========================================================== */
+
+.ml-auto{
+
+    margin-left:auto;
+
+}
+
+.mr-auto{
+
+    margin-right:auto;
+
+}
+
+.mt-auto{
+
+    margin-top:auto;
+
+}
+
+.mb-auto{
+
+    margin-bottom:auto;
+
+}
+
+.mx-auto{
+
+    margin-left:auto;
+
+    margin-right:auto;
+
+}
+
+.my-auto{
+
+    margin-top:auto;
+
+    margin-bottom:auto;
+
+}
+
+/* ===========================================================
+   FLEX ROW HELPERS
+   =========================================================== */
+
+.flex-row-start{
+
+    display:flex;
+
+    flex-direction:row;
+
+    justify-content:flex-start;
+
+    align-items:flex-start;
+
+}
+
+.flex-row-center{
+
+    display:flex;
+
+    flex-direction:row;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.flex-row-end{
+
+    display:flex;
+
+    flex-direction:row;
+
+    justify-content:flex-end;
+
+    align-items:flex-end;
+
+}
+
+.flex-row-between{
+
+    display:flex;
+
+    flex-direction:row;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.flex-row-around{
+
+    display:flex;
+
+    flex-direction:row;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+}
+
+/* ===========================================================
+   COLUMN HELPERS
+   =========================================================== */
+
+.flex-stack{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.flex-stack-sm{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.flex-stack-lg{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:32px;
+
+}
+
+/* ===========================================================
+   SIDEBAR LAYOUT
+   =========================================================== */
+
+.flex-sidebar{
+
+    display:flex;
+
+    align-items:stretch;
+
+    min-height:100%;
+
+}
+
+.flex-sidebar-nav{
+
+    flex:0 0 auto;
+
+}
+
+.flex-sidebar-content{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+/* ===========================================================
+   DASHBOARD LAYOUT
+   =========================================================== */
+
+.flex-dashboard{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.flex-dashboard-row{
+
+    display:flex;
+
+    gap:24px;
+
+    align-items:stretch;
+
+}
+
+.flex-dashboard-main{
+
+    flex:2;
+
+    min-width:0;
+
+}
+
+.flex-dashboard-side{
+
+    flex:1;
+
+    min-width:280px;
+
+}
+
+/* ===========================================================
+   CARD GROUPS
+   =========================================================== */
+
+.flex-card-group{
+
+    display:flex;
+
+    gap:24px;
+
+    align-items:stretch;
+
+    flex-wrap:wrap;
+
+}
+
+.flex-card{
+
+    flex:1 1 280px;
+
+    min-width:280px;
+
+}
+
+.flex-card-fixed{
+
+    flex:0 0 320px;
+
+}
+
+/* ===========================================================
+   TOOLBAR
+   =========================================================== */
+
+.flex-toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+}
+
+.flex-toolbar-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+.flex-toolbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   MEDIA OBJECT
+   =========================================================== */
+
+.flex-media{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+}
+
+.flex-media-image{
+
+    flex-shrink:0;
+
+}
+
+.flex-media-body{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+/* ===========================================================
+   FORM LAYOUT
+   =========================================================== */
+
+.flex-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.flex-form-row{
+
+    display:flex;
+
+    gap:20px;
+
+    align-items:flex-start;
+
+}
+
+.flex-form-field{
+
+    flex:1;
+
+}
+
+/* ===========================================================
+   BUTTON GROUP
+   =========================================================== */
+
+.flex-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.flex-buttons-end{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.flex-buttons-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   RESPONSIVE HELPERS
+   =========================================================== */
+
+@media(max-width:992px){
+
+.flex-dashboard-row{
+
+    flex-direction:column;
+
+}
+
+.flex-card-group{
+
+    flex-direction:column;
+
+}
+
+.flex-form-row{
+
+    flex-direction:column;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.flex-toolbar{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+.flex-toolbar-left,
+
+.flex-toolbar-right{
+
+    width:100%;
+
+}
+
+.flex-media{
+
+    flex-direction:column;
+
+}
+
+.flex-buttons-end,
+
+.flex-buttons-center{
+
+    justify-content:stretch;
+
+}
+
+.flex-buttons-end>*,
+
+.flex-buttons-center>*{
+
+    flex:1;
+
+}
+
+}
+/* ===========================================================
+   FLEX UTILITIES
+   Phase 4
+   =========================================================== */
+
+/* ===========================================================
+   APPLICATION SHELL
+   =========================================================== */
+
+.flex-app{
+
+    display:flex;
+
+    min-height:100vh;
+
+    width:100%;
+
+}
+
+.flex-app-sidebar{
+
+    flex:0 0 auto;
+
+}
+
+.flex-app-main{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-width:0;
+
+    overflow:hidden;
+
+}
+
+.flex-app-header{
+
+    flex-shrink:0;
+
+}
+
+.flex-app-content{
+
+    flex:1;
+
+    min-height:0;
+
+    overflow:auto;
+
+}
+
+.flex-app-footer{
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   SPLIT LAYOUT
+   =========================================================== */
+
+.flex-split{
+
+    display:flex;
+
+    gap:24px;
+
+    align-items:stretch;
+
+}
+
+.flex-split-left{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+.flex-split-right{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+.flex-split-30{
+
+    flex:0 0 30%;
+
+}
+
+.flex-split-70{
+
+    flex:0 0 70%;
+
+}
+
+.flex-split-40{
+
+    flex:0 0 40%;
+
+}
+
+.flex-split-60{
+
+    flex:0 0 60%;
+
+}
+
+/* ===========================================================
+   EQUAL HEIGHT
+   =========================================================== */
+
+.flex-equal-height{
+
+    display:flex;
+
+    align-items:stretch;
+
+}
+
+.flex-equal-height>*{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ===========================================================
+   STICKY LAYOUT
+   =========================================================== */
+
+.flex-sticky{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:28px;
+
+}
+
+.flex-sticky-side{
+
+    position:sticky;
+
+    top:24px;
+
+    align-self:flex-start;
+
+}
+
+.flex-sticky-main{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+/* ===========================================================
+   TIMELINE
+   =========================================================== */
+
+.flex-timeline{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+.flex-timeline-item{
+
+    display:flex;
+
+    gap:20px;
+
+    align-items:flex-start;
+
+}
+
+.flex-timeline-marker{
+
+    flex-shrink:0;
+
+}
+
+.flex-timeline-content{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+/* ===========================================================
+   STEPPER
+   =========================================================== */
+
+.flex-stepper{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    width:100%;
+
+}
+
+.flex-step{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+/* ===========================================================
+   LIST ITEM
+   =========================================================== */
+
+.flex-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.flex-list-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:16px 0;
+
+}
+
+.flex-list-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.flex-list-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+/* ===========================================================
+   AVATAR GROUP
+   =========================================================== */
+
+.flex-avatar-group{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.flex-avatar-group>*{
+
+    margin-left:-10px;
+
+}
+
+.flex-avatar-group>*:first-child{
+
+    margin-left:0;
+
+}
+
+/* ===========================================================
+   CHIP GROUP
+   =========================================================== */
+
+.flex-chips{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    align-items:center;
+
+}
+
+/* ===========================================================
+   TAG GROUP
+   =========================================================== */
+
+.flex-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+}
+
+/* ===========================================================
+   METRIC GRID
+   =========================================================== */
+
+.flex-metrics{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:24px;
+
+}
+
+.flex-metric{
+
+    flex:1 1 220px;
+
+}
+
+/* ===========================================================
+   OVERFLOW FLEX
+   =========================================================== */
+
+.flex-scroll{
+
+    display:flex;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    gap:20px;
+
+    scroll-behavior:smooth;
+
+}
+
+.flex-scroll>*{
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   PERFORMANCE
+   =========================================================== */
+
+.flex-gpu{
+
+    transform:translateZ(0);
+
+    will-change:transform;
+
+}
+
+.flex-no-overflow{
+
+    min-width:0;
+
+    min-height:0;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.flex-split,
+
+.flex-sticky{
+
+    flex-direction:column;
+
+}
+
+.flex-sticky-side{
+
+    position:static;
+
+    width:100%;
+
+}
+
+.flex-stepper{
+
+    flex-direction:column;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.flex-app{
+
+    flex-direction:column;
+
+}
+
+.flex-list-item{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.flex-list-right{
+
+    width:100%;
+
+    justify-content:flex-start;
+
+}
+
+.flex-metrics{
+
+    flex-direction:column;
+
+}
+
+}

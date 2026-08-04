@@ -1,0 +1,4658 @@
+/* ===========================================================
+   TRANSACTIONS PAGE
+   Phase 1
+   =========================================================== */
+
+/* ===========================================================
+   PAGE
+   =========================================================== */
+
+.transactions-page{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:32px;
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.transactions-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:24px;
+
+    flex-wrap:wrap;
+
+}
+
+.transactions-header-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.transactions-title{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.2;
+
+}
+
+.transactions-subtitle{
+
+    font-size:15px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   ACTIONS
+   =========================================================== */
+
+.transactions-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   SUMMARY CARDS
+   =========================================================== */
+
+.transactions-summary{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   SUMMARY CARD
+   =========================================================== */
+
+.transactions-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+    padding:24px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.transactions-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.25);
+
+}
+
+/* ===========================================================
+   CARD TOP
+   =========================================================== */
+
+.transactions-card-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+.transactions-card-icon{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+    color:white;
+
+}
+
+.transactions-income .transactions-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #22c55e,
+        #16a34a
+    );
+
+}
+
+.transactions-expense .transactions-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #ef4444,
+        #dc2626
+    );
+
+}
+
+.transactions-transfer .transactions-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+}
+
+.transactions-balance .transactions-card-icon{
+
+    background:linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+}
+
+/* ===========================================================
+   VALUES
+   =========================================================== */
+
+.transactions-card-title{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+}
+
+.transactions-card-value{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.1;
+
+}
+
+.transactions-card-change{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.transactions-card-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.transactions-card-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   BODY
+   =========================================================== */
+
+.transactions-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   CONTENT
+   =========================================================== */
+
+.transactions-content{
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1fr);
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.transactions-header{
+
+    align-items:flex-start;
+
+}
+
+.transactions-actions{
+
+    width:100%;
+
+}
+
+.transactions-summary{
+
+    grid-template-columns:1fr;
+
+}
+
+.transactions-card{
+
+    padding:20px;
+
+}
+
+.transactions-card-value{
+
+    font-size:26px;
+
+}
+
+}
+/* ===========================================================
+   FILTER TOOLBAR
+   Phase 2
+   =========================================================== */
+
+/* ===========================================================
+   TOOLBAR
+   =========================================================== */
+
+.transactions-toolbar{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    padding:24px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+}
+
+/* ===========================================================
+   LEFT
+   =========================================================== */
+
+.transactions-toolbar-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   RIGHT
+   =========================================================== */
+
+.transactions-toolbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   SEARCH
+   =========================================================== */
+
+.transactions-search{
+
+    position:relative;
+
+    width:320px;
+
+    max-width:100%;
+
+}
+
+.transactions-search input{
+
+    width:100%;
+
+    height:48px;
+
+    padding-left:48px;
+
+    padding-right:18px;
+
+    border-radius:14px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-bg);
+
+    color:var(--color-text);
+
+    transition:
+        border-color .25s,
+        box-shadow .25s,
+        background .25s;
+
+}
+
+.transactions-search input:focus{
+
+    outline:none;
+
+    border-color:var(--color-primary);
+
+    background:var(--color-card);
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,.12);
+
+}
+
+.transactions-search-icon{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--color-text-muted);
+
+    font-size:18px;
+
+}
+
+/* ===========================================================
+   FILTER GROUP
+   =========================================================== */
+
+.transactions-filters{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   FILTER BUTTON
+   =========================================================== */
+
+.transactions-filter{
+
+    height:44px;
+
+    padding:0 18px;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    color:var(--color-text-secondary);
+
+    font-size:14px;
+
+    font-weight:600;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        border-color .25s,
+        color .25s,
+        transform .2s;
+
+}
+
+.transactions-filter:hover{
+
+    background:var(--color-bg-secondary);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+.transactions-filter:active{
+
+    transform:scale(.98);
+
+}
+
+.transactions-filter.active{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    border-color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   DATE PICKER
+   =========================================================== */
+
+.transactions-date{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.transactions-date input{
+
+    height:44px;
+
+    padding:0 16px;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    color:var(--color-text);
+
+}
+
+.transactions-date input:focus{
+
+    outline:none;
+
+    border-color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   EXPORT BUTTON
+   =========================================================== */
+
+.transactions-export{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+/* ===========================================================
+   RESULT COUNT
+   =========================================================== */
+
+.transactions-count{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+    font-weight:500;
+
+}
+
+/* ===========================================================
+   QUICK FILTERS
+   =========================================================== */
+
+.transactions-quick{
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+}
+
+.transactions-chip{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-text-secondary);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.transactions-chip:hover{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+.transactions-chip.active{
+
+    background:var(--color-primary);
+
+    color:white;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.transactions-toolbar{
+
+    align-items:flex-start;
+
+}
+
+.transactions-toolbar-left,
+.transactions-toolbar-right{
+
+    width:100%;
+
+}
+
+.transactions-search{
+
+    width:100%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.transactions-toolbar{
+
+    padding:20px;
+
+}
+
+.transactions-filters{
+
+    width:100%;
+
+}
+
+.transactions-filter{
+
+    flex:1;
+
+    justify-content:center;
+
+}
+
+.transactions-date{
+
+    width:100%;
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+.transactions-date input{
+
+    width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.transactions-filter{
+
+    width:100%;
+
+}
+
+.transactions-chip{
+
+    width:100%;
+
+    text-align:center;
+
+}
+
+}
+/* ===========================================================
+   TRANSACTION TABLE
+   Phase 3
+   =========================================================== */
+
+/* ===========================================================
+   TABLE WRAPPER
+   =========================================================== */
+
+.transactions-table-wrapper{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+/* ===========================================================
+   TABLE HEADER
+   =========================================================== */
+
+.transactions-table-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:22px 26px;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.transactions-table-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-table-subtitle{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   TABLE
+   =========================================================== */
+
+.transactions-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:980px;
+
+}
+
+.transactions-table-container{
+
+    overflow-x:auto;
+
+}
+
+/* ===========================================================
+   HEAD
+   =========================================================== */
+
+.transactions-table thead{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.transactions-table th{
+
+    padding:18px 22px;
+
+    text-align:left;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+    white-space:nowrap;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+/* ===========================================================
+   SORTABLE HEADER
+   =========================================================== */
+
+.transactions-sort{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.transactions-sort:hover{
+
+    color:var(--color-primary);
+
+}
+
+.transactions-sort-icon{
+
+    font-size:14px;
+
+}
+
+/* ===========================================================
+   ROW
+   =========================================================== */
+
+.transactions-table tbody tr{
+
+    transition:
+        background .25s,
+        transform .2s;
+
+}
+
+.transactions-table tbody tr:hover{
+
+    background:rgba(37,99,235,.03);
+
+}
+
+/* ===========================================================
+   CELL
+   =========================================================== */
+
+.transactions-table td{
+
+    padding:18px 22px;
+
+    border-bottom:1px solid var(--color-border);
+
+    vertical-align:middle;
+
+    color:var(--color-text);
+
+    font-size:14px;
+
+}
+
+.transactions-table tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+/* ===========================================================
+   TRANSACTION INFO
+   =========================================================== */
+
+.transaction-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.transaction-avatar{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   CATEGORY COLORS
+   =========================================================== */
+
+.transaction-food{
+
+    background:#22c55e;
+
+}
+
+.transaction-shopping{
+
+    background:#3b82f6;
+
+}
+
+.transaction-travel{
+
+    background:#8b5cf6;
+
+}
+
+.transaction-bills{
+
+    background:#f97316;
+
+}
+
+.transaction-income{
+
+    background:#10b981;
+
+}
+
+.transaction-health{
+
+    background:#ef4444;
+
+}
+
+.transaction-investment{
+
+    background:#06b6d4;
+
+}
+
+.transaction-transfer{
+
+    background:#6366f1;
+
+}
+
+/* ===========================================================
+   DETAILS
+   =========================================================== */
+
+.transaction-details{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+.transaction-name{
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.transaction-description{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   AMOUNT
+   =========================================================== */
+
+.transaction-amount{
+
+    font-weight:700;
+
+    font-size:15px;
+
+}
+
+.transaction-credit{
+
+    color:var(--color-success);
+
+}
+
+.transaction-debit{
+
+    color:var(--color-danger);
+
+}
+
+.transaction-neutral{
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   DATE
+   =========================================================== */
+
+.transaction-date{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+.transaction-day{
+
+    font-weight:600;
+
+}
+
+.transaction-time{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   CATEGORY
+   =========================================================== */
+
+.transaction-category{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   STATUS
+   =========================================================== */
+
+.transaction-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:7px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.transaction-status::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+}
+
+.transaction-success{
+
+    background:rgba(34,197,94,.10);
+
+    color:#16a34a;
+
+}
+
+.transaction-success::before{
+
+    background:#22c55e;
+
+}
+
+.transaction-pending{
+
+    background:rgba(245,158,11,.10);
+
+    color:#d97706;
+
+}
+
+.transaction-pending::before{
+
+    background:#f59e0b;
+
+}
+
+.transaction-failed{
+
+    background:rgba(239,68,68,.10);
+
+    color:#dc2626;
+
+}
+
+.transaction-failed::before{
+
+    background:#ef4444;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.transactions-table{
+
+    min-width:900px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.transactions-table th,
+.transactions-table td{
+
+    padding:16px;
+
+}
+
+.transaction-info{
+
+    gap:12px;
+
+}
+
+.transaction-avatar{
+
+    width:42px;
+
+    height:42px;
+
+}
+
+}
+/* ===========================================================
+   ROW SELECTION
+   Phase 4
+   =========================================================== */
+
+/* ===========================================================
+   CHECKBOX
+   =========================================================== */
+
+.transaction-checkbox{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.transaction-checkbox input{
+
+    width:18px;
+
+    height:18px;
+
+    cursor:pointer;
+
+    accent-color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   SELECTED ROW
+   =========================================================== */
+
+.transactions-table tbody tr.selected{
+
+    background:rgba(37,99,235,.06);
+
+}
+
+.transactions-table tbody tr.selected:hover{
+
+    background:rgba(37,99,235,.10);
+
+}
+
+/* ===========================================================
+   STAR
+   =========================================================== */
+
+.transaction-star{
+
+    width:34px;
+
+    height:34px;
+
+    border:none;
+
+    background:transparent;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    color:var(--color-text-muted);
+
+    transition:.25s;
+
+}
+
+.transaction-star:hover{
+
+    background:rgba(245,158,11,.10);
+
+    color:#f59e0b;
+
+}
+
+.transaction-star.active{
+
+    color:#f59e0b;
+
+}
+
+/* ===========================================================
+   ACTION BUTTONS
+   =========================================================== */
+
+.transaction-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    gap:8px;
+
+}
+
+.transaction-action{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:transparent;
+
+    color:var(--color-text-muted);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        color .25s,
+        transform .2s;
+
+}
+
+.transaction-action:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+.transaction-action:active{
+
+    transform:scale(.95);
+
+}
+
+/* ===========================================================
+   HIDDEN UNTIL HOVER
+   =========================================================== */
+
+.transactions-table tbody tr .transaction-actions{
+
+    opacity:0;
+
+    transition:.25s;
+
+}
+
+.transactions-table tbody tr:hover .transaction-actions{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   MORE MENU
+   =========================================================== */
+
+.transaction-menu{
+
+    position:relative;
+
+}
+
+.transaction-dropdown{
+
+    position:absolute;
+
+    right:0;
+
+    top:46px;
+
+    width:220px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:16px;
+
+    box-shadow:var(--shadow-xl);
+
+    overflow:hidden;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(8px);
+
+    transition:.25s;
+
+    z-index:20;
+
+}
+
+.transaction-menu.open .transaction-dropdown{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+.transaction-dropdown-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 18px;
+
+    cursor:pointer;
+
+    color:var(--color-text-secondary);
+
+    transition:.2s;
+
+}
+
+.transaction-dropdown-item:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+.transaction-dropdown-item.danger{
+
+    color:var(--color-danger);
+
+}
+
+.transaction-dropdown-item.danger:hover{
+
+    background:rgba(239,68,68,.08);
+
+}
+
+/* ===========================================================
+   BULK ACTION BAR
+   =========================================================== */
+
+.transactions-bulk{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:18px 24px;
+
+    margin-bottom:24px;
+
+    background:rgba(37,99,235,.08);
+
+    border:1px solid rgba(37,99,235,.12);
+
+    border-radius:18px;
+
+}
+
+.transactions-bulk-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.transactions-bulk-count{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-primary);
+
+}
+
+.transactions-bulk-actions{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   BULK BUTTON
+   =========================================================== */
+
+.transactions-bulk-btn{
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    border:none;
+
+    background:white;
+
+    color:var(--color-primary);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.transactions-bulk-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.transactions-bulk-btn.danger{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   TAGS
+   =========================================================== */
+
+.transaction-tags{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+}
+
+.transaction-tag{
+
+    padding:5px 10px;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-text-secondary);
+
+    font-size:11px;
+
+    font-weight:600;
+
+}
+
+.transaction-tag.blue{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+.transaction-tag.green{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.transaction-tag.orange{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+.transaction-tag.red{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.transactions-bulk{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.transactions-bulk-actions{
+
+    width:100%;
+
+}
+
+.transactions-bulk-btn{
+
+    flex:1;
+
+}
+
+.transactions-table tbody tr .transaction-actions{
+
+    opacity:1;
+
+}
+
+}
+/* ===========================================================
+   TRANSACTION DETAILS
+   Phase 5
+   =========================================================== */
+
+/* ===========================================================
+   DETAILS LAYOUT
+   =========================================================== */
+
+.transactions-details{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   DETAILS CARD
+   =========================================================== */
+
+.transaction-details-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:28px;
+
+}
+
+.transaction-details-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:24px;
+
+}
+
+/* ===========================================================
+   DETAIL ROW
+   =========================================================== */
+
+.transaction-detail{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.transaction-detail:last-child{
+
+    border-bottom:none;
+
+}
+
+.transaction-detail-label{
+
+    color:var(--color-text-muted);
+
+    font-size:14px;
+
+    font-weight:500;
+
+}
+
+.transaction-detail-value{
+
+    color:var(--color-text);
+
+    font-size:15px;
+
+    font-weight:600;
+
+    text-align:right;
+
+}
+
+/* ===========================================================
+   MERCHANT CARD
+   =========================================================== */
+
+.transaction-merchant{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:28px;
+
+}
+
+.transaction-merchant-logo{
+
+    width:72px;
+
+    height:72px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        #3b82f6
+    );
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.transaction-merchant-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.transaction-merchant-name{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transaction-merchant-category{
+
+    color:var(--color-text-muted);
+
+    font-size:14px;
+
+}
+
+.transaction-merchant-rating{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#f59e0b;
+
+    font-size:13px;
+
+}
+
+/* ===========================================================
+   PAYMENT METHOD
+   =========================================================== */
+
+.transaction-payment{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+    margin-top:24px;
+
+}
+
+.transaction-payment-icon{
+
+    width:54px;
+
+    height:54px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+.transaction-payment-name{
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transaction-payment-number{
+
+    margin-top:4px;
+
+    color:var(--color-text-muted);
+
+    font-size:13px;
+
+}
+
+/* ===========================================================
+   RECEIPT
+   =========================================================== */
+
+.transaction-receipt{
+
+    margin-top:30px;
+
+}
+
+.transaction-receipt-preview{
+
+    width:100%;
+
+    height:280px;
+
+    border:2px dashed var(--color-border);
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--color-bg-secondary);
+
+    overflow:hidden;
+
+}
+
+.transaction-receipt-preview img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+.transaction-receipt-placeholder{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.transaction-receipt-placeholder i{
+
+    font-size:40px;
+
+}
+
+.transaction-receipt-actions{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:18px;
+
+}
+
+/* ===========================================================
+   NOTES
+   =========================================================== */
+
+.transaction-notes{
+
+    margin-top:32px;
+
+}
+
+.transaction-notes-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:14px;
+
+}
+
+.transaction-note{
+
+    background:var(--color-bg-secondary);
+
+    border-left:4px solid var(--color-primary);
+
+    padding:18px;
+
+    border-radius:12px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   TIMELINE
+   =========================================================== */
+
+.transaction-history{
+
+    margin-top:32px;
+
+}
+
+.transaction-history-item{
+
+    display:flex;
+
+    gap:16px;
+
+    position:relative;
+
+    padding-bottom:28px;
+
+}
+
+.transaction-history-item:not(:last-child)::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:11px;
+
+    top:22px;
+
+    width:2px;
+
+    bottom:-6px;
+
+    background:var(--color-border);
+
+}
+
+.transaction-history-dot{
+
+    width:24px;
+
+    height:24px;
+
+    border-radius:50%;
+
+    background:var(--color-primary);
+
+    flex-shrink:0;
+
+}
+
+.transaction-history-content{
+
+    flex:1;
+
+}
+
+.transaction-history-title{
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.transaction-history-time{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   ATTACHMENTS
+   =========================================================== */
+
+.transaction-files{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+
+    gap:18px;
+
+    margin-top:24px;
+
+}
+
+.transaction-file{
+
+    padding:18px;
+
+    border:1px solid var(--color-border);
+
+    border-radius:16px;
+
+    background:var(--color-card);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.transaction-file:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-md);
+
+    border-color:var(--color-primary);
+
+}
+
+.transaction-file-icon{
+
+    font-size:28px;
+
+    color:var(--color-primary);
+
+}
+
+.transaction-file-name{
+
+    font-size:13px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.transaction-file-size{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.transactions-details{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.transaction-detail{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:8px;
+
+}
+
+.transaction-detail-value{
+
+    text-align:left;
+
+}
+
+.transaction-merchant{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.transaction-payment{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.transaction-receipt-preview{
+
+    height:220px;
+
+}
+
+.transaction-files{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+/* ===========================================================
+   TRANSACTION ANALYTICS
+   Phase 6
+   =========================================================== */
+
+/* ===========================================================
+   ANALYTICS LAYOUT
+   =========================================================== */
+
+.transactions-analytics{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   GRID
+   =========================================================== */
+
+.transactions-analytics-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(320px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   ANALYTICS CARD
+   =========================================================== */
+
+.transactions-analytics-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.transactions-analytics-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   CARD HEADER
+   =========================================================== */
+
+.transactions-analytics-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:22px;
+
+}
+
+.transactions-analytics-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-analytics-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.10),
+            rgba(37,99,235,.04)
+        );
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+/* ===========================================================
+   PRIMARY VALUE
+   =========================================================== */
+
+.transactions-analytics-value{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1;
+
+    color:var(--color-text);
+
+}
+
+.transactions-analytics-label{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   CHANGE
+   =========================================================== */
+
+.transactions-analytics-change{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:18px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+.transactions-analytics-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.transactions-analytics-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+.transactions-analytics-change.neutral{
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   CATEGORY BREAKDOWN
+   =========================================================== */
+
+.transactions-breakdown{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.transactions-breakdown-item{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.transactions-breakdown-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.transactions-breakdown-name{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.transactions-breakdown-value{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   PROGRESS
+   =========================================================== */
+
+.transactions-progress{
+
+    width:100%;
+
+    height:10px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.transactions-progress-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    transition:width .4s ease;
+
+}
+
+.transactions-progress-income{
+
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #16a34a
+    );
+
+}
+
+.transactions-progress-expense{
+
+    background:linear-gradient(
+        90deg,
+        #ef4444,
+        #dc2626
+    );
+
+}
+
+.transactions-progress-investment{
+
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+}
+
+.transactions-progress-transfer{
+
+    background:linear-gradient(
+        90deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+}
+
+/* ===========================================================
+   AI INSIGHTS
+   =========================================================== */
+
+.transactions-insights{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.transaction-insight{
+
+    display:flex;
+
+    gap:16px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.05),
+            rgba(37,99,235,.02)
+        );
+
+    border:1px solid rgba(37,99,235,.08);
+
+}
+
+.transaction-insight-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    color:var(--color-primary);
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.transaction-insight-content{
+
+    flex:1;
+
+}
+
+.transaction-insight-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transaction-insight-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   SPENDING SCORE
+   =========================================================== */
+
+.transactions-score{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.transactions-score-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.transactions-score-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-score-subtitle{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.transactions-score-value{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   MINI CHART
+   =========================================================== */
+
+.transactions-mini-chart{
+
+    width:100%;
+
+    height:220px;
+
+    margin-top:22px;
+
+}
+
+/* ===========================================================
+   MONTHLY SUMMARY
+   =========================================================== */
+
+.transactions-month-summary{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+
+    gap:18px;
+
+}
+
+.transactions-month-card{
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.transactions-month-name{
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+}
+
+.transactions-month-total{
+
+    margin-top:12px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-month-growth{
+
+    margin-top:10px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.transactions-month-growth.positive{
+
+    color:var(--color-success);
+
+}
+
+.transactions-month-growth.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.transactions-analytics-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.transactions-score{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+}
+
+.transactions-month-summary{
+
+    grid-template-columns:1fr;
+
+}
+
+.transactions-mini-chart{
+
+    height:180px;
+
+}
+
+.transactions-analytics-value{
+
+    font-size:30px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.transactions-analytics-card{
+
+    padding:20px;
+
+}
+
+.transaction-insight{
+
+    flex-direction:column;
+
+}
+
+.transaction-insight-icon{
+
+    width:40px;
+
+    height:40px;
+
+}
+
+}
+/* ===========================================================
+   FRAUD DETECTION & SECURITY
+   Phase 7
+   =========================================================== */
+
+/* ===========================================================
+   SECURITY LAYOUT
+   =========================================================== */
+
+.transactions-security{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ===========================================================
+   SECURITY GRID
+   =========================================================== */
+
+.transactions-security-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(340px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   SECURITY CARD
+   =========================================================== */
+
+.transactions-security-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.transactions-security-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   RISK LEVELS
+   =========================================================== */
+
+.transactions-risk-low{
+
+    border-left:5px solid var(--color-success);
+
+}
+
+.transactions-risk-medium{
+
+    border-left:5px solid var(--color-warning);
+
+}
+
+.transactions-risk-high{
+
+    border-left:5px solid var(--color-danger);
+
+}
+
+.transactions-risk-critical{
+
+    border-left:5px solid #991b1b;
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.transactions-security-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:22px;
+
+}
+
+.transactions-security-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-security-icon{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.08);
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+/* ===========================================================
+   RISK SCORE
+   =========================================================== */
+
+.transactions-risk-score{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:18px;
+
+}
+
+.transactions-risk-number{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-risk-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   RISK BAR
+   =========================================================== */
+
+.transactions-risk-progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:var(--color-bg-secondary);
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    margin-top:12px;
+
+}
+
+.transactions-risk-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    transition:width .5s ease;
+
+}
+
+.transactions-risk-fill.low{
+
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #16a34a
+    );
+
+}
+
+.transactions-risk-fill.medium{
+
+    background:linear-gradient(
+        90deg,
+        #f59e0b,
+        #d97706
+    );
+
+}
+
+.transactions-risk-fill.high{
+
+    background:linear-gradient(
+        90deg,
+        #ef4444,
+        #dc2626
+    );
+
+}
+
+.transactions-risk-fill.critical{
+
+    background:linear-gradient(
+        90deg,
+        #991b1b,
+        #7f1d1d
+    );
+
+}
+
+/* ===========================================================
+   SECURITY ALERT
+   =========================================================== */
+
+.transaction-alert{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:16px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    margin-top:18px;
+
+}
+
+.transaction-alert.safe{
+
+    background:rgba(34,197,94,.08);
+
+}
+
+.transaction-alert.warning{
+
+    background:rgba(245,158,11,.08);
+
+}
+
+.transaction-alert.danger{
+
+    background:rgba(239,68,68,.08);
+
+}
+
+.transaction-alert-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.transaction-alert.safe .transaction-alert-icon{
+
+    background:rgba(34,197,94,.15);
+
+    color:var(--color-success);
+
+}
+
+.transaction-alert.warning .transaction-alert-icon{
+
+    background:rgba(245,158,11,.15);
+
+    color:var(--color-warning);
+
+}
+
+.transaction-alert.danger .transaction-alert-icon{
+
+    background:rgba(239,68,68,.15);
+
+    color:var(--color-danger);
+
+}
+
+.transaction-alert-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transaction-alert-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   DETECTION LIST
+   =========================================================== */
+
+.transactions-detections{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.transaction-detection{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px;
+
+    border:1px solid var(--color-border);
+
+    border-radius:14px;
+
+    transition:.25s;
+
+}
+
+.transaction-detection:hover{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.transaction-detection-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+.transaction-detection-title{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.transaction-detection-subtitle{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   BADGES
+   =========================================================== */
+
+.transaction-risk-badge{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.transaction-risk-badge.safe{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.transaction-risk-badge.review{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+.transaction-risk-badge.block{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   SECURITY TIMELINE
+   =========================================================== */
+
+.transactions-security-timeline{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.security-event{
+
+    display:flex;
+
+    gap:18px;
+
+    position:relative;
+
+}
+
+.security-event:not(:last-child)::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:12px;
+
+    top:28px;
+
+    bottom:-24px;
+
+    width:2px;
+
+    background:var(--color-border);
+
+}
+
+.security-event-dot{
+
+    width:26px;
+
+    height:26px;
+
+    border-radius:50%;
+
+    background:var(--color-primary);
+
+    flex-shrink:0;
+
+}
+
+.security-event-content{
+
+    flex:1;
+
+}
+
+.security-event-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.security-event-description{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+.security-event-time{
+
+    margin-top:8px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   AI RECOMMENDATIONS
+   =========================================================== */
+
+.transactions-ai-security{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.transactions-ai-item{
+
+    display:flex;
+
+    gap:14px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.05),
+            rgba(37,99,235,.02)
+        );
+
+    border:1px solid rgba(37,99,235,.08);
+
+}
+
+.transactions-ai-icon{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    color:var(--color-primary);
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.transactions-ai-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-ai-text{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:992px){
+
+.transactions-security-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.transactions-risk-score{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+}
+
+.transaction-alert{
+
+    flex-direction:column;
+
+}
+
+.transaction-detection{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+}
+
+.transactions-ai-item{
+
+    flex-direction:column;
+
+}
+
+}
+/* ===========================================================
+   LOADING & SYSTEM STATES
+   Phase 8
+   =========================================================== */
+
+/* ===========================================================
+   LOADING CONTAINER
+   =========================================================== */
+
+.transactions-loading{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   SKELETON CARD
+   =========================================================== */
+
+.transaction-skeleton-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+    padding:24px;
+
+}
+
+.transaction-skeleton-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    transform:translateX(-100%);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.08),
+            transparent
+        );
+
+    animation:transactionShimmer 1.4s infinite;
+
+}
+
+/* ===========================================================
+   SKELETON ELEMENTS
+   =========================================================== */
+
+.transaction-skeleton-line{
+
+    height:14px;
+
+    border-radius:8px;
+
+    background:var(--color-bg-secondary);
+
+    margin-bottom:16px;
+
+}
+
+.transaction-skeleton-line.large{
+
+    width:70%;
+
+}
+
+.transaction-skeleton-line.medium{
+
+    width:50%;
+
+}
+
+.transaction-skeleton-line.small{
+
+    width:30%;
+
+}
+
+.transaction-skeleton-avatar{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.transaction-skeleton-chart{
+
+    width:100%;
+
+    height:240px;
+
+    border-radius:18px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.transactions-empty{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:80px 40px;
+
+    background:var(--color-card);
+
+    border:2px dashed var(--color-border);
+
+    border-radius:24px;
+
+}
+
+.transactions-empty-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.08);
+
+    color:var(--color-primary);
+
+    font-size:42px;
+
+    margin-bottom:24px;
+
+}
+
+.transactions-empty-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.transactions-empty-text{
+
+    max-width:520px;
+
+    margin-top:14px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+.transactions-empty-actions{
+
+    display:flex;
+
+    gap:16px;
+
+    margin-top:28px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   ERROR STATE
+   =========================================================== */
+
+.transactions-error{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+    padding:24px;
+
+    background:rgba(239,68,68,.08);
+
+    border:1px solid rgba(239,68,68,.18);
+
+    border-radius:20px;
+
+}
+
+.transactions-error-icon{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(239,68,68,.15);
+
+    color:var(--color-danger);
+
+    font-size:22px;
+
+    flex-shrink:0;
+
+}
+
+.transactions-error-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-danger);
+
+}
+
+.transactions-error-text{
+
+    margin-top:6px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   SUCCESS STATE
+   =========================================================== */
+
+.transactions-success{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:rgba(34,197,94,.08);
+
+    border:1px solid rgba(34,197,94,.16);
+
+}
+
+.transactions-success-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(34,197,94,.15);
+
+    color:var(--color-success);
+
+    font-size:22px;
+
+}
+
+.transactions-success-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-success);
+
+}
+
+.transactions-success-text{
+
+    margin-top:4px;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   SYNC STATUS
+   =========================================================== */
+
+.transactions-sync{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.transactions-sync-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+}
+
+.transactions-sync-online{
+
+    background:#22c55e;
+
+}
+
+.transactions-sync-syncing{
+
+    background:#2563eb;
+
+    animation:transactionPulse 1.2s infinite;
+
+}
+
+.transactions-sync-offline{
+
+    background:#ef4444;
+
+}
+
+/* ===========================================================
+   OFFLINE BANNER
+   =========================================================== */
+
+.transactions-offline{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:18px 22px;
+
+    border-radius:18px;
+
+    background:rgba(245,158,11,.08);
+
+    border:1px solid rgba(245,158,11,.18);
+
+}
+
+.transactions-offline-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.transactions-offline-icon{
+
+    font-size:22px;
+
+    color:var(--color-warning);
+
+}
+
+.transactions-offline-text{
+
+    font-size:14px;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   SAVING INDICATOR
+   =========================================================== */
+
+.transactions-saving{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--color-primary);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.transactions-spinner{
+
+    width:18px;
+
+    height:18px;
+
+    border:2px solid rgba(37,99,235,.20);
+
+    border-top-color:var(--color-primary);
+
+    border-radius:50%;
+
+    animation:transactionRotate .8s linear infinite;
+
+}
+
+/* ===========================================================
+   NO RESULTS
+   =========================================================== */
+
+.transactions-no-results{
+
+    padding:60px 30px;
+
+    text-align:center;
+
+}
+
+.transactions-no-results h3{
+
+    font-size:20px;
+
+    color:var(--color-text);
+
+}
+
+.transactions-no-results p{
+
+    margin-top:12px;
+
+    color:var(--color-text-muted);
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.transactions-empty{
+
+    padding:50px 24px;
+
+}
+
+.transactions-empty-actions{
+
+    width:100%;
+
+    flex-direction:column;
+
+}
+
+.transactions-error,
+
+.transactions-success,
+
+.transactions-offline{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+}
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+
+@keyframes transactionShimmer{
+
+100%{
+
+    transform:translateX(100%);
+
+}
+
+}
+
+@keyframes transactionRotate{
+
+100%{
+
+    transform:rotate(360deg);
+
+}
+
+}
+
+@keyframes transactionPulse{
+
+0%{
+
+    opacity:.5;
+
+}
+
+50%{
+
+    opacity:1;
+
+}
+
+100%{
+
+    opacity:.5;
+
+}
+
+}
+/* ===========================================================
+   ENTERPRISE POLISH
+   Phase 9
+   =========================================================== */
+
+/* ===========================================================
+   UNIVERSAL HOVER
+   =========================================================== */
+
+.transactions-hover{
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.transactions-hover:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   FADE IN
+   =========================================================== */
+
+.transactions-fade{
+
+    animation:transactionsFade .45s ease;
+
+}
+
+/* ===========================================================
+   SCALE IN
+   =========================================================== */
+
+.transactions-scale{
+
+    animation:transactionsScale .30s ease;
+
+}
+
+/* ===========================================================
+   GLASS EFFECT
+   =========================================================== */
+
+.transactions-glass{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.72);
+
+}
+
+[data-theme="dark"] .transactions-glass{
+
+    background:rgba(17,24,39,.72);
+
+}
+
+/* ===========================================================
+   STICKY HEADER
+   =========================================================== */
+
+.transactions-sticky{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:25;
+
+    background:var(--color-card);
+
+}
+
+/* ===========================================================
+   SECTION DIVIDER
+   =========================================================== */
+
+.transactions-divider{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:48px 0;
+
+}
+
+/* ===========================================================
+   STATUS PILLS
+   =========================================================== */
+
+.transactions-pill{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.transactions-pill::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+}
+
+.transactions-pill.success{
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+}
+
+.transactions-pill.success::before{
+
+    background:var(--color-success);
+
+}
+
+.transactions-pill.warning{
+
+    background:rgba(245,158,11,.10);
+
+    color:var(--color-warning);
+
+}
+
+.transactions-pill.warning::before{
+
+    background:var(--color-warning);
+
+}
+
+.transactions-pill.danger{
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+}
+
+.transactions-pill.danger::before{
+
+    background:var(--color-danger);
+
+}
+
+.transactions-pill.info{
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+}
+
+.transactions-pill.info::before{
+
+    background:var(--color-primary);
+
+}
+
+/* ===========================================================
+   LIVE INDICATOR
+   =========================================================== */
+
+.transactions-live{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.08em;
+
+    color:var(--color-success);
+
+}
+
+.transactions-live::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--color-success);
+
+    animation:transactionsPulse 1.6s infinite;
+
+}
+
+/* ===========================================================
+   KEYBOARD ACCESSIBILITY
+   =========================================================== */
+
+.transactions-table button:focus-visible,
+.transactions-table a:focus-visible,
+.transactions-table input:focus-visible,
+.transactions-table select:focus-visible,
+.transactions-table textarea:focus-visible{
+
+    outline:3px solid rgba(37,99,235,.30);
+
+    outline-offset:2px;
+
+    border-radius:8px;
+
+}
+
+.transactions-filter:focus-visible,
+.transaction-action:focus-visible,
+.transactions-chip:focus-visible{
+
+    outline:3px solid rgba(37,99,235,.30);
+
+}
+
+/* ===========================================================
+   REDUCED MOTION
+   =========================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+
+    animation-duration:.01ms !important;
+
+    animation-iteration-count:1 !important;
+
+    transition-duration:.01ms !important;
+
+    scroll-behavior:auto !important;
+
+}
+
+}
+
+/* ===========================================================
+   HIGH CONTRAST
+   =========================================================== */
+
+@media(prefers-contrast:more){
+
+.transactions-card,
+.transactions-table-wrapper,
+.transaction-details-card,
+.transactions-security-card{
+
+    border-width:2px;
+
+}
+
+}
+
+/* ===========================================================
+   PRINT MODE
+   =========================================================== */
+
+@media print{
+
+body{
+
+    background:#fff;
+
+}
+
+.transactions-toolbar,
+.transactions-actions,
+.transaction-actions,
+.transactions-bulk,
+.transactions-sync,
+.transactions-offline,
+.transactions-search,
+.transaction-dropdown{
+
+    display:none !important;
+
+}
+
+.transactions-table-wrapper,
+.transaction-details-card,
+.transactions-card,
+.transactions-analytics-card,
+.transactions-security-card{
+
+    box-shadow:none;
+
+    border:1px solid #ccc;
+
+}
+
+.transactions-table{
+
+    min-width:100%;
+
+}
+
+.transactions-table th{
+
+    background:#f3f4f6 !important;
+
+    color:#000;
+
+}
+
+.transactions-table td{
+
+    color:#000;
+
+}
+
+}
+
+/* ===========================================================
+   LARGE DISPLAYS
+   =========================================================== */
+
+@media(min-width:1600px){
+
+.transactions-page{
+
+    max-width:1800px;
+
+    margin:auto;
+
+}
+
+.transactions-summary{
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+}
+
+.transactions-analytics-grid{
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+}
+
+.transactions-security-grid{
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+}
+
+}
+
+/* ===========================================================
+   SMALL DEVICES
+   =========================================================== */
+
+@media(max-width:480px){
+
+.transactions-title{
+
+    font-size:24px;
+
+}
+
+.transactions-card{
+
+    padding:18px;
+
+}
+
+.transaction-details-card{
+
+    padding:20px;
+
+}
+
+.transactions-analytics-card{
+
+    padding:18px;
+
+}
+
+.transactions-security-card{
+
+    padding:18px;
+
+}
+
+.transactions-empty{
+
+    padding:40px 18px;
+
+}
+
+.transactions-empty-icon{
+
+    width:72px;
+
+    height:72px;
+
+    font-size:34px;
+
+}
+
+}
+
+/* ===========================================================
+   CUSTOM SCROLLBAR
+   =========================================================== */
+
+.transactions-table-container::-webkit-scrollbar{
+
+    height:10px;
+
+}
+
+.transactions-table-container::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.transactions-table-container::-webkit-scrollbar-thumb{
+
+    background:var(--color-border);
+
+    border-radius:999px;
+
+}
+
+.transactions-table-container::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+
+@keyframes transactionsFade{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(12px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+@keyframes transactionsScale{
+
+from{
+
+    opacity:0;
+
+    transform:scale(.97);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+}
+
+@keyframes transactionsPulse{
+
+0%{
+
+    transform:scale(.8);
+
+    opacity:.5;
+
+}
+
+50%{
+
+    transform:scale(1.25);
+
+    opacity:1;
+
+}
+
+100%{
+
+    transform:scale(.8);
+
+    opacity:.5;
+
+}
+
+}

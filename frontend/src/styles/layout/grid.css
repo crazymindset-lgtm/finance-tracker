@@ -1,0 +1,310 @@
+/* ==========================================================
+   GRID SYSTEM
+   Finance Behavior Dashboard
+   ========================================================== */
+
+/* ==========================================================
+   BASE GRID
+   ========================================================== */
+
+.grid {
+    display: grid;
+    width: 100%;
+}
+
+/* ==========================================================
+   FIXED COLUMNS
+   ========================================================== */
+
+.grid-1 {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.grid-6 {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+/* ==========================================================
+   AUTO RESPONSIVE GRIDS
+   ========================================================== */
+
+.grid-auto-180 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.grid-auto-200 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid-auto-250 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid-auto-300 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-auto-350 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.grid-auto-400 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+/* ==========================================================
+   DASHBOARD KPI GRID
+   ========================================================== */
+
+.kpi-grid,
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ==========================================================
+   EXECUTIVE SUMMARY
+   ========================================================== */
+
+.dashboard-executive {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+/* ==========================================================
+   ANALYTICS
+   ========================================================== */
+
+.dashboard-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.dashboard-analytics-grid-responsive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ==========================================================
+   SUMMARY GRID
+   ========================================================== */
+
+.dashboard-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ==========================================================
+   ACTION BUTTONS
+   ========================================================== */
+
+.dashboard-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* ==========================================================
+   SAVINGS GOALS
+   ========================================================== */
+
+.dashboard-savings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ==========================================================
+   REPORTS
+   ========================================================== */
+
+.dashboard-report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ==========================================================
+   12 COLUMN GRID
+   ========================================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-xl);
+}
+
+.col-span-1 { grid-column: span 1; }
+.col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: span 3; }
+.col-span-4 { grid-column: span 4; }
+.col-span-5 { grid-column: span 5; }
+.col-span-6 { grid-column: span 6; }
+.col-span-7 { grid-column: span 7; }
+.col-span-8 { grid-column: span 8; }
+.col-span-9 { grid-column: span 9; }
+.col-span-10 { grid-column: span 10; }
+.col-span-11 { grid-column: span 11; }
+.col-span-12 { grid-column: span 12; }
+
+/* ==========================================================
+   GRID GAPS
+   ========================================================== */
+
+.gap-0 {
+    gap: 0;
+}
+
+.gap-xs {
+    gap: var(--spacing-xs);
+}
+
+.gap-sm {
+    gap: var(--spacing-sm);
+}
+
+.gap-md {
+    gap: var(--spacing-md);
+}
+
+.gap-lg {
+    gap: var(--spacing-lg);
+}
+
+.gap-xl {
+    gap: var(--spacing-xl);
+}
+
+.gap-2xl {
+    gap: var(--spacing-2xl);
+}
+
+.gap-3xl {
+    gap: var(--spacing-3xl);
+}
+
+/* ==========================================================
+   ALIGNMENT UTILITIES
+   ========================================================== */
+
+.grid-center {
+    place-items: center;
+}
+
+.grid-start {
+    place-items: start;
+}
+
+.grid-end {
+    place-items: end;
+}
+
+.grid-stretch {
+    place-items: stretch;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1400px) {
+
+    .dashboard-analytics-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .grid-5,
+    .grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dashboard-executive {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 992px) {
+
+    .grid-4,
+    .grid-5,
+    .grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-analytics-grid,
+    .dashboard-analytics-grid-responsive {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .grid-5,
+    .grid-6 {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    [class*="col-span-"] {
+        grid-column: auto;
+    }
+
+    .dashboard-summary-grid,
+    .dashboard-actions-grid,
+    .dashboard-savings-grid,
+    .dashboard-report-grid,
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-overview,
+    .dashboard-summary-grid,
+    .dashboard-actions-grid,
+    .dashboard-savings-grid,
+    .dashboard-report-grid,
+    .dashboard-analytics-grid {
+        gap: var(--spacing-md);
+    }
+
+}

@@ -1,0 +1,247 @@
+/* ==========================================================
+   CONTAINERS
+   Finance Behavior Dashboard
+   ========================================================== */
+
+/* ==========================================================
+   DEFAULT CONTAINERS
+   ========================================================== */
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--spacing-xl);
+}
+
+.container-fluid {
+    width: 100%;
+    padding-inline: var(--spacing-xl);
+}
+
+.container-sm {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+.container-md {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.container-lg {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.container-xl {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+/* ==========================================================
+   APPLICATION SHELL
+   ========================================================== */
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--color-bg);
+    overflow: hidden;
+}
+
+/* ==========================================================
+   MAIN CONTENT
+   ========================================================== */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--color-bg);
+    overflow-x: hidden;
+}
+
+/* ==========================================================
+   PAGE
+   ========================================================== */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--color-bg);
+}
+
+/* ==========================================================
+   PAGE CONTENT
+   (Merged duplicate declarations)
+   ========================================================== */
+
+.page-content {
+    flex: 1;
+    width: 100%;
+    padding: var(--spacing-2xl);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ==========================================================
+   CONTENT WRAPPER
+   Limits dashboard width while keeping page responsive
+   ========================================================== */
+
+.content-wrapper {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+/* ==========================================================
+   PAGE HEADER
+   ========================================================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* ==========================================================
+   PAGE TITLES
+   ========================================================== */
+
+.page-title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.page-subtitle {
+    margin-top: .35rem;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================
+   GENERIC SECTION
+   ========================================================== */
+
+.section {
+    margin-bottom: var(--spacing-3xl);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+}
+
+/* ==========================================================
+   CARD CONTAINER
+   Useful for wrapping dashboard sections
+   ========================================================== */
+
+.section-container {
+    width: 100%;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================
+   CENTER HELPERS
+   ========================================================== */
+
+.center-x {
+    margin-inline: auto;
+}
+
+.center-y {
+    margin-block: auto;
+}
+
+.center-all {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1200px) {
+
+    .container,
+    .container-fluid,
+    .container-xl {
+        padding-inline: var(--spacing-lg);
+    }
+
+    .content-wrapper {
+        max-width: 100%;
+    }
+
+}
+
+@media (max-width: 1024px) {
+
+    .page-content {
+        padding: var(--spacing-xl);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .page-content {
+        padding: var(--spacing-lg);
+    }
+
+    .page-header,
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .container,
+    .container-fluid,
+    .container-xl {
+        padding-inline: var(--spacing-md);
+    }
+
+    .page-content {
+        padding: var(--spacing-md);
+    }
+
+}

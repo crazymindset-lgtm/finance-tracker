@@ -1,0 +1,2530 @@
+/* ===========================================================
+   ANALYTICS PAGE LAYOUT
+   =========================================================== */
+
+.analytics-page{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:32px;
+
+    width:100%;
+}
+
+.analytics-header{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.analytics-header-left{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:8px;
+}
+
+.analytics-header-right{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+}
+
+/* ===========================================================
+   SUMMARY GRID
+   =========================================================== */
+
+.analytics-summary{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(260px,1fr));
+
+    gap:24px;
+}
+
+/* ===========================================================
+   MAIN GRID
+   =========================================================== */
+
+.analytics-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        2fr
+        1fr;
+
+    gap:24px;
+
+    align-items:start;
+}
+
+.analytics-main{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:24px;
+}
+
+.analytics-side{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:24px;
+}
+
+/* ===========================================================
+   FULL WIDTH
+   =========================================================== */
+
+.analytics-full{
+
+    grid-column:1/-1;
+}
+
+/* ===========================================================
+   FILTER BAR
+   =========================================================== */
+
+.analytics-filter{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    padding:20px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--radius-xl);
+}
+
+.analytics-filter-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+/* ===========================================================
+   INSIGHTS WRAPPER
+   =========================================================== */
+
+.analytics-insights{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+/* ===========================================================
+   KPI CARDS
+   Phase 3
+   =========================================================== */
+
+/* ===========================================================
+   KPI CARD
+   =========================================================== */
+
+.analytics-kpi{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    padding:24px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.analytics-kpi:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.25);
+
+}
+
+/* ===========================================================
+   TOP
+   =========================================================== */
+
+.analytics-kpi-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+/* ===========================================================
+   ICON
+   =========================================================== */
+
+.analytics-kpi-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:24px;
+
+    color:white;
+
+}
+
+/* ===========================================================
+   ICON COLORS
+   =========================================================== */
+
+.analytics-income{
+
+    background:linear-gradient(
+        135deg,
+        #22c55e,
+        #15803d
+    );
+
+}
+
+.analytics-expense{
+
+    background:linear-gradient(
+        135deg,
+        #ef4444,
+        #dc2626
+    );
+
+}
+
+.analytics-profit{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+}
+
+.analytics-savings{
+
+    background:linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+}
+
+.analytics-investments{
+
+    background:linear-gradient(
+        135deg,
+        #f59e0b,
+        #d97706
+    );
+
+}
+
+/* ===========================================================
+   LABEL
+   =========================================================== */
+
+.analytics-kpi-label{
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   VALUE
+   =========================================================== */
+
+.analytics-kpi-value{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1.1;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   CHANGE
+   =========================================================== */
+
+.analytics-kpi-change{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.analytics-kpi-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.analytics-kpi-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+.analytics-kpi-change.neutral{
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   MINI CHART AREA
+   =========================================================== */
+
+.analytics-kpi-chart{
+
+    margin-top:8px;
+
+    height:60px;
+
+    width:100%;
+
+}
+
+/* ===========================================================
+   KPI FOOTER
+   =========================================================== */
+
+.analytics-kpi-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding-top:14px;
+
+    border-top:1px solid var(--color-border);
+
+}
+
+.analytics-kpi-period{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+.analytics-kpi-action{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:var(--color-primary);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.analytics-kpi-action:hover{
+
+    opacity:.75;
+
+}
+
+/* ===========================================================
+   FEATURED KPI
+   =========================================================== */
+
+.analytics-kpi-featured{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(37,99,235,.08),
+        rgba(37,99,235,.02)
+    );
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.analytics-kpi{
+
+    padding:20px;
+
+}
+
+.analytics-kpi-value{
+
+    font-size:28px;
+
+}
+
+.analytics-kpi-icon{
+
+    width:48px;
+
+    height:48px;
+
+    font-size:20px;
+
+}
+
+.analytics-kpi-footer{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+}
+/* ===========================================================
+   ANALYTICS INSIGHT SECTION
+   =========================================================== */
+
+.analytics-insights{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(320px,1fr));
+
+    gap:24px;
+
+    margin-top:32px;
+}
+
+/* ===========================================================
+   INSIGHT CARD
+   =========================================================== */
+
+.analytics-insight{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+.analytics-insight:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.analytics-insight-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+}
+
+.analytics-insight-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+}
+
+.analytics-insight-icon{
+
+    width:44px;
+    height:44px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+    rgba(37,99,235,.08);
+
+    color:var(--color-primary);
+
+    font-size:20px;
+}
+
+/* ===========================================================
+   SCORE
+   =========================================================== */
+
+.analytics-score{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+    line-height:1;
+}
+
+.analytics-score-label{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+}
+
+/* ===========================================================
+   DESCRIPTION
+   =========================================================== */
+
+.analytics-description{
+
+    margin-top:18px;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+}
+
+/* ===========================================================
+   DIVIDER
+   =========================================================== */
+
+.analytics-divider{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:22px 0;
+}
+
+/* ===========================================================
+   AI RECOMMENDATION
+   =========================================================== */
+
+.analytics-ai{
+
+    display:flex;
+
+    gap:14px;
+
+    align-items:flex-start;
+}
+
+.analytics-ai-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:
+    rgba(34,197,94,.12);
+
+    color:var(--color-success);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+
+    flex-shrink:0;
+}
+
+.analytics-ai-content{
+
+    flex:1;
+}
+
+.analytics-ai-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    margin-bottom:8px;
+}
+
+.analytics-ai-text{
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.7;
+}
+
+/* ===========================================================
+   RISK LEVELS
+   =========================================================== */
+
+.analytics-risk{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.analytics-risk.low{
+
+    background:rgba(34,197,94,.12);
+
+    color:var(--color-success);
+}
+
+.analytics-risk.medium{
+
+    background:rgba(245,158,11,.12);
+
+    color:var(--color-warning);
+}
+
+.analytics-risk.high{
+
+    background:rgba(239,68,68,.12);
+
+    color:var(--color-danger);
+}
+
+/* ===========================================================
+   BEHAVIOUR SUMMARY
+   =========================================================== */
+
+.analytics-behaviour{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    margin-top:18px;
+}
+
+.analytics-behaviour-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:14px;
+}
+
+.analytics-behaviour-label{
+
+    color:var(--color-text-secondary);
+}
+
+.analytics-behaviour-value{
+
+    font-weight:700;
+
+    color:var(--color-text);
+}
+
+/* ===========================================================
+   MOBILE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.analytics-insights{
+
+    grid-template-columns:1fr;
+}
+
+.analytics-score{
+
+    font-size:32px;
+}
+
+}
+/* ===========================================================
+   SPENDING CATEGORIES
+   Phase 6
+   =========================================================== */
+
+/* ===========================================================
+   CATEGORIES SECTION
+   =========================================================== */
+
+.analytics-categories{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   CATEGORY CARD
+   =========================================================== */
+
+.analytics-category{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    padding:20px;
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    background:var(--color-card);
+
+    transition:
+        transform .25s,
+        border-color .25s,
+        box-shadow .25s;
+
+}
+
+.analytics-category:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   CATEGORY HEADER
+   =========================================================== */
+
+.analytics-category-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+}
+
+.analytics-category-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.analytics-category-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+    color:white;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   CATEGORY COLORS
+   =========================================================== */
+
+.analytics-category-food{
+
+    background:#22c55e;
+
+}
+
+.analytics-category-shopping{
+
+    background:#3b82f6;
+
+}
+
+.analytics-category-transport{
+
+    background:#8b5cf6;
+
+}
+
+.analytics-category-entertainment{
+
+    background:#ec4899;
+
+}
+
+.analytics-category-bills{
+
+    background:#f97316;
+
+}
+
+.analytics-category-health{
+
+    background:#ef4444;
+
+}
+
+.analytics-category-investments{
+
+    background:#06b6d4;
+
+}
+
+/* ===========================================================
+   TITLE
+   =========================================================== */
+
+.analytics-category-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-category-subtitle{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   AMOUNT
+   =========================================================== */
+
+.analytics-category-value{
+
+    text-align:right;
+
+}
+
+.analytics-category-amount{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-category-percent{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   PROGRESS BAR
+   =========================================================== */
+
+.analytics-progress{
+
+    width:100%;
+
+    height:10px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.analytics-progress-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    transition:width .45s ease;
+
+}
+
+/* ===========================================================
+   PROGRESS COLORS
+   =========================================================== */
+
+.analytics-progress-green{
+
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #16a34a
+    );
+
+}
+
+.analytics-progress-blue{
+
+    background:linear-gradient(
+        90deg,
+        #3b82f6,
+        #2563eb
+    );
+
+}
+
+.analytics-progress-purple{
+
+    background:linear-gradient(
+        90deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+}
+
+.analytics-progress-pink{
+
+    background:linear-gradient(
+        90deg,
+        #ec4899,
+        #db2777
+    );
+
+}
+
+.analytics-progress-orange{
+
+    background:linear-gradient(
+        90deg,
+        #f97316,
+        #ea580c
+    );
+
+}
+
+.analytics-progress-red{
+
+    background:linear-gradient(
+        90deg,
+        #ef4444,
+        #dc2626
+    );
+
+}
+
+/* ===========================================================
+   CATEGORY FOOTER
+   =========================================================== */
+
+.analytics-category-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:4px;
+
+    font-size:13px;
+
+}
+
+.analytics-category-change{
+
+    font-weight:600;
+
+}
+
+.analytics-category-change.positive{
+
+    color:var(--color-success);
+
+}
+
+.analytics-category-change.negative{
+
+    color:var(--color-danger);
+
+}
+
+.analytics-category-average{
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   CATEGORY GRID
+   =========================================================== */
+
+.analytics-category-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit,minmax(320px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.analytics-category-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.analytics-category-value{
+
+    text-align:left;
+
+}
+
+.analytics-category-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+/* ===========================================================
+   MONTHLY TRENDS
+   Phase 7
+   =========================================================== */
+
+/* ===========================================================
+   TREND SECTION
+   =========================================================== */
+
+.analytics-trends{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   TREND GRID
+   =========================================================== */
+
+.analytics-trend-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(280px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   TREND CARD
+   =========================================================== */
+
+.analytics-trend-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.analytics-trend-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.analytics-trend-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.analytics-trend-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-trend-icon{
+
+    width:44px;
+
+    height:44px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.08);
+
+    color:var(--color-primary);
+
+    font-size:20px;
+
+}
+
+/* ===========================================================
+   CHART
+   =========================================================== */
+
+.analytics-trend-chart{
+
+    width:100%;
+
+    height:220px;
+
+    margin-top:12px;
+
+}
+
+/* ===========================================================
+   SUMMARY
+   =========================================================== */
+
+.analytics-trend-summary{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:20px;
+
+    padding-top:16px;
+
+    border-top:1px solid var(--color-border);
+
+}
+
+.analytics-trend-number{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-trend-label{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   CASHFLOW TIMELINE
+   =========================================================== */
+
+.analytics-cashflow{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+/* ===========================================================
+   TIMELINE ITEM
+   =========================================================== */
+
+.analytics-cashflow-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+    position:relative;
+
+}
+
+.analytics-cashflow-item:not(:last-child)::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:18px;
+
+    top:42px;
+
+    bottom:-20px;
+
+    width:2px;
+
+    background:var(--color-border);
+
+}
+
+/* ===========================================================
+   DOT
+   =========================================================== */
+
+.analytics-cashflow-dot{
+
+    width:36px;
+
+    height:36px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+}
+
+.analytics-cashflow-income{
+
+    background:var(--color-success);
+
+}
+
+.analytics-cashflow-expense{
+
+    background:var(--color-danger);
+
+}
+
+.analytics-cashflow-transfer{
+
+    background:var(--color-primary);
+
+}
+
+/* ===========================================================
+   CONTENT
+   =========================================================== */
+
+.analytics-cashflow-content{
+
+    flex:1;
+
+}
+
+.analytics-cashflow-title{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.analytics-cashflow-description{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.7;
+
+}
+
+.analytics-cashflow-date{
+
+    margin-top:8px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   AMOUNT
+   =========================================================== */
+
+.analytics-cashflow-value{
+
+    font-size:17px;
+
+    font-weight:700;
+
+}
+
+.analytics-cashflow-value.income{
+
+    color:var(--color-success);
+
+}
+
+.analytics-cashflow-value.expense{
+
+    color:var(--color-danger);
+
+}
+
+.analytics-cashflow-value.transfer{
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   MONTH COMPARISON
+   =========================================================== */
+
+.analytics-month-comparison{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.analytics-month-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    padding:20px;
+
+    transition:.25s;
+
+}
+
+.analytics-month-card:hover{
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.analytics-month-name{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+}
+
+.analytics-month-value{
+
+    margin-top:12px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-month-growth{
+
+    margin-top:10px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.analytics-month-growth.positive{
+
+    color:var(--color-success);
+
+}
+
+.analytics-month-growth.negative{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.analytics-trend-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.analytics-month-comparison{
+
+    grid-template-columns:1fr;
+
+}
+
+.analytics-trend-chart{
+
+    height:180px;
+
+}
+
+.analytics-trend-summary{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+}
+
+}
+/* ===========================================================
+   FORECASTING & PREDICTIONS
+   Phase 8
+   =========================================================== */
+
+/* ===========================================================
+   FORECAST SECTION
+   =========================================================== */
+
+.analytics-forecast{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   FORECAST GRID
+   =========================================================== */
+
+.analytics-forecast-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(320px,1fr));
+
+    gap:24px;
+
+}
+
+/* ===========================================================
+   FORECAST CARD
+   =========================================================== */
+
+.analytics-forecast-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+
+}
+
+.analytics-forecast-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(37,99,235,.18);
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.analytics-forecast-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+
+}
+
+.analytics-forecast-title{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-forecast-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.12),
+            rgba(37,99,235,.05)
+        );
+
+    color:var(--color-primary);
+
+    font-size:22px;
+
+}
+
+/* ===========================================================
+   PREDICTION VALUE
+   =========================================================== */
+
+.analytics-prediction{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1.1;
+
+    color:var(--color-text);
+
+}
+
+.analytics-prediction-label{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   CONFIDENCE
+   =========================================================== */
+
+.analytics-confidence{
+
+    margin-top:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.analytics-confidence-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.analytics-confidence-text{
+
+    font-size:13px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.analytics-confidence-value{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+}
+
+.analytics-confidence-bar{
+
+    width:100%;
+
+    height:8px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.analytics-confidence-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--color-primary),
+            #3b82f6
+        );
+
+}
+
+/* ===========================================================
+   AI SUMMARY
+   =========================================================== */
+
+.analytics-forecast-summary{
+
+    margin-top:22px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.05),
+            rgba(37,99,235,.02)
+        );
+
+    border:1px solid rgba(37,99,235,.08);
+
+}
+
+.analytics-forecast-summary-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:var(--color-primary);
+
+    margin-bottom:10px;
+
+}
+
+.analytics-forecast-summary-text{
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   FINANCIAL HEALTH
+   =========================================================== */
+
+.analytics-health{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.analytics-health-item{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding-bottom:12px;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.analytics-health-item:last-child{
+
+    border-bottom:none;
+
+    padding-bottom:0;
+
+}
+
+.analytics-health-label{
+
+    font-size:14px;
+
+    color:var(--color-text-secondary);
+
+}
+
+.analytics-health-score{
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.analytics-health-good{
+
+    color:var(--color-success);
+
+}
+
+.analytics-health-warning{
+
+    color:var(--color-warning);
+
+}
+
+.analytics-health-danger{
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   RECOMMENDATION LIST
+   =========================================================== */
+
+.analytics-recommendations{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    margin-top:18px;
+
+}
+
+.analytics-recommendation{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:flex-start;
+
+}
+
+.analytics-recommendation-icon{
+
+    width:32px;
+
+    height:32px;
+
+    border-radius:50%;
+
+    background:rgba(34,197,94,.10);
+
+    color:var(--color-success);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:16px;
+
+    flex-shrink:0;
+
+}
+
+.analytics-recommendation-text{
+
+    flex:1;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+   FORECAST CHART
+   =========================================================== */
+
+.analytics-forecast-chart{
+
+    width:100%;
+
+    height:260px;
+
+    margin-top:20px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.analytics-forecast-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.analytics-prediction{
+
+    font-size:28px;
+
+}
+
+.analytics-forecast-chart{
+
+    height:220px;
+
+}
+
+.analytics-health-item{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:6px;
+
+}
+
+}
+/* ===========================================================
+   ANALYTICS
+   PHASE 9 — FINAL POLISH
+   =========================================================== */
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.analytics-empty{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:80px 40px;
+
+    background:var(--color-card);
+
+    border:1px dashed var(--color-border);
+
+    border-radius:24px;
+
+}
+
+.analytics-empty-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.08);
+
+    color:var(--color-primary);
+
+    font-size:42px;
+
+    margin-bottom:24px;
+
+}
+
+.analytics-empty-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.analytics-empty-text{
+
+    margin-top:12px;
+
+    max-width:520px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.8;
+
+}
+
+/* ===========================================================
+   LOADING SKELETON
+   =========================================================== */
+
+.analytics-skeleton{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:var(--color-card-hover);
+
+    border-radius:16px;
+
+}
+
+.analytics-skeleton::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    transform:translateX(-100%);
+
+    background:
+
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.08),
+        transparent
+    );
+
+    animation:analyticsShimmer 1.4s infinite;
+
+}
+
+.analytics-skeleton-title{
+
+    width:180px;
+
+    height:18px;
+
+    border-radius:8px;
+
+    margin-bottom:18px;
+
+}
+
+.analytics-skeleton-value{
+
+    width:120px;
+
+    height:34px;
+
+    border-radius:8px;
+
+    margin-bottom:18px;
+
+}
+
+.analytics-skeleton-chart{
+
+    width:100%;
+
+    height:220px;
+
+    border-radius:14px;
+
+}
+
+/* ===========================================================
+   ERROR STATE
+   =========================================================== */
+
+.analytics-error{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:24px;
+
+    background:rgba(239,68,68,.08);
+
+    border:1px solid rgba(239,68,68,.15);
+
+    border-radius:18px;
+
+}
+
+.analytics-error-icon{
+
+    font-size:30px;
+
+    color:var(--color-danger);
+
+}
+
+.analytics-error-title{
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:var(--color-danger);
+
+}
+
+.analytics-error-text{
+
+    margin-top:4px;
+
+    color:var(--color-text-secondary);
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+   STATUS DOTS
+   =========================================================== */
+
+.analytics-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.analytics-status-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+}
+
+.analytics-status-success{
+
+    background:#22c55e;
+
+}
+
+.analytics-status-warning{
+
+    background:#f59e0b;
+
+}
+
+.analytics-status-danger{
+
+    background:#ef4444;
+
+}
+
+.analytics-status-info{
+
+    background:#2563eb;
+
+}
+
+/* ===========================================================
+   LIVE INDICATOR
+   =========================================================== */
+
+.analytics-live{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:var(--color-success);
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.06em;
+
+}
+
+.analytics-live::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--color-success);
+
+    animation:analyticsPulse 1.5s infinite;
+
+}
+
+/* ===========================================================
+   SECTION DIVIDER
+   =========================================================== */
+
+.analytics-divider-lg{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:48px 0;
+
+}
+
+/* ===========================================================
+   HOVER LIFT
+   =========================================================== */
+
+.analytics-hover{
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s;
+
+}
+
+.analytics-hover:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   FADE IN
+   =========================================================== */
+
+.analytics-fade{
+
+    animation:analyticsFade .45s ease;
+
+}
+
+/* ===========================================================
+   PRINT
+   =========================================================== */
+
+@media print{
+
+.analytics-chart,
+
+.analytics-forecast-chart,
+
+.analytics-trend-chart{
+
+    break-inside:avoid;
+
+}
+
+.analytics-empty,
+
+.analytics-error{
+
+    display:none;
+
+}
+
+.analytics-kpi,
+
+.analytics-insight,
+
+.analytics-category,
+
+.analytics-forecast-card{
+
+    box-shadow:none;
+
+    border:1px solid #ccc;
+
+}
+
+}
+
+/* ===========================================================
+   MOBILE
+   =========================================================== */
+
+@media(max-width:768px){
+
+.analytics-empty{
+
+    padding:48px 24px;
+
+}
+
+.analytics-empty-icon{
+
+    width:70px;
+
+    height:70px;
+
+    font-size:34px;
+
+}
+
+.analytics-empty-title{
+
+    font-size:20px;
+
+}
+
+.analytics-error{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+}
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+
+@keyframes analyticsFade{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(12px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+@keyframes analyticsPulse{
+
+0%{
+
+    transform:scale(.8);
+
+    opacity:.6;
+
+}
+
+50%{
+
+    transform:scale(1.25);
+
+    opacity:1;
+
+}
+
+100%{
+
+    transform:scale(.8);
+
+    opacity:.6;
+
+}
+
+}
+
+@keyframes analyticsShimmer{
+
+100%{
+
+    transform:translateX(100%);
+
+}
+
+}

@@ -1,87 +1,140 @@
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+/* ==========================================================
+   FINSIGHT
+   Finance Behavior Dashboard
+   Global Style Entry Point
+   Version 2.0
+========================================================== */
 
-  color-scheme: dark;
 
-  --bg: #0b1220;
-  --panel: #111a2e;
-  --card: #16213e;
+/* ==========================================================
+   BASE
+   Foundation Styles
+========================================================== */
 
-  --primary: #22c55e;
-  --danger: #ef4444;
-  --warning: #f59e0b;
+@import "./styles/base/variables.css";
+@import "./styles/base/reset.css";
+@import "./styles/base/typography.css";
+@import "./styles/base/animations.css";
+@import "./pages/theme.css";
+@import "./pages/animations.css";
 
-  --text: #e5e7eb;
-  --muted: #94a3b8;
+
+/* ==========================================================
+   UTILITIES
+========================================================== */
+
+@import "./styles/utilities/colors.css";
+@import "./styles/utilities/display.css";
+@import "./styles/utilities/flex.css";
+@import "./styles/utilities/spacing.css";
+
+
+/* ==========================================================
+   LAYOUT
+========================================================== */
+
+@import "./styles/layout/container.css";
+@import "./styles/layout/grid.css";
+
+
+/* ==========================================================
+   COMPONENTS
+========================================================== */
+
+@import "./styles/components/buttons.css";
+@import "./styles/components/cards.css";
+@import "./styles/components/forms.css";
+@import "./styles/components/modal.css";
+@import "./styles/components/navbar.css";
+@import "./styles/components/sidebar.css";
+@import "./styles/components/tables.css";
+
+
+/* ==========================================================
+   DATA VISUALIZATION
+========================================================== */
+
+@import "./styles/data/charts.css";
+@import "./styles/data/tables.css";
+
+
+/* ==========================================================
+   FEATURE MODULES
+========================================================== */
+
+@import "./styles/features/analytics.css";
+@import "./styles/features/investments.css";
+@import "./styles/features/savings.css";
+@import "./styles/features/transactions.css";
+
+
+/* ==========================================================
+   PAGE STYLES
+========================================================== */
+
+@import "./styles/pages/dashboard.css";
+@import "./styles/pages/analytics.css";
+@import "./styles/pages/investments.css";
+@import "./styles/pages/reports.css";
+@import "./styles/pages/settings.css";
+
+
+/* ==========================================================
+   GLOBAL APPLICATION STYLES
+========================================================== */
+
+html{
+    scroll-behavior:smooth;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+body{
+
+    background:var(--color-bg);
+
+    color:var(--color-text);
+
+    font-family:var(--font-family-base);
+
+    overflow-x:hidden;
+
+    -webkit-font-smoothing:antialiased;
+
+    -moz-osx-font-smoothing:grayscale;
+
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
+#root{
+
+    width:100%;
+
+    min-height:100vh;
+
 }
 
-/* Layout */
-.app-container {
-  display: flex;
-  height: 100vh;
+*{
+
+    box-sizing:border-box;
+
 }
 
-/* Sidebar */
-.sidebar {
-  width: 260px;
-  background: var(--panel);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+img{
+
+    display:block;
+
+    max-width:100%;
+
 }
 
-/* Main content */
-.main {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
+button{
+
+    font:inherit;
+
 }
 
-/* Cards */
-.card {
-  background: var(--card);
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.05);
-}
+input,
+textarea,
+select{
 
-/* KPI Grid */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-top: 20px;
-}
+    font:inherit;
 
-/* Buttons */
-button {
-  background: var(--primary);
-  border: none;
-  padding: 10px 14px;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-/* Text helpers */
-.muted {
-  color: var(--muted);
-  font-size: 14px;
 }

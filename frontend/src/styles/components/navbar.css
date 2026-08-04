@@ -1,0 +1,2808 @@
+/* ===========================================================
+   NAVBAR
+   =========================================================== */
+
+.navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--color-card);
+
+    border-bottom: 1px solid var(--color-border);
+
+    z-index: var(--z-sticky);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        background .30s ease,
+        border-color .30s ease,
+        box-shadow .30s ease;
+
+}
+
+/* ===========================================================
+   NAVBAR CONTAINER
+   =========================================================== */
+
+.navbar-container {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 32px;
+
+    gap: 24px;
+
+}
+
+/* ===========================================================
+   LEFT SECTION
+   =========================================================== */
+
+.navbar-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex-shrink: 0;
+
+}
+
+/* ===========================================================
+   CENTER SECTION
+   =========================================================== */
+
+.navbar-center {
+
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-width: 0;
+
+}
+
+/* ===========================================================
+   RIGHT SECTION
+   =========================================================== */
+
+.navbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 16px;
+
+    flex-shrink: 0;
+
+}
+
+/* ===========================================================
+   ACTION GROUP
+   =========================================================== */
+
+.navbar-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+/* ===========================================================
+   DIVIDER
+   =========================================================== */
+
+.navbar-divider {
+
+    width: 1px;
+
+    height: 28px;
+
+    background: var(--color-border);
+
+    flex-shrink: 0;
+
+}
+
+/* ===========================================================
+   FIXED WIDTH HELPERS
+   =========================================================== */
+
+.navbar-fixed {
+
+    flex-shrink: 0;
+
+}
+
+.navbar-grow {
+
+    flex: 1;
+
+}
+
+/* ===========================================================
+   STICKY SHADOW
+   =========================================================== */
+
+.navbar.scrolled {
+
+    box-shadow: var(--shadow-md);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:1024px){
+
+    .navbar-container{
+
+        padding:0 24px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .navbar{
+
+        height:68px;
+
+    }
+
+    .navbar-container{
+
+        padding:0 18px;
+
+        gap:16px;
+
+    }
+
+    .navbar-center{
+
+        display:none;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .navbar{
+
+        height:64px;
+
+    }
+
+    .navbar-container{
+
+        padding:0 14px;
+
+        gap:12px;
+
+    }
+
+    .navbar-divider{
+
+        display:none;
+
+    }
+
+}
+/* ===========================================================
+   NAVBAR BRAND
+   =========================================================== */
+
+.navbar-brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    text-decoration:none;
+
+    user-select:none;
+
+    flex-shrink:0;
+
+    transition:.25s;
+
+}
+
+.navbar-brand:hover{
+
+    transform:translateY(-1px);
+
+}
+
+/* ===========================================================
+   BRAND ICON
+   =========================================================== */
+
+.navbar-brand-icon{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    color:#fff;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    box-shadow:var(--shadow-md);
+
+    transition:
+        transform .25s,
+        box-shadow .25s;
+
+}
+
+.navbar-brand:hover .navbar-brand-icon{
+
+    transform:rotate(-6deg) scale(1.05);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   BRAND TEXT
+   =========================================================== */
+
+.navbar-brand-text{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+}
+
+/* ===========================================================
+   TITLE
+   =========================================================== */
+
+.navbar-brand-title{
+
+    font-size:17px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.1;
+
+    letter-spacing:-.02em;
+
+}
+
+/* ===========================================================
+   SUBTITLE
+   =========================================================== */
+
+.navbar-brand-subtitle{
+
+    margin-top:3px;
+
+    font-size:12px;
+
+    font-weight:500;
+
+    color:var(--color-text-muted);
+
+    line-height:1;
+
+}
+
+/* ===========================================================
+   OPTIONAL VERSION BADGE
+   =========================================================== */
+
+.navbar-brand-version{
+
+    margin-left:8px;
+
+    padding:2px 8px;
+
+    border-radius:999px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:10px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.08em;
+
+}
+
+/* ===========================================================
+   MOBILE BRAND
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .navbar-brand{
+
+        gap:10px;
+
+    }
+
+    .navbar-brand-icon{
+
+        width:40px;
+
+        height:40px;
+
+        border-radius:12px;
+
+        font-size:18px;
+
+    }
+
+    .navbar-brand-title{
+
+        font-size:15px;
+
+    }
+
+    .navbar-brand-subtitle{
+
+        font-size:11px;
+
+    }
+
+}
+
+/* ===========================================================
+   SMALL PHONES
+   =========================================================== */
+
+@media (max-width:480px){
+
+    .navbar-brand-text{
+
+        display:none;
+
+    }
+
+    .navbar-brand{
+
+        gap:0;
+
+    }
+
+    .navbar-brand-icon{
+
+        width:42px;
+
+        height:42px;
+
+    }
+
+}
+/* ===========================================================
+   NAVBAR SEARCH
+   =========================================================== */
+
+.navbar-search{
+
+    width:100%;
+
+    max-width:520px;
+
+    position:relative;
+
+}
+
+/* ===========================================================
+   SEARCH WRAPPER
+   =========================================================== */
+
+.navbar-search-wrapper{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    width:100%;
+
+}
+
+/* ===========================================================
+   SEARCH INPUT
+   =========================================================== */
+
+.navbar-search-input{
+
+    width:100%;
+
+    height:46px;
+
+    padding:0 48px 0 48px;
+
+    border:1px solid var(--color-border);
+
+    border-radius:14px;
+
+    background:var(--color-bg);
+
+    color:var(--color-text);
+
+    font-size:14px;
+
+    font-weight:500;
+
+    transition:
+        background .25s,
+        border-color .25s,
+        box-shadow .25s;
+
+}
+
+.navbar-search-input::placeholder{
+
+    color:var(--color-text-muted);
+
+}
+
+.navbar-search-input:hover{
+
+    border-color:var(--color-primary);
+
+}
+
+.navbar-search-input:focus{
+
+    outline:none;
+
+    border-color:var(--color-primary);
+
+    background:var(--color-card);
+
+    box-shadow:0 0 0 4px rgba(37,99,235,.10);
+
+}
+
+/* ===========================================================
+   SEARCH ICON
+   =========================================================== */
+
+.navbar-search-icon{
+
+    position:absolute;
+
+    left:16px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:18px;
+
+    color:var(--color-text-muted);
+
+    pointer-events:none;
+
+    transition:.25s;
+
+}
+
+.navbar-search-input:focus
+~ .navbar-search-icon{
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   CLEAR BUTTON
+   =========================================================== */
+
+.navbar-search-clear{
+
+    position:absolute;
+
+    right:12px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:28px;
+
+    height:28px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:transparent;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    color:var(--color-text-muted);
+
+    transition:.25s;
+
+}
+
+.navbar-search-clear:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   LOADING STATE
+   =========================================================== */
+
+.navbar-search.loading
+.navbar-search-clear{
+
+    animation:spin 1s linear infinite;
+
+}
+
+/* ===========================================================
+   SEARCH SHORTCUT
+   =========================================================== */
+
+.navbar-search-shortcut{
+
+    position:absolute;
+
+    right:14px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    padding:2px 8px;
+
+    border-radius:8px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    color:var(--color-text-muted);
+
+    font-size:11px;
+
+    font-weight:600;
+
+    pointer-events:none;
+
+}
+
+/* ===========================================================
+   ACTIVE STATE
+   =========================================================== */
+
+.navbar-search.active
+.navbar-search-shortcut{
+
+    display:none;
+
+}
+
+/* ===========================================================
+   SEARCH RESULTS PANEL
+   =========================================================== */
+
+.navbar-search-results{
+
+    position:absolute;
+
+    top:calc(100% + 12px);
+
+    left:0;
+
+    width:100%;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow-xl);
+
+    overflow:hidden;
+
+    display:none;
+
+    z-index:var(--z-dropdown);
+
+    animation:fadeIn .20s ease;
+
+}
+
+.navbar-search-results.show{
+
+    display:block;
+
+}
+
+/* ===========================================================
+   SEARCH ITEM
+   =========================================================== */
+
+.navbar-search-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:14px 18px;
+
+    cursor:pointer;
+
+    transition:.20s;
+
+}
+
+.navbar-search-item:hover{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.navbar-search-item-icon{
+
+    width:36px;
+
+    height:36px;
+
+    border-radius:10px;
+
+    background:rgba(37,99,235,.08);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--color-primary);
+
+    flex-shrink:0;
+
+}
+
+.navbar-search-item-title{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.navbar-search-item-subtitle{
+
+    margin-top:2px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.navbar-search-empty{
+
+    padding:28px;
+
+    text-align:center;
+
+    color:var(--color-text-muted);
+
+    font-size:13px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:1024px){
+
+    .navbar-search{
+
+        max-width:420px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .navbar-search{
+
+        display:none;
+
+    }
+
+}
+/* ===========================================================
+   NAVBAR ACTION BUTTONS
+   =========================================================== */
+
+.navbar-action{
+
+    position:relative;
+
+    width:44px;
+
+    height:44px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:14px;
+
+    background:transparent;
+
+    color:var(--color-text-secondary);
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:
+        background .25s,
+        color .25s,
+        transform .20s,
+        box-shadow .25s;
+
+}
+
+/* ===========================================================
+   HOVER
+   =========================================================== */
+
+.navbar-action:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   ACTIVE
+   =========================================================== */
+
+.navbar-action:active{
+
+    transform:scale(.95);
+
+}
+
+/* ===========================================================
+   FOCUS
+   =========================================================== */
+
+.navbar-action:focus-visible{
+
+    outline:none;
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+/* ===========================================================
+   ICON
+   =========================================================== */
+
+.navbar-action-icon{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:22px;
+
+    height:22px;
+
+    font-size:20px;
+
+    flex-shrink:0;
+
+    transition:
+        transform .25s,
+        color .25s;
+
+}
+
+/* ===========================================================
+   ICON HOVER
+   =========================================================== */
+
+.navbar-action:hover
+.navbar-action-icon{
+
+    transform:scale(1.08);
+
+}
+
+/* ===========================================================
+   ACTIVE BUTTON
+   =========================================================== */
+
+.navbar-action.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.16),
+            rgba(37,99,235,.06)
+        );
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   PRIMARY BUTTON
+   =========================================================== */
+
+.navbar-action-primary{
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    color:#fff;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.navbar-action-primary:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-lg);
+
+    color:#fff;
+
+}
+
+.navbar-action-primary:active{
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   SUCCESS BUTTON
+   =========================================================== */
+
+.navbar-action-success{
+
+    color:var(--color-success);
+
+}
+
+.navbar-action-success:hover{
+
+    background:rgba(34,197,94,.10);
+
+}
+
+/* ===========================================================
+   WARNING BUTTON
+   =========================================================== */
+
+.navbar-action-warning{
+
+    color:var(--color-warning);
+
+}
+
+.navbar-action-warning:hover{
+
+    background:rgba(245,158,11,.10);
+
+}
+
+/* ===========================================================
+   DANGER BUTTON
+   =========================================================== */
+
+.navbar-action-danger{
+
+    color:var(--color-danger);
+
+}
+
+.navbar-action-danger:hover{
+
+    background:rgba(239,68,68,.10);
+
+}
+
+/* ===========================================================
+   DISABLED
+   =========================================================== */
+
+.navbar-action:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    pointer-events:none;
+
+}
+
+/* ===========================================================
+   RIPPLE EFFECT
+   =========================================================== */
+
+.navbar-action::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    background:rgba(255,255,255,.15);
+
+    opacity:0;
+
+    transform:scale(.3);
+
+    transition:
+        transform .35s ease,
+        opacity .35s ease;
+
+}
+
+.navbar-action:active::before{
+
+    opacity:1;
+
+    transform:scale(1.4);
+
+}
+
+/* ===========================================================
+   SPINNER
+   =========================================================== */
+
+.navbar-action.loading{
+
+    pointer-events:none;
+
+}
+
+.navbar-action.loading
+.navbar-action-icon{
+
+    animation:spin 1s linear infinite;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .navbar-action{
+
+        width:40px;
+
+        height:40px;
+
+        border-radius:12px;
+
+    }
+
+    .navbar-action-icon{
+
+        font-size:18px;
+
+        width:20px;
+
+        height:20px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .navbar-action{
+
+        width:38px;
+
+        height:38px;
+
+        border-radius:10px;
+
+    }
+
+}
+/* ===========================================================
+   NOTIFICATION BADGES
+   =========================================================== */
+
+.navbar-badge{
+
+    position:absolute;
+
+    top:-4px;
+
+    right:-4px;
+
+    min-width:20px;
+
+    height:20px;
+
+    padding:0 6px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:999px;
+
+    background:var(--color-danger);
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    line-height:1;
+
+    border:2px solid var(--color-card);
+
+    box-shadow:var(--shadow-sm);
+
+    z-index:2;
+
+    animation:navbarBadgeIn .35s ease;
+
+}
+
+/* ===========================================================
+   SMALL BADGE
+   =========================================================== */
+
+.navbar-badge-sm{
+
+    min-width:16px;
+
+    height:16px;
+
+    padding:0 4px;
+
+    font-size:9px;
+
+}
+
+/* ===========================================================
+   LARGE BADGE
+   =========================================================== */
+
+.navbar-badge-lg{
+
+    min-width:24px;
+
+    height:24px;
+
+    padding:0 8px;
+
+    font-size:12px;
+
+}
+
+/* ===========================================================
+   DOT BADGE
+   =========================================================== */
+
+.navbar-badge-dot{
+
+    width:10px;
+
+    height:10px;
+
+    min-width:10px;
+
+    padding:0;
+
+    border-radius:50%;
+
+}
+
+/* ===========================================================
+   SUCCESS
+   =========================================================== */
+
+.navbar-badge-success{
+
+    background:var(--color-success);
+
+}
+
+/* ===========================================================
+   WARNING
+   =========================================================== */
+
+.navbar-badge-warning{
+
+    background:var(--color-warning);
+
+}
+
+/* ===========================================================
+   PRIMARY
+   =========================================================== */
+
+.navbar-badge-primary{
+
+    background:var(--color-primary);
+
+}
+
+/* ===========================================================
+   ONLINE STATUS
+   =========================================================== */
+
+.navbar-status{
+
+    position:absolute;
+
+    bottom:0;
+
+    right:0;
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    border:2px solid var(--color-card);
+
+    background:var(--color-success);
+
+}
+
+/* ===========================================================
+   STATUS COLORS
+   =========================================================== */
+
+.navbar-status-online{
+
+    background:var(--color-success);
+
+}
+
+.navbar-status-away{
+
+    background:var(--color-warning);
+
+}
+
+.navbar-status-busy{
+
+    background:var(--color-danger);
+
+}
+
+.navbar-status-offline{
+
+    background:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   PULSE EFFECT
+   =========================================================== */
+
+.navbar-status-pulse{
+
+    animation:navbarPulse 2s infinite;
+
+}
+
+/* ===========================================================
+   BADGE PULSE
+   =========================================================== */
+
+.navbar-badge-pulse{
+
+    animation:
+
+        navbarBadgeIn .35s ease,
+
+        navbarPulse 2s infinite;
+
+}
+
+/* ===========================================================
+   LIVE INDICATOR
+   =========================================================== */
+
+.navbar-live{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    color:var(--color-danger);
+
+}
+
+.navbar-live-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--color-danger);
+
+    animation:navbarPulse 1.5s infinite;
+
+}
+
+/* ===========================================================
+   BADGE APPEAR
+   =========================================================== */
+
+@keyframes navbarBadgeIn{
+
+from{
+
+    opacity:0;
+
+    transform:scale(.3);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+}
+
+/* ===========================================================
+   PULSE
+   =========================================================== */
+
+@keyframes navbarPulse{
+
+0%{
+
+    box-shadow:0 0 0 0 rgba(34,197,94,.45);
+
+}
+
+70%{
+
+    box-shadow:0 0 0 8px rgba(34,197,94,0);
+
+}
+
+100%{
+
+    box-shadow:0 0 0 0 rgba(34,197,94,0);
+
+}
+
+}
+
+/* ===========================================================
+   DANGER PULSE
+   =========================================================== */
+
+.navbar-badge-danger-pulse{
+
+    animation:
+
+        navbarBadgeIn .35s ease,
+
+        navbarDangerPulse 1.5s infinite;
+
+}
+
+@keyframes navbarDangerPulse{
+
+0%{
+
+    box-shadow:0 0 0 0 rgba(239,68,68,.45);
+
+}
+
+70%{
+
+    box-shadow:0 0 0 8px rgba(239,68,68,0);
+
+}
+
+100%{
+
+    box-shadow:0 0 0 0 rgba(239,68,68,0);
+
+}
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .navbar-badge{
+
+        min-width:18px;
+
+        height:18px;
+
+        font-size:10px;
+
+    }
+
+    .navbar-status{
+
+        width:10px;
+
+        height:10px;
+
+    }
+
+}
+/* ===========================================================
+   USER PROFILE
+   =========================================================== */
+
+.navbar-profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:8px 12px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        transform .20s,
+        box-shadow .25s;
+
+}
+
+.navbar-profile:hover{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.navbar-profile:active{
+
+    transform:scale(.98);
+
+}
+
+/* ===========================================================
+   AVATAR
+   =========================================================== */
+
+.navbar-avatar{
+
+    position:relative;
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    flex-shrink:0;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ===========================================================
+   AVATAR IMAGE
+   =========================================================== */
+
+.navbar-avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:inherit;
+
+}
+
+/* ===========================================================
+   ONLINE STATUS
+   =========================================================== */
+
+.navbar-avatar::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:2px;
+
+    bottom:2px;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--color-success);
+
+    border:2px solid var(--color-card);
+
+}
+
+/* ===========================================================
+   USER DETAILS
+   =========================================================== */
+
+.navbar-user{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+}
+
+/* ===========================================================
+   USER NAME
+   =========================================================== */
+
+.navbar-user-name{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+/* ===========================================================
+   USER ROLE
+   =========================================================== */
+
+.navbar-user-role{
+
+    margin-top:2px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+/* ===========================================================
+   CHEVRON
+   =========================================================== */
+
+.navbar-profile-arrow{
+
+    margin-left:4px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--color-text-muted);
+
+    transition:
+        color .25s,
+        transform .25s;
+
+}
+
+.navbar-profile:hover
+.navbar-profile-arrow{
+
+    color:var(--color-primary);
+
+    transform:rotate(180deg);
+
+}
+
+/* ===========================================================
+   PROFILE MENU OPEN
+   =========================================================== */
+
+.navbar-profile.open
+.navbar-profile-arrow{
+
+    transform:rotate(180deg);
+
+}
+
+/* ===========================================================
+   VERIFIED BADGE
+   =========================================================== */
+
+.navbar-user-verified{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:16px;
+
+    height:16px;
+
+    margin-left:6px;
+
+    border-radius:50%;
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+    font-size:10px;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   PREMIUM BADGE
+   =========================================================== */
+
+.navbar-user-premium{
+
+    margin-left:6px;
+
+    padding:2px 8px;
+
+    border-radius:999px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #F59E0B,
+            #D97706
+        );
+
+    color:#fff;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+}
+
+/* ===========================================================
+   HOVER ELEVATION
+   =========================================================== */
+
+.navbar-profile:hover{
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .navbar-profile{
+
+        padding:4px;
+
+        gap:0;
+
+    }
+
+    .navbar-user{
+
+        display:none;
+
+    }
+
+    .navbar-profile-arrow{
+
+        display:none;
+
+    }
+
+    .navbar-avatar{
+
+        width:42px;
+
+        height:42px;
+
+        font-size:16px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .navbar-avatar{
+
+        width:40px;
+
+        height:40px;
+
+        font-size:15px;
+
+    }
+
+}
+/* ===========================================================
+   DROPDOWN WRAPPER
+   =========================================================== */
+
+.navbar-dropdown{
+
+    position:relative;
+
+}
+
+/* ===========================================================
+   MENU
+   =========================================================== */
+
+.navbar-menu{
+
+    position:absolute;
+
+    top:calc(100% + 14px);
+
+    right:0;
+
+    width:280px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow-xl);
+
+    overflow:hidden;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(-10px);
+
+    transition:
+        opacity .25s,
+        transform .25s,
+        visibility .25s;
+
+    z-index:100;
+
+}
+
+/* ===========================================================
+   OPEN
+   =========================================================== */
+
+.navbar-menu.open{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.navbar-menu-header{
+
+    padding:18px 20px;
+
+    border-bottom:1px solid var(--color-border);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.navbar-menu-avatar{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-dark)
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff;
+
+    font-weight:700;
+
+    font-size:18px;
+
+    flex-shrink:0;
+
+}
+
+.navbar-menu-user{
+
+    overflow:hidden;
+
+}
+
+.navbar-menu-name{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.navbar-menu-email{
+
+    margin-top:3px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+
+}
+
+/* ===========================================================
+   BODY
+   =========================================================== */
+
+.navbar-menu-body{
+
+    padding:10px;
+
+}
+
+/* ===========================================================
+   ITEM
+   =========================================================== */
+
+.navbar-menu-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:12px 14px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:var(--color-text-secondary);
+
+    transition:
+        background .25s,
+        color .25s,
+        transform .20s;
+
+}
+
+.navbar-menu-item:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+.navbar-menu-item:active{
+
+    transform:scale(.98);
+
+}
+
+/* ===========================================================
+   ICON
+   =========================================================== */
+
+.navbar-menu-icon{
+
+    width:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    font-size:18px;
+
+}
+
+/* ===========================================================
+   TEXT
+   =========================================================== */
+
+.navbar-menu-text{
+
+    flex:1;
+
+    font-size:14px;
+
+    font-weight:500;
+
+}
+
+/* ===========================================================
+   SHORTCUT
+   =========================================================== */
+
+.navbar-menu-shortcut{
+
+    font-size:11px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   BADGE
+   =========================================================== */
+
+.navbar-menu-badge{
+
+    min-width:20px;
+
+    height:20px;
+
+    padding:0 6px;
+
+    border-radius:999px;
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+/* ===========================================================
+   DIVIDER
+   =========================================================== */
+
+.navbar-menu-divider{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:10px 0;
+
+}
+
+/* ===========================================================
+   DANGER ITEM
+   =========================================================== */
+
+.navbar-menu-item-danger{
+
+    color:var(--color-danger);
+
+}
+
+.navbar-menu-item-danger:hover{
+
+    background:rgba(239,68,68,.08);
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+
+.navbar-menu-footer{
+
+    padding:12px 16px;
+
+    border-top:1px solid var(--color-border);
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.navbar-menu-version{
+
+    font-size:11px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   NOTIFICATION DROPDOWN
+   =========================================================== */
+
+.navbar-notification-menu{
+
+    width:360px;
+
+    max-height:480px;
+
+    overflow-y:auto;
+
+}
+
+/* ===========================================================
+   NOTIFICATION ITEM
+   =========================================================== */
+
+.navbar-notification{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    padding:16px;
+
+    cursor:pointer;
+
+    transition:background .25s;
+
+}
+
+.navbar-notification:hover{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.navbar-notification.unread{
+
+    background:rgba(37,99,235,.05);
+
+}
+
+/* ===========================================================
+   NOTIFICATION ICON
+   =========================================================== */
+
+.navbar-notification-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:12px;
+
+    background:rgba(37,99,235,.12);
+
+    color:var(--color-primary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    font-size:18px;
+
+}
+
+/* ===========================================================
+   CONTENT
+   =========================================================== */
+
+.navbar-notification-content{
+
+    flex:1;
+
+}
+
+.navbar-notification-title{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.navbar-notification-message{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+    line-height:1.5;
+
+}
+
+.navbar-notification-time{
+
+    margin-top:6px;
+
+    font-size:11px;
+
+    color:var(--color-text-light);
+
+}
+
+/* ===========================================================
+   SCROLLBAR
+   =========================================================== */
+
+.navbar-notification-menu::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.navbar-notification-menu::-webkit-scrollbar-thumb{
+
+    background:var(--color-border);
+
+    border-radius:999px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .navbar-menu{
+
+        width:260px;
+
+    }
+
+    .navbar-notification-menu{
+
+        width:320px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .navbar-menu{
+
+        position:fixed;
+
+        top:70px;
+
+        left:12px;
+
+        right:12px;
+
+        width:auto;
+
+    }
+
+    .navbar-notification-menu{
+
+        left:12px;
+
+        right:12px;
+
+        width:auto;
+
+    }
+
+}
+/* ===========================================================
+   MOBILE MENU TOGGLE
+   =========================================================== */
+
+.navbar-menu-toggle{
+
+    display:none;
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:transparent;
+
+    color:var(--color-text);
+
+    cursor:pointer;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:20px;
+
+    transition:
+        background .25s,
+        color .25s,
+        transform .20s;
+
+}
+
+.navbar-menu-toggle:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+.navbar-menu-toggle:active{
+
+    transform:scale(.96);
+
+}
+
+/* ===========================================================
+   MOBILE SEARCH
+   =========================================================== */
+
+.navbar-mobile-search{
+
+    display:none;
+
+    width:100%;
+
+    margin-top:14px;
+
+}
+
+.navbar-mobile-search.active{
+
+    display:block;
+
+    animation:navbarSlideDown .25s ease;
+
+}
+
+.navbar-mobile-search input{
+
+    width:100%;
+
+}
+
+/* ===========================================================
+   MOBILE NAVIGATION
+   =========================================================== */
+
+.navbar-mobile-panel{
+
+    position:fixed;
+
+    top:0;
+
+    right:-100%;
+
+    width:300px;
+
+    max-width:90%;
+
+    height:100vh;
+
+    background:var(--color-card);
+
+    border-left:1px solid var(--color-border);
+
+    box-shadow:var(--shadow-xl);
+
+    z-index:200;
+
+    transition:right .35s ease;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.navbar-mobile-panel.open{
+
+    right:0;
+
+}
+
+/* ===========================================================
+   MOBILE HEADER
+   =========================================================== */
+
+.navbar-mobile-header{
+
+    height:72px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 22px;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.navbar-mobile-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.navbar-mobile-close{
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:transparent;
+
+    color:var(--color-text-muted);
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.navbar-mobile-close:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   MOBILE BODY
+   =========================================================== */
+
+.navbar-mobile-body{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:22px;
+
+}
+
+/* ===========================================================
+   MOBILE ITEM
+   =========================================================== */
+
+.navbar-mobile-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    height:52px;
+
+    padding:0 16px;
+
+    border-radius:14px;
+
+    color:var(--color-text-secondary);
+
+    text-decoration:none;
+
+    transition:.25s;
+
+}
+
+.navbar-mobile-item:hover{
+
+    background:var(--color-bg-secondary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   MOBILE OVERLAY
+   =========================================================== */
+
+.navbar-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(4px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.30s;
+
+    z-index:150;
+
+}
+
+.navbar-overlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ===========================================================
+   GLASS EFFECT
+   =========================================================== */
+
+.navbar.glass{
+
+    background:rgba(15,23,42,.78);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+/* ===========================================================
+   SHRINK ON SCROLL
+   =========================================================== */
+
+.navbar.compact{
+
+    height:64px;
+
+    padding:0 20px;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ===========================================================
+   SCROLLED
+   =========================================================== */
+
+.navbar.scrolled{
+
+    border-bottom-color:rgba(255,255,255,.08);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   ACCESSIBILITY
+   =========================================================== */
+
+.navbar button:focus-visible,
+.navbar a:focus-visible,
+.navbar input:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:2px;
+
+}
+
+/* ===========================================================
+   REDUCED MOTION
+   =========================================================== */
+
+@media (prefers-reduced-motion:reduce){
+
+.navbar,
+.navbar *{
+
+    animation:none !important;
+
+    transition:none !important;
+
+}
+
+}
+
+/* ===========================================================
+   TABLET
+   =========================================================== */
+
+@media (max-width:1024px){
+
+.navbar-search{
+
+    max-width:260px;
+
+}
+
+}
+
+/* ===========================================================
+   MOBILE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.navbar{
+
+    padding:0 18px;
+
+    height:72px;
+
+}
+
+.navbar-search{
+
+    display:none;
+
+}
+
+.navbar-actions{
+
+    gap:10px;
+
+}
+
+.navbar-menu-toggle{
+
+    display:flex;
+
+}
+
+.navbar-brand-text{
+
+    display:none;
+
+}
+
+}
+
+/* ===========================================================
+   SMALL PHONES
+   =========================================================== */
+
+@media (max-width:480px){
+
+.navbar{
+
+    padding:0 14px;
+
+}
+
+.navbar-button{
+
+    width:40px;
+
+    height:40px;
+
+}
+
+.navbar-avatar{
+
+    width:40px;
+
+    height:40px;
+
+}
+
+}
+
+/* ===========================================================
+   NAVBAR ANIMATIONS
+   =========================================================== */
+
+@keyframes navbarSlideDown{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(-10px);
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+@keyframes navbarFade{
+
+from{
+
+    opacity:0;
+
+}
+
+to{
+
+    opacity:1;
+
+}
+
+}
+
+/* ===========================================================
+   FINAL POLISH
+   =========================================================== */
+
+.navbar *{
+
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+.navbar svg{
+
+    flex-shrink:0;
+
+}
+
+.navbar img{
+
+    user-select:none;
+
+}
+
+.navbar input{
+
+    appearance:none;
+
+}
+
+.navbar button{
+
+    user-select:none;
+
+}

@@ -1,0 +1,3588 @@
+/* ===========================================================
+   CHART CONTAINER
+   Enterprise Analytics Dashboard
+   Phase 1
+   =========================================================== */
+
+/* ===========================================================
+   MAIN CHART CARD
+   =========================================================== */
+
+.chart-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    width:100%;
+
+    min-width:0;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .20s ease,
+        box-shadow .25s ease;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.chart-card:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   CHART SURFACE
+   =========================================================== */
+
+.chart-surface{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+
+.chart-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:24px;
+
+    padding:24px 28px;
+
+    border-bottom:1px solid var(--color-border);
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   TITLE AREA
+   =========================================================== */
+
+.chart-heading{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    min-width:0;
+
+}
+
+.chart-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.2;
+
+}
+
+.chart-subtitle{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+    line-height:1.5;
+
+}
+
+/* ===========================================================
+   ACTION AREA
+   =========================================================== */
+
+.chart-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   BODY
+   =========================================================== */
+
+.chart-body{
+
+    position:relative;
+
+    flex:1;
+
+    min-height:340px;
+
+    padding:24px;
+
+}
+
+/* ===========================================================
+   RECHARTS WRAPPER
+   =========================================================== */
+
+.chart-wrapper{
+
+    position:relative;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+/* ===========================================================
+   RESPONSIVE CONTAINER
+   =========================================================== */
+
+.chart-responsive{
+
+    width:100%;
+
+    height:340px;
+
+}
+
+.chart-responsive-sm{
+
+    height:260px;
+
+}
+
+.chart-responsive-md{
+
+    height:340px;
+
+}
+
+.chart-responsive-lg{
+
+    height:420px;
+
+}
+
+.chart-responsive-xl{
+
+    height:520px;
+
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+
+.chart-footer{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:18px 24px;
+
+    border-top:1px solid var(--color-border);
+
+    background:var(--color-bg-secondary);
+
+}
+
+/* ===========================================================
+   FOOTER ITEMS
+   =========================================================== */
+
+.chart-footer-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.chart-footer-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+/* ===========================================================
+   CHART VARIANTS
+   =========================================================== */
+
+.chart-flat{
+
+    border-radius:14px;
+
+}
+
+.chart-elevated{
+
+    box-shadow:var(--shadow-xl);
+
+}
+
+.chart-bordered{
+
+    border-width:2px;
+
+}
+
+.chart-transparent{
+
+    background:transparent;
+
+    border:none;
+
+    box-shadow:none;
+
+}
+
+/* ===========================================================
+   FULL WIDTH
+   =========================================================== */
+
+.chart-full{
+
+    grid-column:1/-1;
+
+}
+
+/* ===========================================================
+   HALF WIDTH
+   =========================================================== */
+
+.chart-half{
+
+    grid-column:span 1;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:992px){
+
+.chart-header{
+
+    padding:20px;
+
+}
+
+.chart-body{
+
+    padding:20px;
+
+}
+
+.chart-footer{
+
+    padding:18px 20px;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.chart-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.chart-actions{
+
+    width:100%;
+
+    justify-content:flex-end;
+
+}
+
+.chart-responsive{
+
+    height:300px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-body{
+
+    padding:16px;
+
+}
+
+.chart-header{
+
+    padding:18px;
+
+}
+
+.chart-footer{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.chart-responsive{
+
+    height:260px;
+
+}
+
+}
+/* ===========================================================
+   CHART TOOLBAR
+   Phase 2
+   =========================================================== */
+
+.chart-toolbar{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    margin-bottom:22px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   LEFT / RIGHT
+   =========================================================== */
+
+.chart-toolbar-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+.chart-toolbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================================================
+   FILTER CHIPS
+   =========================================================== */
+
+.chart-chip{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-bg);
+
+    color:var(--color-text-secondary);
+
+    font-size:13px;
+
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        border-color .25s,
+        color .25s,
+        transform .20s;
+
+}
+
+.chart-chip:hover{
+
+    background:var(--color-bg-secondary);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+.chart-chip.active{
+
+    background:rgba(37,99,235,.12);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+.chart-chip:active{
+
+    transform:scale(.97);
+
+}
+
+/* ===========================================================
+   DATE RANGE
+   =========================================================== */
+
+.chart-range{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.chart-range-label{
+
+    font-size:13px;
+
+    color:var(--color-text-muted);
+
+}
+
+.chart-range-select{
+
+    min-width:150px;
+
+}
+
+/* ===========================================================
+   ICON BUTTONS
+   =========================================================== */
+
+.chart-icon-btn{
+
+    width:40px;
+
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-bg);
+
+    color:var(--color-text-secondary);
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        border-color .25s,
+        color .25s,
+        transform .20s;
+
+}
+
+.chart-icon-btn:hover{
+
+    background:var(--color-bg-secondary);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+.chart-icon-btn:active{
+
+    transform:scale(.96);
+
+}
+
+.chart-icon-btn.active{
+
+    background:rgba(37,99,235,.12);
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   VIEW SWITCHER
+   =========================================================== */
+
+.chart-view-switch{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:4px;
+
+    border-radius:14px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.chart-view-btn{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:transparent;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--color-text-muted);
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.chart-view-btn:hover{
+
+    color:var(--color-primary);
+
+}
+
+.chart-view-btn.active{
+
+    background:var(--color-card);
+
+    color:var(--color-primary);
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+/* ===========================================================
+   EXPORT BUTTON
+   =========================================================== */
+
+.chart-export{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    color:var(--color-text-secondary);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.chart-export:hover{
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   REFRESH BUTTON
+   =========================================================== */
+
+.chart-refresh{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.chart-refresh:hover{
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+.chart-refresh.loading{
+
+    animation:spin 1s linear infinite;
+
+}
+
+/* ===========================================================
+   FULLSCREEN BUTTON
+   =========================================================== */
+
+.chart-fullscreen{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.chart-fullscreen:hover{
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.chart-toolbar{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+.chart-toolbar-left,
+
+.chart-toolbar-right{
+
+    width:100%;
+
+    justify-content:flex-start;
+
+}
+
+.chart-range{
+
+    width:100%;
+
+}
+
+.chart-range-select{
+
+    flex:1;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-chip{
+
+    font-size:12px;
+
+    padding:7px 12px;
+
+}
+
+.chart-export{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+.chart-view-switch{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+}
+/* ===========================================================
+   RECHARTS
+   Phase 3
+   =========================================================== */
+
+/* ===========================================================
+   SVG
+   =========================================================== */
+
+.recharts-wrapper{
+
+    user-select:none;
+
+}
+
+.recharts-surface{
+
+    overflow:visible;
+
+}
+
+/* ===========================================================
+   GRID
+   =========================================================== */
+
+.recharts-cartesian-grid line{
+
+    stroke:var(--color-border);
+
+    stroke-width:1;
+
+    stroke-dasharray:4 4;
+
+    opacity:.55;
+
+}
+
+.recharts-cartesian-grid-horizontal line{
+
+    stroke:var(--color-border);
+
+}
+
+.recharts-cartesian-grid-vertical line{
+
+    stroke:var(--color-border);
+
+}
+
+/* ===========================================================
+   AXIS
+   =========================================================== */
+
+.recharts-xAxis line,
+.recharts-yAxis line{
+
+    stroke:var(--color-border);
+
+}
+
+.recharts-xAxis path,
+.recharts-yAxis path{
+
+    stroke:var(--color-border);
+
+}
+
+/* ===========================================================
+   TICKS
+   =========================================================== */
+
+.recharts-cartesian-axis-tick text{
+
+    fill:var(--color-text-muted);
+
+    font-size:12px;
+
+    font-weight:500;
+
+}
+
+.recharts-cartesian-axis-label{
+
+    fill:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   LABELS
+   =========================================================== */
+
+.recharts-label{
+
+    fill:var(--color-text-secondary);
+
+    font-weight:600;
+
+}
+
+.recharts-text{
+
+    fill:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   LEGEND
+   =========================================================== */
+
+.recharts-default-legend{
+
+    margin-top:18px !important;
+
+}
+
+.recharts-legend-item{
+
+    cursor:pointer;
+
+}
+
+.recharts-legend-item-text{
+
+    color:var(--color-text-secondary) !important;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+/* ===========================================================
+   TOOLTIP
+   =========================================================== */
+
+.recharts-tooltip-wrapper{
+
+    outline:none;
+
+}
+
+.recharts-default-tooltip{
+
+    border:none !important;
+
+    border-radius:14px !important;
+
+    background:var(--color-card) !important;
+
+    box-shadow:var(--shadow-xl);
+
+    padding:14px 16px !important;
+
+}
+
+.recharts-tooltip-label{
+
+    color:var(--color-text);
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+.recharts-tooltip-item{
+
+    color:var(--color-text-secondary) !important;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+/* ===========================================================
+   CURSOR
+   =========================================================== */
+
+.recharts-tooltip-cursor{
+
+    fill:rgba(37,99,235,.05);
+
+}
+
+/* ===========================================================
+   LINE CHART
+   =========================================================== */
+
+.recharts-line{
+
+    transition:.25s;
+
+}
+
+.recharts-line-curve{
+
+    stroke-width:3;
+
+}
+
+.recharts-line-dots circle{
+
+    stroke-width:2;
+
+    transition:.25s;
+
+}
+
+.recharts-line-dots circle:hover{
+
+    r:7;
+
+}
+
+/* ===========================================================
+   ACTIVE DOT
+   =========================================================== */
+
+.recharts-active-dot circle{
+
+    stroke-width:3;
+
+    filter:drop-shadow(0 0 6px rgba(37,99,235,.4));
+
+}
+
+/* ===========================================================
+   AREA CHART
+   =========================================================== */
+
+.recharts-area{
+
+    transition:.25s;
+
+}
+
+/* ===========================================================
+   BAR CHART
+   =========================================================== */
+
+.recharts-bar-rectangle{
+
+    transition:
+        transform .20s ease,
+        opacity .20s ease;
+
+    cursor:pointer;
+
+}
+
+.recharts-bar-rectangle:hover{
+
+    opacity:.85;
+
+}
+
+/* ===========================================================
+   PIE
+   =========================================================== */
+
+.recharts-pie-sector{
+
+    transition:
+        transform .20s ease,
+        opacity .20s ease;
+
+    cursor:pointer;
+
+}
+
+.recharts-pie-sector:hover{
+
+    opacity:.90;
+
+}
+
+.recharts-pie-label-text{
+
+    fill:var(--color-text-secondary);
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+/* ===========================================================
+   RADAR
+   =========================================================== */
+
+.recharts-radar{
+
+    transition:.25s;
+
+}
+
+/* ===========================================================
+   SCATTER
+   =========================================================== */
+
+.recharts-scatter-symbol{
+
+    cursor:pointer;
+
+    transition:.20s;
+
+}
+
+.recharts-scatter-symbol:hover{
+
+    transform:scale(1.15);
+
+}
+
+/* ===========================================================
+   REFERENCE LINE
+   =========================================================== */
+
+.recharts-reference-line line{
+
+    stroke-width:2;
+
+    stroke-dasharray:6 6;
+
+}
+
+/* ===========================================================
+   BRUSH
+   =========================================================== */
+
+.recharts-brush{
+
+    font-size:12px;
+
+}
+
+.recharts-brush-slide{
+
+    fill:rgba(37,99,235,.10);
+
+}
+
+.recharts-brush-traveller{
+
+    fill:var(--color-primary);
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.recharts-cartesian-axis-tick text{
+
+    font-size:11px;
+
+}
+
+.recharts-legend-item-text{
+
+    font-size:12px;
+
+}
+
+.recharts-default-tooltip{
+
+    padding:12px !important;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.recharts-cartesian-axis-tick text{
+
+    font-size:10px;
+
+}
+
+.recharts-tooltip-label{
+
+    font-size:12px;
+
+}
+
+.recharts-tooltip-item{
+
+    font-size:11px;
+
+}
+
+}
+/* ===========================================================
+   CHART STATES
+   Phase 4
+   =========================================================== */
+
+/* ===========================================================
+   LOADING
+   =========================================================== */
+
+.chart-loading{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    gap:20px;
+
+    background:rgba(15,23,42,.55);
+
+    backdrop-filter:blur(4px);
+
+    z-index:20;
+
+}
+
+/* ===========================================================
+   SPINNER
+   =========================================================== */
+
+.chart-spinner{
+
+    width:52px;
+    height:52px;
+
+    border-radius:50%;
+
+    border:4px solid rgba(255,255,255,.15);
+
+    border-top:4px solid var(--color-primary);
+
+    animation:spin .8s linear infinite;
+
+}
+
+.chart-loading-text{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   SKELETON
+   =========================================================== */
+
+.chart-skeleton{
+
+    width:100%;
+    height:340px;
+
+    border-radius:16px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.chart-skeleton::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    transform:translateX(-100%);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.08),
+            transparent
+        );
+
+    animation:chartSkeleton 1.5s infinite;
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.chart-empty{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    min-height:320px;
+
+    padding:32px;
+
+    text-align:center;
+
+}
+
+.chart-empty-icon{
+
+    width:72px;
+    height:72px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:rgba(37,99,235,.08);
+
+    color:var(--color-primary);
+
+    font-size:34px;
+
+}
+
+.chart-empty-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.chart-empty-description{
+
+    max-width:420px;
+
+    color:var(--color-text-muted);
+
+    font-size:14px;
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+   ERROR
+   =========================================================== */
+
+.chart-error{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    min-height:320px;
+
+    text-align:center;
+
+    padding:32px;
+
+}
+
+.chart-error-icon{
+
+    width:72px;
+    height:72px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(239,68,68,.10);
+
+    color:var(--color-danger);
+
+    font-size:32px;
+
+}
+
+.chart-error-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-danger);
+
+}
+
+.chart-error-message{
+
+    color:var(--color-text-muted);
+
+    max-width:460px;
+
+    line-height:1.7;
+
+}
+
+.chart-error-action{
+
+    margin-top:8px;
+
+}
+
+/* ===========================================================
+   NO DATA
+   =========================================================== */
+
+.chart-no-data{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    height:320px;
+
+    border:2px dashed var(--color-border);
+
+    border-radius:18px;
+
+    color:var(--color-text-muted);
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+/* ===========================================================
+   REFRESH OVERLAY
+   =========================================================== */
+
+.chart-refresh-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(15,23,42,.45);
+
+    backdrop-filter:blur(2px);
+
+    z-index:18;
+
+}
+
+.chart-refresh-overlay .chart-spinner{
+
+    width:42px;
+    height:42px;
+
+}
+
+/* ===========================================================
+   EXPORTING
+   =========================================================== */
+
+.chart-exporting{
+
+    pointer-events:none;
+
+    opacity:.65;
+
+    position:relative;
+
+}
+
+.chart-exporting::after{
+
+    content:"Exporting...";
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    padding:8px 16px;
+
+    border-radius:10px;
+
+    background:var(--color-card);
+
+    box-shadow:var(--shadow-lg);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* ===========================================================
+   FULLSCREEN
+   =========================================================== */
+
+.chart-fullscreen-mode{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    background:var(--color-bg);
+
+    padding:32px;
+
+    overflow:auto;
+
+}
+
+.chart-fullscreen-mode .chart-card{
+
+    height:100%;
+
+}
+
+.chart-fullscreen-mode .chart-responsive{
+
+    height:calc(100vh - 180px);
+
+}
+
+/* ===========================================================
+   FADE IN
+   =========================================================== */
+
+.chart-fade{
+
+    animation:fadeIn .35s ease;
+
+}
+
+/* ===========================================================
+   SLIDE UP
+   =========================================================== */
+
+.chart-slide{
+
+    animation:slideUp .35s ease;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.chart-fullscreen-mode{
+
+    padding:18px;
+
+}
+
+.chart-fullscreen-mode .chart-responsive{
+
+    height:70vh;
+
+}
+
+.chart-empty,
+
+.chart-error{
+
+    min-height:260px;
+
+}
+
+.chart-empty-icon,
+
+.chart-error-icon{
+
+    width:60px;
+    height:60px;
+
+    font-size:28px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-empty-title,
+
+.chart-error-title{
+
+    font-size:16px;
+
+}
+
+.chart-empty-description,
+
+.chart-error-message{
+
+    font-size:13px;
+
+}
+
+.chart-loading-text{
+
+    font-size:13px;
+
+}
+
+}
+
+/* ===========================================================
+   KEYFRAMES
+   =========================================================== */
+
+@keyframes chartSkeleton{
+
+0%{
+
+    transform:translateX(-100%);
+
+}
+
+100%{
+
+    transform:translateX(100%);
+
+}
+
+}
+/* ===========================================================
+   CHART LEGEND SYSTEM
+   Phase 5
+   =========================================================== */
+
+/* ===========================================================
+   LEGEND CONTAINER
+   =========================================================== */
+
+.chart-legend{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-top:22px;
+
+}
+
+.chart-legend.center{
+
+    justify-content:center;
+
+}
+
+.chart-legend.right{
+
+    justify-content:flex-end;
+
+}
+
+.chart-legend.vertical{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+/* ===========================================================
+   LEGEND ITEM
+   =========================================================== */
+
+.chart-legend-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:8px 12px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:
+        background .25s,
+        transform .20s,
+        opacity .25s;
+
+    user-select:none;
+
+}
+
+.chart-legend-item:hover{
+
+    background:var(--color-bg-secondary);
+
+}
+
+.chart-legend-item:active{
+
+    transform:scale(.97);
+
+}
+
+.chart-legend-item.disabled{
+
+    opacity:.35;
+
+}
+
+/* ===========================================================
+   LEGEND COLOR
+   =========================================================== */
+
+.chart-legend-color{
+
+    width:14px;
+    height:14px;
+
+    border-radius:4px;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   LEGEND TEXT
+   =========================================================== */
+
+.chart-legend-text{
+
+    font-size:13px;
+
+    font-weight:500;
+
+    color:var(--color-text-secondary);
+
+    white-space:nowrap;
+
+}
+
+/* ===========================================================
+   LEGEND VALUE
+   =========================================================== */
+
+.chart-legend-value{
+
+    margin-left:auto;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   LEGEND PERCENTAGE
+   =========================================================== */
+
+.chart-legend-percent{
+
+    color:var(--color-success);
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+/* ===========================================================
+   LEGEND BADGE
+   =========================================================== */
+
+.chart-legend-badge{
+
+    min-width:26px;
+
+    height:20px;
+
+    padding:0 8px;
+
+    border-radius:999px;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+/* ===========================================================
+   LEGEND DIVIDER
+   =========================================================== */
+
+.chart-legend-divider{
+
+    width:1px;
+
+    height:18px;
+
+    background:var(--color-border);
+
+}
+
+/* ===========================================================
+   SCROLLABLE LEGEND
+   =========================================================== */
+
+.chart-legend-scroll{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    overflow-x:auto;
+
+    padding-bottom:6px;
+
+}
+
+.chart-legend-scroll::-webkit-scrollbar{
+
+    height:6px;
+
+}
+
+.chart-legend-scroll::-webkit-scrollbar-thumb{
+
+    background:var(--color-border);
+
+    border-radius:999px;
+
+}
+
+/* ===========================================================
+   FLOATING LEGEND
+   =========================================================== */
+
+.chart-legend-floating{
+
+    position:absolute;
+
+    top:22px;
+
+    right:22px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(12px);
+
+    padding:14px;
+
+    border-radius:16px;
+
+    border:1px solid var(--color-border);
+
+    box-shadow:var(--shadow-lg);
+
+    z-index:10;
+
+}
+
+/* ===========================================================
+   DARK MODE
+   =========================================================== */
+
+[data-theme="dark"] .chart-legend-floating{
+
+    background:rgba(30,41,59,.95);
+
+}
+
+/* ===========================================================
+   MINI LEGEND
+   =========================================================== */
+
+.chart-legend-mini{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.chart-legend-mini .chart-legend-color{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+}
+
+.chart-legend-mini .chart-legend-text{
+
+    font-size:12px;
+
+}
+
+/* ===========================================================
+   COMPACT LEGEND
+   =========================================================== */
+
+.chart-legend-compact{
+
+    gap:10px;
+
+}
+
+.chart-legend-compact .chart-legend-item{
+
+    padding:4px 8px;
+
+}
+
+.chart-legend-compact .chart-legend-text{
+
+    font-size:12px;
+
+}
+
+/* ===========================================================
+   LARGE LEGEND
+   =========================================================== */
+
+.chart-legend-large .chart-legend-item{
+
+    padding:12px 18px;
+
+}
+
+.chart-legend-large .chart-legend-color{
+
+    width:18px;
+
+    height:18px;
+
+}
+
+.chart-legend-large .chart-legend-text{
+
+    font-size:14px;
+
+}
+
+.chart-legend-large .chart-legend-value{
+
+    font-size:14px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.chart-legend{
+
+    gap:10px;
+
+}
+
+.chart-legend-item{
+
+    padding:6px 10px;
+
+}
+
+.chart-legend-floating{
+
+    position:static;
+
+    margin-top:20px;
+
+    width:100%;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-legend{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.chart-legend-item{
+
+    width:100%;
+
+}
+
+.chart-legend-value{
+
+    margin-left:auto;
+
+}
+
+}
+/* ===========================================================
+   KPI OVERLAY SYSTEM
+   Phase 6
+   =========================================================== */
+
+/* ===========================================================
+   KPI CONTAINER
+   =========================================================== */
+
+.chart-kpis{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+
+    gap:16px;
+
+    margin-bottom:24px;
+
+}
+
+/* ===========================================================
+   FLOATING KPI
+   =========================================================== */
+
+.chart-kpis-floating{
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+    right:20px;
+
+    display:flex;
+
+    gap:16px;
+
+    z-index:12;
+
+    pointer-events:none;
+
+}
+
+/* ===========================================================
+   KPI CARD
+   =========================================================== */
+
+.chart-kpi{
+
+    background:rgba(255,255,255,.94);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    padding:16px 18px;
+
+    box-shadow:var(--shadow-lg);
+
+    transition:
+        transform .25s,
+        box-shadow .25s;
+
+}
+
+.chart-kpi:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-xl);
+
+}
+
+/* ===========================================================
+   DARK MODE
+   =========================================================== */
+
+[data-theme="dark"] .chart-kpi{
+
+    background:rgba(30,41,59,.94);
+
+}
+
+/* ===========================================================
+   KPI HEADER
+   =========================================================== */
+
+.chart-kpi-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:12px;
+
+}
+
+/* ===========================================================
+   KPI TITLE
+   =========================================================== */
+
+.chart-kpi-title{
+
+    font-size:12px;
+
+    font-weight:600;
+
+    color:var(--color-text-muted);
+
+    text-transform:uppercase;
+
+    letter-spacing:.06em;
+
+}
+
+/* ===========================================================
+   KPI ICON
+   =========================================================== */
+
+.chart-kpi-icon{
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    font-size:18px;
+
+}
+
+/* ===========================================================
+   KPI VALUE
+   =========================================================== */
+
+.chart-kpi-value{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+    line-height:1.1;
+
+}
+
+/* ===========================================================
+   KPI LABEL
+   =========================================================== */
+
+.chart-kpi-label{
+
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   TREND
+   =========================================================== */
+
+.chart-kpi-trend{
+
+    margin-top:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.chart-kpi-up{
+
+    color:var(--color-success);
+
+}
+
+.chart-kpi-down{
+
+    color:var(--color-danger);
+
+}
+
+.chart-kpi-neutral{
+
+    color:var(--color-warning);
+
+}
+
+/* ===========================================================
+   TREND ICON
+   =========================================================== */
+
+.chart-kpi-trend-icon{
+
+    font-size:15px;
+
+}
+
+/* ===========================================================
+   DELTA
+   =========================================================== */
+
+.chart-kpi-delta{
+
+    margin-left:auto;
+
+    font-weight:700;
+
+}
+
+/* ===========================================================
+   MINI KPI
+   =========================================================== */
+
+.chart-kpi-mini{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:10px 14px;
+
+    border-radius:14px;
+
+    background:var(--color-bg-secondary);
+
+}
+
+.chart-kpi-mini-value{
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+.chart-kpi-mini-label{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   KPI FOOTER
+   =========================================================== */
+
+.chart-kpi-footer{
+
+    margin-top:14px;
+
+    padding-top:12px;
+
+    border-top:1px solid var(--color-border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+/* ===========================================================
+   PROGRESS BAR
+   =========================================================== */
+
+.chart-kpi-progress{
+
+    width:100%;
+
+    height:8px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:var(--color-bg-secondary);
+
+    margin-top:14px;
+
+}
+
+.chart-kpi-progress-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-success)
+    );
+
+    transition:width .5s ease;
+
+}
+
+/* ===========================================================
+   KPI STATUS
+   =========================================================== */
+
+.chart-kpi-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:5px 10px;
+
+    border-radius:999px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+.chart-kpi-status.success{
+
+    background:rgba(34,197,94,.12);
+
+    color:var(--color-success);
+
+}
+
+.chart-kpi-status.warning{
+
+    background:rgba(245,158,11,.12);
+
+    color:var(--color-warning);
+
+}
+
+.chart-kpi-status.danger{
+
+    background:rgba(239,68,68,.12);
+
+    color:var(--color-danger);
+
+}
+
+/* ===========================================================
+   SPARKLINE
+   =========================================================== */
+
+.chart-kpi-sparkline{
+
+    margin-top:14px;
+
+    height:42px;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.chart-kpis{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.chart-kpis-floating{
+
+    position:static;
+
+    flex-wrap:wrap;
+
+    margin-bottom:20px;
+
+}
+
+.chart-kpi-value{
+
+    font-size:24px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-kpis{
+
+    grid-template-columns:1fr;
+
+}
+
+.chart-kpi{
+
+    padding:14px;
+
+}
+
+.chart-kpi-value{
+
+    font-size:22px;
+
+}
+
+}
+/* ===========================================================
+   CHART ANNOTATIONS & REFERENCES
+   Phase 7
+   =========================================================== */
+
+/* ===========================================================
+   ANNOTATION LAYER
+   =========================================================== */
+
+.chart-annotations{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:14;
+
+}
+
+/* ===========================================================
+   ANNOTATION LABEL
+   =========================================================== */
+
+.chart-annotation{
+
+    position:absolute;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 14px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.96);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid var(--color-border);
+
+    box-shadow:var(--shadow-lg);
+
+    font-size:13px;
+
+    color:var(--color-text);
+
+    pointer-events:auto;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        opacity .25s;
+
+}
+
+.chart-annotation:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-xl);
+
+}
+
+/* ===========================================================
+   DARK MODE
+   =========================================================== */
+
+[data-theme="dark"] .chart-annotation{
+
+    background:rgba(30,41,59,.95);
+
+}
+
+/* ===========================================================
+   ICON
+   =========================================================== */
+
+.chart-annotation-icon{
+
+    width:26px;
+
+    height:26px;
+
+    border-radius:8px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(37,99,235,.10);
+
+    color:var(--color-primary);
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   TITLE
+   =========================================================== */
+
+.chart-annotation-title{
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+/* ===========================================================
+   DESCRIPTION
+   =========================================================== */
+
+.chart-annotation-text{
+
+    font-size:12px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   THRESHOLD LINE
+   =========================================================== */
+
+.chart-threshold{
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    border-top:2px dashed var(--color-danger);
+
+    opacity:.85;
+
+}
+
+.chart-threshold-label{
+
+    position:absolute;
+
+    right:10px;
+
+    top:-12px;
+
+    background:var(--color-danger);
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    padding:3px 8px;
+
+    border-radius:999px;
+
+}
+
+/* ===========================================================
+   SUCCESS THRESHOLD
+   =========================================================== */
+
+.chart-threshold.success{
+
+    border-color:var(--color-success);
+
+}
+
+.chart-threshold.success .chart-threshold-label{
+
+    background:var(--color-success);
+
+}
+
+/* ===========================================================
+   WARNING THRESHOLD
+   =========================================================== */
+
+.chart-threshold.warning{
+
+    border-color:var(--color-warning);
+
+}
+
+.chart-threshold.warning .chart-threshold-label{
+
+    background:var(--color-warning);
+
+}
+
+/* ===========================================================
+   AVERAGE LINE
+   =========================================================== */
+
+.chart-average-line{
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    border-top:2px solid var(--color-primary);
+
+}
+
+.chart-average-label{
+
+    position:absolute;
+
+    left:12px;
+
+    top:-12px;
+
+    padding:4px 10px;
+
+    border-radius:999px;
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+/* ===========================================================
+   GOAL MARKER
+   =========================================================== */
+
+.chart-goal{
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:var(--color-success);
+
+    border:4px solid rgba(34,197,94,.25);
+
+    animation:pulseGoal 2s infinite;
+
+}
+
+/* ===========================================================
+   EVENT MARKER
+   =========================================================== */
+
+.chart-event{
+
+    position:absolute;
+
+    width:16px;
+
+    height:16px;
+
+    border-radius:50%;
+
+    background:var(--color-primary);
+
+    box-shadow:0 0 0 5px rgba(37,99,235,.15);
+
+}
+
+.chart-event:hover{
+
+    transform:scale(1.2);
+
+}
+
+/* ===========================================================
+   EVENT LABEL
+   =========================================================== */
+
+.chart-event-label{
+
+    position:absolute;
+
+    top:24px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:12px;
+
+    padding:8px 12px;
+
+    white-space:nowrap;
+
+    font-size:12px;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ===========================================================
+   FORECAST REGION
+   =========================================================== */
+
+.chart-forecast{
+
+    position:absolute;
+
+    top:0;
+
+    right:0;
+
+    bottom:0;
+
+    width:20%;
+
+    background:linear-gradient(
+        90deg,
+        rgba(37,99,235,.04),
+        rgba(37,99,235,.14)
+    );
+
+    border-left:2px dashed var(--color-primary);
+
+}
+
+/* ===========================================================
+   FORECAST LABEL
+   =========================================================== */
+
+.chart-forecast-label{
+
+    position:absolute;
+
+    top:12px;
+
+    right:12px;
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    padding:5px 10px;
+
+    border-radius:999px;
+
+}
+
+/* ===========================================================
+   REFERENCE REGION
+   =========================================================== */
+
+.chart-reference{
+
+    position:absolute;
+
+    background:rgba(34,197,94,.08);
+
+    border:1px dashed var(--color-success);
+
+    border-radius:12px;
+
+}
+
+/* ===========================================================
+   HIGHLIGHT
+   =========================================================== */
+
+.chart-highlight{
+
+    position:absolute;
+
+    border:2px solid var(--color-primary);
+
+    border-radius:12px;
+
+    background:rgba(37,99,235,.05);
+
+}
+
+/* ===========================================================
+   MILESTONE
+   =========================================================== */
+
+.chart-milestone{
+
+    position:absolute;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-success),
+        #16a34a
+    );
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===========================================================
+   TOOLTIP
+   =========================================================== */
+
+.chart-annotation-tooltip{
+
+    position:absolute;
+
+    max-width:260px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-border);
+
+    border-radius:14px;
+
+    padding:14px;
+
+    box-shadow:var(--shadow-xl);
+
+    z-index:30;
+
+}
+
+/* ===========================================================
+   DARK MODE TOOLTIP
+   =========================================================== */
+
+[data-theme="dark"] .chart-annotation-tooltip{
+
+    background:var(--color-card);
+
+}
+
+/* ===========================================================
+   PULSE ANIMATION
+   =========================================================== */
+
+@keyframes pulseGoal{
+
+0%{
+
+    transform:scale(1);
+
+    box-shadow:0 0 0 0 rgba(34,197,94,.45);
+
+}
+
+70%{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 0 14px rgba(34,197,94,0);
+
+}
+
+100%{
+
+    transform:scale(1);
+
+    box-shadow:0 0 0 0 rgba(34,197,94,0);
+
+}
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.chart-annotation{
+
+    max-width:220px;
+
+    font-size:12px;
+
+}
+
+.chart-event-label{
+
+    display:none;
+
+}
+
+.chart-forecast{
+
+    width:28%;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-annotation{
+
+    display:none;
+
+}
+
+.chart-forecast-label{
+
+    display:none;
+
+}
+
+.chart-average-label{
+
+    display:none;
+
+}
+
+.chart-threshold-label{
+
+    display:none;
+
+}
+
+}
+/* ===========================================================
+   PROFESSIONAL INTERACTIONS
+   Phase 8
+   =========================================================== */
+
+/* ===========================================================
+   CHART HOVER LAYER
+   =========================================================== */
+
+.chart-hover-layer{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:opacity .25s ease;
+
+}
+
+.chart-container:hover .chart-hover-layer{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   CROSSHAIR
+   =========================================================== */
+
+.chart-crosshair-x,
+.chart-crosshair-y{
+
+    position:absolute;
+
+    background:rgba(148,163,184,.35);
+
+    pointer-events:none;
+
+}
+
+.chart-crosshair-x{
+
+    left:0;
+    right:0;
+    height:1px;
+
+}
+
+.chart-crosshair-y{
+
+    top:0;
+    bottom:0;
+    width:1px;
+
+}
+
+/* ===========================================================
+   SELECTION REGION
+   =========================================================== */
+
+.chart-selection{
+
+    position:absolute;
+
+    border:2px dashed var(--color-primary);
+
+    background:rgba(37,99,235,.08);
+
+    border-radius:8px;
+
+}
+
+/* ===========================================================
+   ZOOM BOX
+   =========================================================== */
+
+.chart-zoom-box{
+
+    position:absolute;
+
+    border:2px solid var(--color-primary);
+
+    background:rgba(37,99,235,.12);
+
+    border-radius:10px;
+
+}
+
+/* ===========================================================
+   LOADING OVERLAY
+   =========================================================== */
+
+.chart-loading{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    background:rgba(255,255,255,.90);
+
+    backdrop-filter:blur(8px);
+
+    z-index:20;
+
+}
+
+[data-theme="dark"] .chart-loading{
+
+    background:rgba(15,23,42,.90);
+
+}
+
+/* ===========================================================
+   LOADING SPINNER
+   =========================================================== */
+
+.chart-spinner{
+
+    width:48px;
+
+    height:48px;
+
+    border:4px solid rgba(37,99,235,.15);
+
+    border-top:4px solid var(--color-primary);
+
+    border-radius:50%;
+
+    animation:chartSpin .9s linear infinite;
+
+}
+
+/* ===========================================================
+   LOADING TEXT
+   =========================================================== */
+
+.chart-loading-text{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--color-text-secondary);
+
+}
+
+/* ===========================================================
+   SKELETON
+   =========================================================== */
+
+.chart-skeleton{
+
+    width:100%;
+
+    height:340px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--color-bg-secondary) 0%,
+        rgba(255,255,255,.15) 50%,
+        var(--color-bg-secondary) 100%
+    );
+
+    background-size:300% 100%;
+
+    animation:skeletonMove 1.6s infinite;
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+   =========================================================== */
+
+.chart-empty{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:14px;
+
+    height:340px;
+
+    text-align:center;
+
+}
+
+.chart-empty-icon{
+
+    font-size:52px;
+
+    opacity:.45;
+
+}
+
+.chart-empty-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--color-text);
+
+}
+
+.chart-empty-text{
+
+    max-width:340px;
+
+    font-size:14px;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ===========================================================
+   EXPORT BAR
+   =========================================================== */
+
+.chart-export{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+.chart-export button{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-card);
+
+    color:var(--color-text);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.chart-export button:hover{
+
+    background:var(--color-primary);
+
+    border-color:var(--color-primary);
+
+    color:white;
+
+}
+
+/* ===========================================================
+   ACTION BUTTONS
+   =========================================================== */
+
+.chart-actions{
+
+    position:absolute;
+
+    top:18px;
+
+    right:18px;
+
+    display:flex;
+
+    gap:10px;
+
+    opacity:0;
+
+    transition:.25s;
+
+}
+
+.chart-container:hover .chart-actions{
+
+    opacity:1;
+
+}
+
+.chart-action{
+
+    width:40px;
+
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    border:1px solid var(--color-border);
+
+    background:rgba(255,255,255,.95);
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+[data-theme="dark"] .chart-action{
+
+    background:rgba(30,41,59,.95);
+
+}
+
+.chart-action:hover{
+
+    background:var(--color-primary);
+
+    color:white;
+
+    border-color:var(--color-primary);
+
+}
+
+/* ===========================================================
+   FULLSCREEN MODE
+   =========================================================== */
+
+.chart-fullscreen{
+
+    position:fixed;
+
+    inset:24px;
+
+    z-index:999;
+
+    background:var(--color-card);
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow-2xl);
+
+    animation:chartExpand .25s ease;
+
+}
+
+/* ===========================================================
+   ANIMATIONS
+   =========================================================== */
+
+@keyframes chartSpin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes skeletonMove{
+
+    0%{
+
+        background-position:100% 0;
+
+    }
+
+    100%{
+
+        background-position:-100% 0;
+
+    }
+
+}
+
+@keyframes chartExpand{
+
+    from{
+
+        transform:scale(.95);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+
+@media (max-width:768px){
+
+.chart-actions{
+
+    opacity:1;
+
+    position:static;
+
+    margin-top:18px;
+
+}
+
+.chart-export{
+
+    flex-wrap:wrap;
+
+}
+
+.chart-fullscreen{
+
+    inset:10px;
+
+    border-radius:16px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.chart-export button{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+.chart-action{
+
+    width:36px;
+
+    height:36px;
+
+}
+
+.chart-spinner{
+
+    width:38px;
+
+    height:38px;
+
+}
+
+}

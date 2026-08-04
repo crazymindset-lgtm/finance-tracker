@@ -1,50 +1,278 @@
-import { useState } from "react"
-import KPIcard from "../components/KPIcard"
-import TransactionTable from "../components/Transactiontable"
-import TransactionForm from "../components/TransactionForm"
+// ===========================================================
+// DASHBOARD
+// Finance Behavior Dashboard
+// ===========================================================
+
+import React, { useState, useEffect, useMemo } from "react";
+
+// Analytics
+import { analyzeFinancialData } from "../analytics/financialAnalytics";
+import { useTransactionsContext } from "../contexts/TransactionsContext";
+
+// Dashboard Components
+import DashboardHeader from "../components/dashboard/DashboardHeader";
+import WelcomeHero from "../components/dashboard/WelcomeHero";
+import KPISection from "../components/dashboard/KPISection";
+import ExecutiveSummary from "../components/dashboard/ExecutiveSummary";
+import AnalyticsCenter from "../components/dashboard/AnalyticsCenter";
+import FinancialIntelligence from "../components/dashboard/FinancialIntelligence";
+import AIInsights from "../components/dashboard/AIInsights";
+import DashboardActions from "../components/dashboard/DashboardActions";
+import SavingsCenter from "../components/dashboard/SavingsCenter";
+import TransactionsCenter from "../components/dashboard/TransactionsCenter";
+import ReportsCenter from "../components/dashboard/ReportsCenter";
+import DashboardFooter from "../components/dashboard/DashboardFooter";
+
+// ===========================================================
+// DASHBOARD
+// ===========================================================
 
 export default function Dashboard() {
 
-  const [transactions, setTransactions] = useState([])
+    // =======================================================
+    // GLOBAL TRANSACTIONS (single source of truth)
+    // =======================================================
 
-  function addTransaction(tx) {
-    setTransactions([tx, ...transactions])
-  }
+    const { transactions, setTransactions } = useTransactionsContext();
 
-  const totalIncome = transactions
-    .filter(t => t.type === "income")
-    .reduce((sum, t) => sum + t.amount, 0)
+    const [savings, setSavings] = useState(() => {
+        try {
+            const saved = localStorage.getItem("savings_goals");
+            return saved ? JSON.parse(saved) : [];
+        } catch {
+            return [];
+        }
+    });
 
-  const totalExpense = transactions
-    .filter(t => t.type === "expense")
-    .reduce((sum, t) => sum + t.amount, 0)
+    const [search, setSearch] = useState("");
 
-  const balance = totalIncome - totalExpense
+    // =======================================================
+    // CRUD OPERATIONS
+    // =======================================================
 
-  return (
-    <div>
 
-      <h1>Financial Overview</h1>
+    const addTransaction = (transaction) => {
+        setTransactions((prev) => [...prev, transaction]);
+    };
 
-      {/* KPI GRID */}
-      <div className="kpi-grid">
+    const deleteTransaction = (id) => {
+        setTransactions((prev) => prev.filter((tx) => tx.id !== id));
+    };
 
-        <KPIcard title="Total Income" value={`KES ${totalIncome}`} />
-        <KPIcard title="Total Expense" value={`KES ${totalExpense}`} />
-        <KPIcard title="Net Balance" value={`KES ${balance}`} />
-        <KPIcard title="Transactions" value={transactions.length} />
+    const updateTransaction = (updated) => {
+        setTransactions((prev) => prev.map((tx) => (tx.id === updated.id ? updated : tx)));
+    };
 
-      </div>
+    const clearData = () => {
+        setTransactions([]);
+        setSavings([]);
+    };
 
-      {/* FORM + TABLE GRID */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "20px", marginTop: "20px" }}>
+    const refreshDashboard = () => {
+        console.log("Dashboard refreshed.");
+    };
 
-        <TransactionForm onAdd={addTransaction} />
+    // =======================================================
+    // ANALYTICS
+    // =======================================================
 
-        <TransactionTable transactions={transactions} />
+    const analytics = useMemo(() => {
+        return analyzeFinancialData(transactions);
+    }, [transactions]);
 
-      </div>
+    const cashFlow = analytics?.cashFlow ?? {};
+    const borrowed = analytics?.borrowed ?? {};
+    const breakdown = analytics?.breakdown ?? [];
+    const trends = analytics?.trends ?? [];
 
-    </div>
-  )
+    // Dashboard always uses STRING values
+    const category =
+        typeof analytics?.category === "object"
+            ? analytics.category?.name ?? "Unknown"
+            : analytics?.category ?? "Unknown";
+
+    const bank =
+        typeof analytics?.bank === "object"
+            ? analytics.bank?.name ?? "Unknown"
+            : analytics?.bank ?? "Unknown";
+
+    const health = analytics?.health ?? 0;
+    const overdraft = analytics?.overdraft ?? 0;
+
+    // =======================================================
+    // METRICS
+    // =======================================================
+
+    const {
+        totalIncome = 0,
+        totalExpense = 0,
+        netCashFlow = 0,
+    } = cashFlow;
+
+    const {
+        totalAmount: borrowedTotal = 0,
+        breakdown: borrowedBreakdown = [],
+    } = borrowed;
+
+    const totalTransactions = transactions.length;
+    const totalCategories = breakdown.length;
+    const lastUpdated = new Date().toLocaleString();
+
+    // =======================================================
+    // GREETING
+    // =======================================================
+
+    const greeting = (() => {
+        const hour = new Date().getHours();
+
+        if (hour < 12) return "Good Morning";
+        if (hour < 17) return "Good Afternoon";
+
+        return "Good Evening";
+    })();
+
+    // =======================================================
+    // SEARCH
+    // =======================================================
+
+    const filteredTransactions = useMemo(() => {
+
+        if (!search.trim()) return transactions;
+
+        const keyword = search.toLowerCase();
+
+        return transactions.filter((transaction) =>
+            JSON.stringify(transaction)
+                .toLowerCase()
+                .includes(keyword)
+        );
+
+    }, [transactions, search]);
+
+    // =======================================================
+    // KPI CARDS
+    // =======================================================
+
+    const statistics = [
+
+        {
+            title: "Income",
+            value: totalIncome,
+            icon: "📈",
+            color: "success",
+        },
+
+        {
+            title: "Expenses",
+            value: totalExpense,
+            icon: "📉",
+            color: "danger",
+        },
+
+        {
+            title: "Net Balance",
+            value: netCashFlow,
+            icon: "💰",
+            color: "primary",
+        },
+
+        {
+            title: "Transactions",
+            value: totalTransactions,
+            icon: "📊",
+            color: "primary",
+        },
+
+    ];
+
+    // =======================================================
+    // RENDER
+    // =======================================================
+
+    return (
+
+        <div className="dashboard-page">
+
+            <DashboardHeader
+                refreshDashboard={refreshDashboard}
+                clearData={clearData}
+            />
+
+            <WelcomeHero
+                greeting={greeting}
+                totalTransactions={totalTransactions}
+                totalCategories={totalCategories}
+                health={health}
+                lastUpdated={lastUpdated}
+            />
+
+            <KPISection
+                statistics={statistics}
+            />
+
+            <ExecutiveSummary
+                totalIncome={totalIncome}
+                totalExpense={totalExpense}
+                netCashFlow={netCashFlow}
+                borrowedTotal={borrowedTotal}
+                totalTransactions={totalTransactions}
+                totalCategories={totalCategories}
+                bank={bank}
+                category={category}
+            />
+
+            <AnalyticsCenter
+                breakdown={breakdown}
+                trends={trends}
+            />
+
+            <FinancialIntelligence
+                health={health}
+                category={category}
+                bank={bank}
+                overdraft={overdraft}
+            />
+
+            <AIInsights
+                category={category}
+                bank={bank}
+                health={health}
+                borrowedBreakdown={borrowedBreakdown}
+            />
+
+            <DashboardActions
+                addTransaction={addTransaction}
+                refreshDashboard={refreshDashboard}
+                clearData={clearData}
+            />
+
+            <SavingsCenter
+                savings={savings}
+                totalIncome={totalIncome}
+                totalExpense={totalExpense}
+                netCashFlow={netCashFlow}
+            />
+
+            <TransactionsCenter
+                search={search}
+                setSearch={setSearch}
+                filteredTransactions={filteredTransactions}
+                deleteTransaction={deleteTransaction}
+                updateTransaction={updateTransaction}
+            />
+
+            <ReportsCenter
+                transactions={transactions}
+                totalTransactions={totalTransactions}
+                totalIncome={totalIncome}
+                totalExpense={totalExpense}
+                netCashFlow={netCashFlow}
+            />
+
+            <DashboardFooter />
+
+        </div>
+
+    );
+
 }
